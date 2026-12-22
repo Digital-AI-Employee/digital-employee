@@ -1,0 +1,79 @@
+# Digital Employee DNA Test (source paper, Table 2.1)
+# Machine-readable inclusion criteria. A candidate concept qualifies as a
+# Digital Employee only if every criterion is PASS. No partial credit.
+version: 0.1.0
+source: docs/specification/specification-section-04-defining-digital-employee.md
+legend:
+  P: Passes / Present
+  "~": Partial / Optional
+  F: Fails / Absent
+  n/a: Not applicable
+criteria:
+- id: roleBasedTaskOwnership
+  name: Role-Based Task Ownership
+  definition: Holds a defined organizational role with owned tasks.
+- id: boundedAutonomy
+  name: Bounded Autonomy
+  definition: Independent operation within explicit authority limits and approval gates.
+- id: persistentOrgIdentity
+  name: Persistent Org Identity
+  definition: Sustained organizational identity persisting over time.
+- id: collaborativeCapability
+  name: Collaborative Capability
+  definition: Works with humans and other agents through defined delegation and escalation.
+- id: lifecycleGovernance
+  name: Lifecycle Governance
+  definition: Created, onboarded, reviewed, improved, decommissioned under an explicit lifecycle.
+- id: auditabilityCompliance
+  name: Auditability and Compliance
+  definition: Decision logs, telemetry, and explanations sufficient for audit and regulatory review.
+candidates:
+- id: ai-agent
+  name: AI Agent
+  scores: {roleBasedTaskOwnership: F, boundedAutonomy: "~", persistentOrgIdentity: F, collaborativeCapability: "~", lifecycleGovernance: F, auditabilityCompliance: F}
+  verdict: component
+  rationale: Technical capability lacking organizational identity and governance.
+- id: digital-workforce
+  name: Digital Workforce
+  scores: {roleBasedTaskOwnership: "~", boundedAutonomy: n/a, persistentOrgIdentity: n/a, collaborativeCapability: P, lifecycleGovernance: "~", auditabilityCompliance: "~"}
+  verdict: container
+  rationale: Aggregate container, not a single integrated entity.
+- id: digital-worker
+  name: Digital Worker
+  scores: {roleBasedTaskOwnership: "~", boundedAutonomy: "~", persistentOrgIdentity: "~", collaborativeCapability: "~", lifecycleGovernance: "~", auditabilityCompliance: "~"}
+  verdict: umbrella
+  rationale: Umbrella term with no enforced integration standard.
+- id: chatbot
+  name: ChatBot
+  scores: {roleBasedTaskOwnership: F, boundedAutonomy: F, persistentOrgIdentity: F, collaborativeCapability: F, lifecycleGovernance: F, auditabilityCompliance: F}
+  verdict: interface
+  rationale: Conversational interface without operational agency.
+- id: copilot
+  name: CoPilot
+  scores: {roleBasedTaskOwnership: F, boundedAutonomy: "~", persistentOrgIdentity: F, collaborativeCapability: "~", lifecycleGovernance: F, auditabilityCompliance: F}
+  verdict: tool
+  rationale: Assists but does not own a role or outcome.
+- id: autonomous-agent
+  name: Autonomous Agent
+  scores: {roleBasedTaskOwnership: F, boundedAutonomy: P, persistentOrgIdentity: F, collaborativeCapability: F, lifecycleGovernance: F, auditabilityCompliance: F}
+  verdict: peer-ungoverned
+  rationale: Passes autonomy (unbounded) but fails integration, governance, and audit; a dangerous peer.
+- id: rpa-bot
+  name: RPABot
+  scores: {roleBasedTaskOwnership: F, boundedAutonomy: F, persistentOrgIdentity: F, collaborativeCapability: F, lifecycleGovernance: "~", auditabilityCompliance: "~"}
+  verdict: distinct
+  rationale: Rule-based automation without judgment or identity.
+- id: virtual-assistant
+  name: Virtual Assistant
+  scores: {roleBasedTaskOwnership: F, boundedAutonomy: F, persistentOrgIdentity: F, collaborativeCapability: F, lifecycleGovernance: F, auditabilityCompliance: F}
+  verdict: distinct
+  rationale: Reactive subordinate tool.
+qualification_rule:
+  all_criteria_must_be: P
+  digital_employee_scores:
+    roleBasedTaskOwnership: P
+    boundedAutonomy: P
+    persistentOrgIdentity: P
+    collaborativeCapability: P
+    lifecycleGovernance: P
+    auditabilityCompliance: P

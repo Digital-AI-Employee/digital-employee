@@ -2,19 +2,21 @@
 
 Entity instances of this repository, following the OpenDEA catalog conventions
 (`technehub-labs/dea-catalog-*`): letter-sharded directories under
-`entities/v1-alpha/`, one YAML file per entity, relationships carry provenance
-and verification status.
+`entities/v1-alpha/`, one YAML file per entity, relationships carrying
+provenance and verification status.
 
 ## Seed contents
 
-The five roles of specification Appendix A:
+The six role categories of specification Appendix A (source paper taxonomy):
 
-- `de:role-customer-service-representative`
-- `de:role-data-analyst`
-- `de:role-marketing-specialist`
-- `de:role-software-developer`
-- `de:role-project-manager`
+- `de:role-category-information-worker`
+- `de:role-category-process-coordinator`
+- `de:role-category-customer-interface`
+- `de:role-category-knowledge-specialist`
+- `de:role-category-decision-support`
+- `de:role-category-creative-partner`
 
-Relationships to OpenDEA catalogs (`skills:`, `metrics:` prefixes) are asserted
-`unverified` until the target catalogs publish the referenced entities (task
-MA-N-007, Machine Assets Task Register).
+Each instance records the source's example roles, human interaction mode, and
+risk level. The source taxonomy asserts no skill, metric, or capability
+relationships, so none are invented here; see task MA-N-007 in the Machine
+Assets Task Register.

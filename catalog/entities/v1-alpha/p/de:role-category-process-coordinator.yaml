@@ -1,0 +1,21 @@
+id: de:role-category-process-coordinator
+type: RoleCategory
+name: Process Coordinator
+description: Workflow manager, scheduler, compliance checker.
+version: 0.1.0
+lifecycle_status: active
+tags:
+- digital-employee
+- role-taxonomy
+- appendix-a
+metadata:
+  catalog: Digital-AI-Employee/digital-employee
+  metamodel_version: v0.3.0
+  source: docs/specification/specification-appendix-a-role-taxonomy.md
+  example_roles: Workflow manager, scheduler, compliance checker.
+  human_interaction_mode: Assist -> Augment
+  risk_level: Medium
+relationships: []
+# Relationships to OpenDEA catalogs (skills, metrics, business capabilities)
+# are asserted only once the source specifies them; the Appendix A taxonomy
+# carries none. See task MA-N-007 in docs/machine-assets-task-register.md.

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/Digital-AI-Employee/digital-employee/model/schemas/digital-employee.schema.json",
   "title": "Digital Employee Instance Schema",
-  "description": "A Digital Employee instance conforming to de:DigitalEmployee (model/digital-employee.yaml). Conformance requires all six hallmark properties to be true (specification section 3.2).",
+  "description": "A Digital Employee instance conforming to de:DigitalEmployee (model/digital-employee.yaml). Conformance requires all six hallmarks to be true (specification section 4.1.1); there is no partial credit.",
   "type": "object",
   "required": ["id", "type", "name", "version", "lifecycle_status", "hallmarks", "charter_ref", "relationships"],
   "properties": {
@@ -14,19 +14,27 @@
     "lifecycle_status": {"enum": ["proposed", "active", "suspended", "retired"]},
     "hallmarks": {
       "type": "object",
-      "required": ["performsRealWork", "takesDirection", "autonomyWithinGuardrails", "accountableToSomeone", "representsEnterprise", "accessesEnterpriseSystems"],
+      "required": ["roleBasedTaskOwnership", "boundedAutonomy", "persistentOrgIdentity", "collaborativeCapability", "lifecycleGovernance", "auditabilityCompliance"],
       "properties": {
-        "performsRealWork": {"const": true},
-        "takesDirection": {"const": true},
-        "autonomyWithinGuardrails": {"const": true},
-        "accountableToSomeone": {"const": true},
-        "representsEnterprise": {"const": true},
-        "accessesEnterpriseSystems": {"const": true}
+        "roleBasedTaskOwnership": {"const": true},
+        "boundedAutonomy": {"const": true},
+        "persistentOrgIdentity": {"const": true},
+        "collaborativeCapability": {"const": true},
+        "lifecycleGovernance": {"const": true},
+        "auditabilityCompliance": {"const": true}
       },
       "additionalProperties": false
     },
-    "lifecycle_stage": {"enum": ["created", "configured", "adapted", "operating", "improving", "expanded", "reassigned", "decommissioned"]},
-    "charter_ref": {"type": "string", "description": "Path or URI of the approved charter instance."},
+    "platform_capabilities": {
+      "type": "array",
+      "items": {"enum": ["identity-access-management", "orchestration", "memory-knowledge", "observability-audit", "security-compliance", "skill-development", "organization-hierarchy", "agent-lifecycle-management"]},
+      "minItems": 1
+    },
+    "interaction_mode": {"enum": ["analyze", "assist", "augment", "collaborative"]},
+    "risk_level": {"enum": ["low", "low-medium", "medium", "medium-high", "high"]},
+    "autonomy_tier": {"enum": ["full-autonomy", "constrained-with-approval-gates", "human-in-the-loop"]},
+    "lifecycle_stage": {"enum": ["created", "onboarded", "operating", "reviewed", "improving", "redeployed", "decommissioned"]},
+    "charter_ref": {"type": "string", "description": "Path or URI of the approved charter instance (Appendix B)."},
     "business_case_ref": {"type": "string"},
     "kpi_dashboard_ref": {"type": "string"},
     "metadata": {"type": "object"},

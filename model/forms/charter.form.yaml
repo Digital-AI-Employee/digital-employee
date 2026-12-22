@@ -1,28 +1,18 @@
-# Form Definition - Digital Employee Charter (Appendix C)
+# Form Definition - Digital Employee Charter (source paper, Appendix B)
 id: de:form-charter
 name: Digital Employee Charter
 version: 0.1.0
-scope: One Digital Employee instance; approved before the Hire/Create stage.
+scope: One Digital Employee instance; approved before onboarding.
 sections:
-- id: identity
-  fields: [instance_id, name, role_ref, digital_identity_ref]
-- id: mission
-  fields: [mission_statement, granting_manager_ref]
-- id: responsibilities
-  fields: [task_portfolio]
-- id: required-skills
-  fields: [skill_refs]            # OpenDEA dea-catalog-skills ids
-- id: performance-metrics
-  fields: [kpi_refs, targets]     # OpenDEA dea-catalog-metrics ids
-- id: reporting-lines
-  fields: [accountable_owner_ref, org_unit_ref]
-- id: autonomy-boundaries
-  fields: [policies, permissions, spend_limits, approval_required_actions]
-- id: escalation-triggers
-  fields: [triggers]
-- id: system-access
-  fields: [systems, permission_scopes]
-- id: compliance
-  fields: [privacy_impact_ref, ip_treatment, regulatory_class]
-- id: lifecycle
-  fields: [stage, state_history]
+- id: purpose
+  fields: [instance_id, name, purpose_statement, human_role_augmented, higher_value_work_enabled]
+- id: scope
+  fields: [authorized_activities, prohibited_activities, escalation_triggers]
+- id: accountability
+  fields: [reports_to_actor_ref, oversight_frequency_and_method, audit_trail_contents]
+- id: performance-standards
+  fields: [quality_metrics, speed_metrics, accuracy_targets]
+- id: ethical-guidelines
+  fields: [bias_prevention_controls, privacy_protection_measures, transparency_provisions]
+- id: review-cycle
+  fields: [performance_review_frequency, charter_update_frequency]

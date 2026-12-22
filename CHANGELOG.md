@@ -1,29 +1,27 @@
-# Changelog - Digital Employee Concept Repository
+# Changelog
 
-All notable changes to this repository are documented here. The format follows
-Keep a Changelog; versioning follows SemVer.
+## 0.2.0 - 2026-12-22
 
-## [0.1.0] - 2026-12-22
+Corrective release. The 0.1.0 distillation was not faithful to the source
+paper; it reproduced a guessed structure, definition, hallmarks, metrics, and
+role taxonomy. This release replaces it with a faithful distillation of
+"Digital / AI Employee v1.0.0".
 
-### Added
+- Specification rewritten to the source's actual structure: sections 1-13 plus
+  appendices A-D (was: invented sections 0-12 plus appendices A-E).
+- Authoritative Definition replaced with the source wording (section 4.1).
+- Six hallmarks replaced with the source's criteria (section 4.1.1); DNA test
+  added as `model/dna-test.yaml` from Table 2.1.
+- HPI corrected to Hybrid Productivity Index and OQ to Orchestration Quotient
+  (were misnamed); DECU/HPI/OQ formulae and component ranges added as
+  `model/metrics.yaml`.
+- Digital Employee Platform features (Table 2.2) added.
+- Catalog seed replaced: the six Appendix A role categories (was: five invented
+  roles with invented skill and metric relationships).
+- Forms and templates aligned to Appendices B, C, and D.
+- Figure 2.1 renamed to its actual caption (maturity ladder).
+- Machine assets started: `scripts/decu.py`, `scripts/validate.py`, CI workflow.
 
-- Seed of the repository: structure, README, and initial content.
-- Full distilled specification under `docs/specification/` (sections 0 to 12,
-  appendices A to E), distilled from the seminal paper "The Digital Employee -
-  A Definition", version 1.0.0-v4 (2026-12-22). The Definition in section 3 is
-  earmarked as the authoritative statement of the concept.
-- Metamodel extension `model/digital-employee.yaml`: `de:DigitalEmployee` as a
-  specialization of the OpenDEA core entity `dea:Actor`, with properties, forms
-  and typed relationships to OpenDEA catalogs (roles, skills, actors, business
-  capabilities, business processes, metrics, stakeholders, organizational
-  units, digital identities).
-- JSON Schema `model/schemas/digital-employee.schema.json` for Digital Employee
-  instances, and form definitions under `model/forms/`.
-- Catalog seed under `catalog/entities/v1-alpha/`: the five Digital Employee
-  roles of Appendix A as entity instances.
-- Templates under `templates/`: charter, business case, KPI dashboard.
-- Figures extracted from the source paper under `assets/figures/`.
-- Machine Assets Task Register (`docs/machine-assets-task-register.md`):
-  identified tasks that lead to machine assets, split into normative and
-  automation classes.
-- Governance notes (`governance/language-rules.md`).
+## 0.1.0 - 2026-12-22
+
+Initial seed.

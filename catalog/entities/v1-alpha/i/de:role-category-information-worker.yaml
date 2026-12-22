@@ -1,0 +1,21 @@
+id: de:role-category-information-worker
+type: RoleCategory
+name: Information Worker
+description: Research assistant, data analyst, report generator.
+version: 0.1.0
+lifecycle_status: active
+tags:
+- digital-employee
+- role-taxonomy
+- appendix-a
+metadata:
+  catalog: Digital-AI-Employee/digital-employee
+  metamodel_version: v0.3.0
+  source: docs/specification/specification-appendix-a-role-taxonomy.md
+  example_roles: Research assistant, data analyst, report generator.
+  human_interaction_mode: Analyze -> Assist -> Augment
+  risk_level: Low-Medium
+relationships: []
+# Relationships to OpenDEA catalogs (skills, metrics, business capabilities)
+# are asserted only once the source specifies them; the Appendix A taxonomy
+# carries none. See task MA-N-007 in docs/machine-assets-task-register.md.

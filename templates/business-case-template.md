@@ -1,30 +1,57 @@
 # Template - Digital Employee Business Case
 
-*Machine-readable form: `model/forms/business-case.form.yaml`. Model per
-specification section 10.*
+*Machine-readable form: `model/forms/business-case.form.yaml`. Source:
+specification Appendix C.*
 
-## 1. Need
-- Task portfolio baseline:
-- FTE cost baseline:
+## Executive Summary
 
-## 2. Proposed solution
-- Role refs (Appendix A / catalog):
-- Instance plan:
-- DECU contribution:
+- Opportunity statement:
+- Proposed Digital Employee role:
+- Expected impact (quantified):
+- Investment required:
+- ROI timeline:
 
-## 3. Costs
-- Build cost (CapEx treatment per section 10.2):
-- Operate cost (OpEx: models, platform, supervision):
+## Current State Analysis
 
-## 4. Benefits
-- Capacity gain (DECU):
-- Quality gain:
-- Speed gain:
-- HPI effect (section 7.2):
+- Process description:
+- Pain points (time, cost, quality, risk):
+- Human capacity constraints:
+- Opportunity cost:
 
-## 5. Risks
-- Risk register refs (Appendix A risk classes; section 9 legal):
+## Future State Design
 
-## 6. Recommendation
-- Decision sought:
-- Conditions:
+- Digital Employee role definition:
+- Human-Digital Employee workflow:
+- Technology requirements:
+- Integration points:
+
+## Financial Analysis
+
+- Development costs (one-time):
+- Operational costs (recurring):
+- Benefits:
+  - Human time freed (hours x hourly rate)
+  - Quality improvement (error reduction x error cost)
+  - Speed improvement (cycle time reduction x time value)
+  - Scale enablement (additional capacity x margin)
+- ROI calculation (3-year NPV):
+- Payback period:
+
+## Risk Assessment
+
+- Technical risks and mitigations:
+- Organizational risks and mitigations:
+- Regulatory risks and mitigations:
+- Ethical risks and mitigations:
+
+## Implementation Plan
+
+- Phases and timeline:
+- Resource requirements:
+- Success metrics:
+- Governance structure:
+
+## Recommendation
+
+- Go/no-go decision request:
+- Next steps if approved:

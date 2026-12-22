@@ -1,47 +1,36 @@
 # Template - Digital Employee Charter
 
-*Instantiate for one Digital Employee. Machine-readable form:
-`model/forms/charter.form.yaml`. Approved before the Create stage; changes by
-governance action only.*
+*Machine-readable form: `model/forms/charter.form.yaml`. Source: specification
+Appendix B. Approved before onboarding; changes by governance action only.*
 
-## 1. Identity
-- Instance id: `de:digital-employee-<slug>`
-- Name:
-- Role (taxonomy ref): `de:role-<role>`
-- Digital identity ref (OpenDEA):
+**Purpose:** [Digital Employee Name] exists to augment [Human Role] by [specific
+capability], enabling humans to focus on [higher-value work].
 
-## 2. Mission
-- Mission statement:
-- Granting manager:
+## Scope
 
-## 3. Responsibilities
-- Task portfolio:
+- Authorized activities: [list]
+- Prohibited activities: [list]
+- Escalation triggers: [list]
 
-## 4. Required skills
-- Skill refs (OpenDEA `skills:skill-...`):
+## Accountability
 
-## 5. Performance metrics
-- KPI refs and targets:
+- Reports to: [Human Manager]
+- Oversight: [Frequency and method]
+- Audit trail: [What is logged and retained]
 
-## 6. Reporting lines
-- Accountable human owner (hallmark 4):
-- Organizational unit:
+## Performance Standards
 
-## 7. Autonomy boundaries
-- Policies / permissions / spend limits:
-- Actions always requiring human approval:
+- Quality metrics: [specific measures]
+- Speed metrics: [specific measures]
+- Accuracy targets: [specific thresholds]
 
-## 8. Escalation triggers
-- Triggers:
+## Ethical Guidelines
 
-## 9. System access
-- Systems and permission scopes (governed identity, hallmark 6):
+- Bias prevention: [specific controls]
+- Privacy protection: [specific measures]
+- Transparency: [what humans can see and understand]
 
-## 10. Compliance
-- Privacy impact assessment ref:
-- IP treatment of outputs:
-- Regulatory class:
+## Review Cycle
 
-## 11. Lifecycle
-- Stage: created
-- State history:
+- Performance review: quarterly
+- Charter update: annual

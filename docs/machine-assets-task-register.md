@@ -21,31 +21,41 @@ produces, and a status. Status values: `identified`, `specified`, `built`,
 
 | ID | Task | Source (spec) | Machine asset | Status |
 |---|---|---|---|---|
-| MA-N-001 | Digital Employee instance schema | S3 (hallmarks), Appendix A/B | `model/schemas/digital-employee.schema.json` (seed present) | specified |
-| MA-N-002 | Charter form schema | S2.4, Appendix C | `model/forms/charter.form.yaml` (seed present) | specified |
-| MA-N-003 | Business case form schema | S2.4, S10, Appendix B | `model/forms/business-case.form.yaml` (seed present) | specified |
-| MA-N-004 | KPI dashboard form schema | S2.4, S7.4 | `model/forms/kpi-dashboard.form.yaml` (seed present) | specified |
-| MA-N-005 | DNA test as decision table | S3.2 | `model/dna-test.yaml`: the six hallmarks as a machine-evaluable predicate set | identified |
-| MA-N-006 | Metamodel conformance mapping | S3, model extension | Conformance report of `de:DigitalEmployee` against `dea:Actor` and OpenDEA core constraints | identified |
-| MA-N-007 | Relationship integrity rules | S3.1, model relationships | Rule set: every `requires`/`performs`/`supports`/`measured_by` target resolves in the referenced OpenDEA catalog or is marked `unverified` | identified |
-| MA-N-008 | Role taxonomy conformance | S3.4, Appendix A | Validation of the catalog seed against the taxonomy ladder (Function -> Role Group -> Role -> Job Title -> Job Position) | identified |
-| MA-N-009 | DECU/HPI/OQ metric definitions | S7, S8.2 | `model/metrics.yaml`: formulae, inputs, units, and guardrails as data | identified |
-| MA-N-010 | RBAC and supervision rule set | S5.10, S9.2 | Machine-readable policy statements for autonomy boundaries and escalation triggers | identified |
-| MA-N-011 | Legal liability mapping | S9.1 | Liability matrix (Fig 6.0) as structured data: failure mode x actor x liability type | identified |
-| MA-N-012 | Language rules linter config | governance/ | Automated D-004 and embargo check runnable in CI | identified |
+| MA-N-001 | Digital Employee instance schema | S4.1.1 (hallmarks), Appendix B | `model/schemas/digital-employee.schema.json` | specified |
+| MA-N-002 | Charter form schema | Appendix B | `model/forms/charter.form.yaml` | specified |
+| MA-N-003 | Business case form schema | Appendix C, S8.3 | `model/forms/business-case.form.yaml` | specified |
+| MA-N-004 | KPI dashboard form schema | Appendix D | `model/forms/kpi-dashboard.form.yaml` | specified |
+| MA-N-005 | DNA test as decision table | S4.1.3 (Table 2.1) | `model/dna-test.yaml`: six criteria, eight candidate concepts, all-P qualification rule | built |
+| MA-N-006 | Metamodel conformance mapping | S4.1, model extension | Conformance report of `de:DigitalEmployee` against `dea:Actor` and OpenDEA core constraints | identified |
+| MA-N-007 | Relationship integrity rules | S4.2, model relationships | Rule set: every `requires`/`performs`/`supports`/`measured_by` target resolves in the referenced OpenDEA catalog or is marked `unverified` | identified |
+| MA-N-008 | Role taxonomy conformance | Appendix A | Validation of the catalog seed against the six role categories, interaction modes, and risk levels | identified |
+| MA-N-009 | DECU/HPI/OQ metric definitions | S8.2.2 (Tables 6.0, 6.1) | `model/metrics.yaml`: formulae, components, ranges, OQ dimensions, KPI groups as data | built |
+| MA-N-010 | Autonomy and supervision rule set | S4.6, S6.1.3 | Machine-readable policy statements for autonomy tiers, authority boundaries, and escalation triggers | identified |
+| MA-N-011 | Legal liability mapping | S9.1 (Fig 6.0) | Liability matrix as structured data: failure mode x actor (vendor, organization, manager) x liability type | identified |
+| MA-N-012 | Language rules linter config | governance/ | D-004 and embargo checks, runnable locally and in CI | built |
 
 ## Automation tasks (MA-A)
 
 | ID | Task | Source (spec) | Machine asset | Status |
 |---|---|---|---|---|
 | MA-A-001 | Specification ingestion pipeline | All sections | Parser that emits entity and relationship instances from specification prose into `catalog/` | identified |
-| MA-A-002 | DECU calculator | S7.1, S8.2 | Executable: agent-hour equivalents, throughput, automation potential, hourly rate -> DECU | identified |
-| MA-A-003 | Hybrid requisition generator | S8.4 | Tool that emits a requisition instance (Fig 5.1 fields) from a role and task list | identified |
-| MA-A-004 | KPI dashboard generator | S7.4 | Generator producing a dashboard definition from a Digital Employee instance | identified |
-| MA-A-005 | Repository validators (CI) | governance/, schemas | CI workflow: schema validation, D-004 lint, embargo lint, relationship resolution | identified |
+| MA-A-002 | DECU and HPI calculator | S8.2.2 | `scripts/decu.py`: DECU and HPI computed from component ranges read from `model/metrics.yaml`; warns on out-of-range inputs | verified |
+| MA-A-003 | Hybrid requisition generator | S8.4 (Fig 5.1) | Tool that emits a requisition instance from a role and task list | identified |
+| MA-A-004 | KPI dashboard generator | Appendix D | Generator producing a dashboard definition from a Digital Employee instance | identified |
+| MA-A-005 | Repository validators (CI) | governance/, schemas | `scripts/validate.py` plus `.github/workflows/validate.yml`: D-004, embargo, YAML/JSON parse, image links, DNA test coherence, catalog conventions, metric ranges | verified |
 | MA-A-006 | Documentation pipeline | All sections | Build that publishes the specification, model, and catalog as a static site | identified |
 | MA-A-007 | Template instantiator | templates/ | CLI that instantiates charter, business case, and KPI dashboard templates with validation | identified |
-| MA-A-008 | Business case modeller | S10 | FTE vs DECU cost model with CapEx/OpEx treatment per the accounting paradigms of S10 | identified |
+| MA-A-008 | Business case modeller | S8.3 (Tables 6.4, 6.5) | FTE vs DECU cost model with the CapEx to OpEx treatment of the specification | identified |
+
+## Verification notes
+
+- MA-A-002: `python3 scripts/decu.py --demo` and an explicit complex-case
+  invocation both ran to exit code 0; out-of-range inputs emit a warning to
+  stderr rather than failing silently.
+- MA-A-005: `python3 scripts/validate.py` reports `OK: 52 checks passed` on the
+  clean tree. A negative test (an em dash, an embargoed term, and a broken image
+  link in a scratch file) produced `FAILED: 3 problem(s)` and exit code 1, so
+  the validators are not false-green.
 
 ## Operating rule
 

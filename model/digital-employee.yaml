@@ -3,72 +3,109 @@
 # de:DigitalEmployee specializes dea:Actor, the OpenDEA core entity defined as
 # "a performer of enterprise processes - human, team, system, or AI agent".
 version: 0.1.0
+source:
+  document: Digital / AI Employee v1.0.0 (2026)
+  authoritative_definition: docs/specification/specification-section-04-defining-digital-employee.md
 entities:
 - id: de:DigitalEmployee
   name: Digital Employee
   abstract: false
   specializes: dea:Actor
   definition: >-
-    An AI-powered software agent or a constellation of agents designed and
-    legally deployed to execute tasks and functions traditionally performed by
-    human employees. It integrates into the enterprise not merely as a tool,
-    but as a digital worker capable of reasoning, deciding, and acting with a
-    defined scope of autonomy. (Authoritative definition: specification
-    section 3.)
+    An AI-enabled, organizationally integrated non-human agent with sustained
+    operational identity, governed role clarity, and auditable decision rights
+    that augments and extends human employee capability while maintaining
+    transparent accountability within enterprise governance frameworks.
   lifecycle: scaffold
   properties:
-  # The properties below are the machine-readable projection of the six
-  # hallmarks (specification section 3.2) and the charter (Appendix C).
-  - id: de:performsRealWork
-    name: Performs Real Work
+  # The six hallmarks (specification section 4.1.1). All six are required:
+  # a concept failing any single criterion is not a Digital Employee.
+  - id: de:roleBasedTaskOwnership
+    name: Role-Based Task Ownership
     type: boolean
     hallmark: 1
-    definition: Executes consequential, end-to-end workflows; not a passive assistant.
-  - id: de:takesDirection
-    name: Takes Instructions and Direction
+    required: true
+    definition: Holds a defined organizational role with owned tasks, not a generic tool invocation.
+  - id: de:boundedAutonomy
+    name: Bounded Autonomy
     type: boolean
     hallmark: 2
-    definition: Receives mission, scope, and targets from a manager; does not define its own goals.
-  - id: de:autonomyWithinGuardrails
-    name: Autonomy within Guardrails
+    required: true
+    definition: Operates independently within explicit authority limits and approval gates; autonomy is calibrated to risk.
+  - id: de:persistentOrgIdentity
+    name: Persistent Org Identity
     type: boolean
     hallmark: 3
-    definition: Independent execution bounded by policies, permissions, and escalation triggers.
-  - id: de:accountableToSomeone
-    name: Accountable to Someone
+    required: true
+    definition: Carries a sustained organizational identity (DE-ID, credentials, reporting lines) that persists over time.
+  - id: de:collaborativeCapability
+    name: Collaborative Capability
     type: boolean
     hallmark: 4
-    definition: A named human owner is accountable for behavior, output, and compliance.
-  - id: de:representsEnterprise
-    name: Represents the Enterprise
+    required: true
+    definition: Works with humans and other agents through defined delegation, handoff, and escalation patterns.
+  - id: de:lifecycleGovernance
+    name: Lifecycle Governance
     type: boolean
     hallmark: 5
-    definition: Actions reflect the enterprise's brand, tone, and policies.
-  - id: de:accessesEnterpriseSystems
-    name: Accesses Enterprise Systems
+    required: true
+    definition: Is created, onboarded, reviewed, improved, and decommissioned under an explicit lifecycle.
+  - id: de:auditabilityCompliance
+    name: Auditability and Compliance
     type: boolean
     hallmark: 6
-    definition: Operates through governed identities and permissions across enterprise systems.
+    required: true
+    definition: Produces decision logs, telemetry, and explanations sufficient for audit and regulatory review.
+  # Platform capabilities (specification section 4.2, Table 2.2)
+  - id: de:platformCapabilities
+    name: Digital Employee Platform Capabilities
+    type: enum_multi
+    values:
+    - identity-access-management
+    - orchestration
+    - memory-knowledge
+    - observability-audit
+    - security-compliance
+    - skill-development
+    - organization-hierarchy
+    - agent-lifecycle-management
+    definition: DEP features the instance's platform must provide (Table 2.2).
+  - id: de:interactionMode
+    name: Human Interaction Mode
+    type: enum
+    values: [analyze, assist, augment, collaborative]
+    definition: Position on the Appendix A interaction ladder.
+  - id: de:riskLevel
+    name: Risk Level
+    type: enum
+    values: [low, low-medium, medium, medium-high, high]
+    definition: Risk class from the Appendix A role taxonomy.
+  - id: de:autonomyTier
+    name: Autonomy Tier
+    type: enum
+    values: [full-autonomy, constrained-with-approval-gates, human-in-the-loop]
+    definition: Governance calibration for the instance's actions (section 4.6).
+  # Form properties
   - id: de:charter
     name: Charter
     type: form
     form_ref: model/forms/charter.form.yaml
-    definition: The constituting document of the instance (Appendix C).
+    definition: The constituting document of the instance (Appendix B).
   - id: de:businessCase
     name: Business Case
     type: form
     form_ref: model/forms/business-case.form.yaml
-    definition: The justification artefact (Appendix B.2, section 10).
+    definition: The justification artefact (Appendix C, section 8.3).
   - id: de:kpiDashboard
     name: KPI Dashboard
     type: form
     form_ref: model/forms/kpi-dashboard.form.yaml
-    definition: The management instrument of the Operate stage (section 7.4).
+    definition: The management instrument of the Operate stage (Appendix D).
   - id: de:lifecycleStage
     name: Lifecycle Stage
     type: enum
-    values: [created, configured, adapted, operating, improving, expanded, reassigned, decommissioned]
-    definition: Digital lifecycle stage per section 4.2.
+    values: [created, onboarded, operating, reviewed, improving, redeployed, decommissioned]
+    definition: Lifecycle position per section 5.2.4 and Figure 4.0.
 relationships:
 # Target prefixes resolve to OpenDEA catalog repositories
 # (technehub-labs/dea-catalog-*). Instances assert targets as `unverified`
@@ -78,13 +115,13 @@ relationships:
   source: de:DigitalEmployee
   target: dea:Role
   catalog: technehub-labs/dea-catalog-roles
-  definition: The role (taxonomy, Appendix A) the instance is hired into.
+  definition: The role or role category the instance is deployed into (Appendix A).
 - id: de:requires
   name: requires
   source: de:DigitalEmployee
   target: dea:Skill
   catalog: technehub-labs/dea-catalog-skills
-  definition: A skill the role requires (Appendix A).
+  definition: A skill the role requires.
 - id: de:supports
   name: supports
   source: de:DigitalEmployee
@@ -102,13 +139,13 @@ relationships:
   source: de:DigitalEmployee
   target: dea:Metric
   catalog: technehub-labs/dea-catalog-metrics
-  definition: A metric (role KPI, DECU, HPI, OQ input) that measures the instance.
+  definition: A metric (DECU, HPI, OQ input, KPI dashboard measure) that measures the instance.
 - id: de:accountableTo
   name: accountable_to
   source: de:DigitalEmployee
   target: dea:Actor
   catalog: technehub-labs/dea-catalog-actors
-  definition: The named human owner (hallmark 4).
+  definition: The named human manager accountable for the instance (charter, Appendix B).
 - id: de:memberOf
   name: member_of
   source: de:DigitalEmployee
@@ -120,10 +157,10 @@ relationships:
   source: de:DigitalEmployee
   target: dea:DigitalIdentity
   catalog: technehub-labs/dea-catalog-digital-identities
-  definition: The governed identity through which the instance acts (hallmark 6).
+  definition: The governed DE identity through which the instance acts (Table 2.2, IAM).
 - id: de:answerableTo
   name: answerable_to
   source: de:DigitalEmployee
   target: dea:Stakeholder
   catalog: technehub-labs/dea-catalog-stakeholders
-  definition: A stakeholder with oversight interest (ethics committee, risk, compliance).
+  definition: A stakeholder with oversight interest (AI ethics board, risk, compliance).

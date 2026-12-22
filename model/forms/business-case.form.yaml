@@ -1,18 +1,23 @@
-# Form Definition - Digital Employee Business Case (Appendix B.2, section 10)
+# Form Definition - Digital Employee Business Case (source paper, Appendix C)
 id: de:form-business-case
 name: Digital Employee Business Case
 version: 0.1.0
 scope: One proposed Digital Employee instance or role deployment.
 sections:
-- id: need
-  fields: [task_portfolio_baseline, fte_cost_baseline]
-- id: solution
-  fields: [role_refs, instance_plan, decu_contribution]
-- id: costs
-  fields: [build_cost, operate_cost, capex_opex_treatment]
-- id: benefits
-  fields: [capacity_gain, quality_gain, speed_gain, hpi_effect]
-- id: risks
-  fields: [risk_register_refs, legal_assessment_ref]
+- id: executive-summary
+  fields: [opportunity_statement, proposed_role, expected_impact, investment_required, roi_timeline]
+- id: current-state-analysis
+  fields: [process_description, pain_points, human_capacity_constraints, opportunity_cost]
+- id: future-state-design
+  fields: [role_definition, human_digital_workflow, technology_requirements, integration_points]
+- id: financial-analysis
+  fields: [development_costs_one_time, operational_costs_recurring,
+           benefit_human_time_freed, benefit_quality_improvement,
+           benefit_speed_improvement, benefit_scale_enablement,
+           roi_npv_3y, payback_period]
+- id: risk-assessment
+  fields: [technical_risks, organizational_risks, regulatory_risks, ethical_risks]
+- id: implementation-plan
+  fields: [phases_and_timeline, resource_requirements, success_metrics, governance_structure]
 - id: recommendation
-  fields: [decision, conditions]
+  fields: [go_no_go_decision, next_steps_if_approved]

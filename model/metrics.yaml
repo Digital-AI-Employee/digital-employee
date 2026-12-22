@@ -1,0 +1,77 @@
+# Digital Employee metrics as data (source paper, section 8.2.2)
+version: 0.1.0
+source: docs/specification/specification-section-08-market-and-procurement.md
+metrics:
+- id: de:metric-decu
+  name: Digital Employee Capacity Unit
+  acronym: DECU
+  definition: >-
+    One DECU approximates the productive equivalent of one human hour at a
+    specified task complexity, adjusted for agent capability advantages (speed,
+    scale, availability) and limitations (judgment, creativity, relationship).
+  formula: base_agent_hours * task_complexity_factor * quality_adjustment * integration_coefficient
+  components:
+  - id: base_agent_hours
+    definition: Raw agent operating time.
+    baseline: 1.0
+  - id: task_complexity_factor
+    definition: Multiplier for task sophistication.
+    range: [0.5, 2.0]
+    notes: 0.5 simple, 2.0 complex
+  - id: quality_adjustment
+    definition: Correction for error rates and rework needs.
+    range: [0.8, 1.2]
+    notes: 0.8 high error, 1.2 superior quality
+  - id: integration_coefficient
+    definition: Factor for system integration depth.
+    range: [0.6, 1.4]
+    notes: 0.6 limited integration, 1.4 deep integration
+  unit: human-hour-equivalent
+- id: de:metric-hpi
+  name: Hybrid Productivity Index
+  acronym: HPI
+  definition: Combined output of human and Digital Employee teams.
+  formula: (human_output_score * digital_output_score * synergy_factor) / (human_hours + decu_equivalent)
+  components:
+  - id: human_output_score
+    definition: Output contribution of the human team members.
+  - id: digital_output_score
+    definition: Output contribution of the Digital Employees.
+  - id: synergy_factor
+    definition: Multiplier for collaboration effects.
+    range: [1.2, 1.8]
+  - id: human_hours
+    definition: Human working hours consumed.
+  - id: decu_equivalent
+    definition: DECU contribution of the Digital Employees.
+  unit: output-per-capacity-unit
+- id: de:metric-oq
+  name: Orchestration Quotient
+  acronym: OQ
+  definition: Human effectiveness in directing and managing Digital Employees.
+  formula: qualitative_assessment
+  dimensions:
+  - id: goal_clarity
+    high_performance: Precise, prioritized objective specification
+    development_need: Vague or conflicting direction
+  - id: delegation_precision
+    high_performance: Appropriate task-agent matching
+    development_need: Over-delegation or under-utilization
+  - id: feedback_quality
+    high_performance: Timely, specific, actionable guidance
+    development_need: Delayed, generic, or absent feedback
+  - id: escalation_judgment
+    high_performance: Appropriate human intervention timing
+    development_need: Excessive escalation or dangerous absence
+  - id: integration_skill
+    high_performance: Seamless incorporation of agent output into human work
+    development_need: Fragmented or ignored agent contribution
+  unit: ordinal
+kpi_dashboard:
+  source: docs/specification/specification-appendix-d-kpi-dashboard.md
+  groups:
+  - productivity: [augmentation_ratio_decu_per_fte, human_value_index, digital_employee_utilization_rate, task_automation_rate, task_handling_efficiency_rate]
+  - quality: [error_rate_human_vs_digital, customer_satisfaction_pre_post, compliance_rate, rework_rate]
+  - employee_experience: [employee_satisfaction_score, burnout_indicators, after_hours_work_frequency, vacation_utilization_rate, voluntary_turnover_rate]
+  - business_impact: [revenue_per_employee, operating_margin, cycle_time_reduction, capacity_utilization, innovation_rate]
+  - risk_and_compliance: [ai_audit_findings, bias_detection_incidents, data_privacy_incidents, human_oversight_compliance_rate, regulatory_violations]
