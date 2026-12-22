@@ -1,0 +1,108 @@
+id: de:role-project-manager
+type: Role
+name: Project Manager
+description: Defines scope, develops plans, tracks progress, manages risks, and coordinates teams.
+version: 0.1.0
+lifecycle_status: active
+tags:
+- digital-employee
+- role-taxonomy
+- appendix-a
+metadata:
+  catalog: Digital-AI-Employee/digital-employee
+  metamodel_version: v0.3.0
+  taxonomy_ladder: Industry -> Segment -> Function -> Role Group -> Role -> Job Title -> Job Description
+  function: Project Management
+  role_group: Delivery
+  kpis: on-time delivery, budget adherence, scope creep, stakeholder satisfaction
+  potential_risks: project delays, budget overruns, failure to deliver, team conflicts
+  constraints: human approval for major changes to scope, budget, or timeline
+relationships:
+- id: de:rel-project-manager-requires-project-planning
+  source_id: de:role-project-manager
+  target_id: skills:skill-project-planning
+  relationship_type: requires
+  status: proposed
+  rationale: Skill from the Appendix A role definition; unverified until dea-catalog-skills publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
+- id: de:rel-project-manager-requires-risk-management
+  source_id: de:role-project-manager
+  target_id: skills:skill-risk-management
+  relationship_type: requires
+  status: proposed
+  rationale: Skill from the Appendix A role definition; unverified until dea-catalog-skills publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
+- id: de:rel-project-manager-requires-communication
+  source_id: de:role-project-manager
+  target_id: skills:skill-communication
+  relationship_type: requires
+  status: proposed
+  rationale: Skill from the Appendix A role definition; unverified until dea-catalog-skills publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
+- id: de:rel-project-manager-requires-stakeholder-management
+  source_id: de:role-project-manager
+  target_id: skills:skill-stakeholder-management
+  relationship_type: requires
+  status: proposed
+  rationale: Skill from the Appendix A role definition; unverified until dea-catalog-skills publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
+- id: de:rel-project-manager-measured-by-on-time-delivery
+  source_id: de:role-project-manager
+  target_id: metrics:metric-on-time-delivery
+  relationship_type: measured_by
+  status: proposed
+  rationale: Role KPI from the Appendix A role definition; unverified until dea-catalog-metrics publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
+- id: de:rel-project-manager-measured-by-budget-adherence
+  source_id: de:role-project-manager
+  target_id: metrics:metric-budget-adherence
+  relationship_type: measured_by
+  status: proposed
+  rationale: Role KPI from the Appendix A role definition; unverified until dea-catalog-metrics publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
+- id: de:rel-project-manager-measured-by-scope-creep
+  source_id: de:role-project-manager
+  target_id: metrics:metric-scope-creep
+  relationship_type: measured_by
+  status: proposed
+  rationale: Role KPI from the Appendix A role definition; unverified until dea-catalog-metrics publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
+- id: de:rel-project-manager-measured-by-stakeholder-satisfaction
+  source_id: de:role-project-manager
+  target_id: metrics:metric-stakeholder-satisfaction
+  relationship_type: measured_by
+  status: proposed
+  rationale: Role KPI from the Appendix A role definition; unverified until dea-catalog-metrics publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified

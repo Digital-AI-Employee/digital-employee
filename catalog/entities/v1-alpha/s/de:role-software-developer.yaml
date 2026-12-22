@@ -1,0 +1,108 @@
+id: de:role-software-developer
+type: Role
+name: Software Developer
+description: Designs, develops, tests, and deploys applications; writes and debugs code; collaborates with engineers.
+version: 0.1.0
+lifecycle_status: active
+tags:
+- digital-employee
+- role-taxonomy
+- appendix-a
+metadata:
+  catalog: Digital-AI-Employee/digital-employee
+  metamodel_version: v0.3.0
+  taxonomy_ladder: Industry -> Segment -> Function -> Role Group -> Role -> Job Title -> Job Description
+  function: Software Engineering
+  role_group: Engineering
+  kpis: code quality, defect rate, on-time delivery, application performance
+  potential_risks: security vulnerabilities, intellectual property infringement, technical debt
+  constraints: code review by a senior developer before deployment
+relationships:
+- id: de:rel-software-developer-requires-programming-languages
+  source_id: de:role-software-developer
+  target_id: skills:skill-programming-languages
+  relationship_type: requires
+  status: proposed
+  rationale: Skill from the Appendix A role definition; unverified until dea-catalog-skills publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
+- id: de:rel-software-developer-requires-software-design
+  source_id: de:role-software-developer
+  target_id: skills:skill-software-design
+  relationship_type: requires
+  status: proposed
+  rationale: Skill from the Appendix A role definition; unverified until dea-catalog-skills publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
+- id: de:rel-software-developer-requires-debugging
+  source_id: de:role-software-developer
+  target_id: skills:skill-debugging
+  relationship_type: requires
+  status: proposed
+  rationale: Skill from the Appendix A role definition; unverified until dea-catalog-skills publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
+- id: de:rel-software-developer-requires-testing
+  source_id: de:role-software-developer
+  target_id: skills:skill-testing
+  relationship_type: requires
+  status: proposed
+  rationale: Skill from the Appendix A role definition; unverified until dea-catalog-skills publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
+- id: de:rel-software-developer-measured-by-code-quality
+  source_id: de:role-software-developer
+  target_id: metrics:metric-code-quality
+  relationship_type: measured_by
+  status: proposed
+  rationale: Role KPI from the Appendix A role definition; unverified until dea-catalog-metrics publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
+- id: de:rel-software-developer-measured-by-defect-rate
+  source_id: de:role-software-developer
+  target_id: metrics:metric-defect-rate
+  relationship_type: measured_by
+  status: proposed
+  rationale: Role KPI from the Appendix A role definition; unverified until dea-catalog-metrics publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
+- id: de:rel-software-developer-measured-by-on-time-delivery
+  source_id: de:role-software-developer
+  target_id: metrics:metric-on-time-delivery
+  relationship_type: measured_by
+  status: proposed
+  rationale: Role KPI from the Appendix A role definition; unverified until dea-catalog-metrics publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
+- id: de:rel-software-developer-measured-by-application-performance
+  source_id: de:role-software-developer
+  target_id: metrics:metric-application-performance
+  relationship_type: measured_by
+  status: proposed
+  rationale: Role KPI from the Appendix A role definition; unverified until dea-catalog-metrics publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified

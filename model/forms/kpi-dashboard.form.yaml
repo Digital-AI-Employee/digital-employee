@@ -1,0 +1,16 @@
+# Form Definition - Digital Employee KPI Dashboard (section 7.4)
+id: de:form-kpi-dashboard
+name: Digital Employee KPI Dashboard
+version: 0.1.0
+scope: One operating Digital Employee instance; feeds HPI and OQ.
+sections:
+- id: performance
+  fields: [role_kpi_refs, targets, actuals]
+- id: capacity
+  fields: [decu_contribution, utilization]
+- id: reliability
+  fields: [uptime, error_rate, mttr]
+- id: compliance
+  fields: [policy_violations, escalation_count, audit_findings]
+- id: quality
+  fields: [output_review_scores, rework_rate]

@@ -1,0 +1,18 @@
+# Form Definition - Digital Employee Business Case (Appendix B.2, section 10)
+id: de:form-business-case
+name: Digital Employee Business Case
+version: 0.1.0
+scope: One proposed Digital Employee instance or role deployment.
+sections:
+- id: need
+  fields: [task_portfolio_baseline, fte_cost_baseline]
+- id: solution
+  fields: [role_refs, instance_plan, decu_contribution]
+- id: costs
+  fields: [build_cost, operate_cost, capex_opex_treatment]
+- id: benefits
+  fields: [capacity_gain, quality_gain, speed_gain, hpi_effect]
+- id: risks
+  fields: [risk_register_refs, legal_assessment_ref]
+- id: recommendation
+  fields: [decision, conditions]

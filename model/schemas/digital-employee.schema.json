@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Digital-AI-Employee/digital-employee/model/schemas/digital-employee.schema.json",
+  "title": "Digital Employee Instance Schema",
+  "description": "A Digital Employee instance conforming to de:DigitalEmployee (model/digital-employee.yaml). Conformance requires all six hallmark properties to be true (specification section 3.2).",
+  "type": "object",
+  "required": ["id", "type", "name", "version", "lifecycle_status", "hallmarks", "charter_ref", "relationships"],
+  "properties": {
+    "id": {"type": "string", "pattern": "^de:digital-employee-[a-z0-9-]+$"},
+    "type": {"const": "DigitalEmployee"},
+    "name": {"type": "string"},
+    "description": {"type": "string"},
+    "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "lifecycle_status": {"enum": ["proposed", "active", "suspended", "retired"]},
+    "hallmarks": {
+      "type": "object",
+      "required": ["performsRealWork", "takesDirection", "autonomyWithinGuardrails", "accountableToSomeone", "representsEnterprise", "accessesEnterpriseSystems"],
+      "properties": {
+        "performsRealWork": {"const": true},
+        "takesDirection": {"const": true},
+        "autonomyWithinGuardrails": {"const": true},
+        "accountableToSomeone": {"const": true},
+        "representsEnterprise": {"const": true},
+        "accessesEnterpriseSystems": {"const": true}
+      },
+      "additionalProperties": false
+    },
+    "lifecycle_stage": {"enum": ["created", "configured", "adapted", "operating", "improving", "expanded", "reassigned", "decommissioned"]},
+    "charter_ref": {"type": "string", "description": "Path or URI of the approved charter instance."},
+    "business_case_ref": {"type": "string"},
+    "kpi_dashboard_ref": {"type": "string"},
+    "metadata": {"type": "object"},
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "source_id", "target_id", "relationship_type", "status"],
+        "properties": {
+          "id": {"type": "string"},
+          "source_id": {"type": "string"},
+          "target_id": {"type": "string"},
+          "relationship_type": {"enum": ["performs", "requires", "supports", "participates_in", "measured_by", "accountable_to", "member_of", "held_by", "answerable_to"]},
+          "status": {"enum": ["proposed", "verified", "rejected"]},
+          "rationale": {"type": "string"},
+          "provenance": {"type": "object"}
+        }
+      }
+    }
+  }
+}

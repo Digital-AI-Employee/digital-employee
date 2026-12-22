@@ -1,0 +1,129 @@
+# Metamodel Extension - Digital Employee (prefix: de)
+# Aligns to OpenDEA dea-metamodel (see metamodel-pointer.yaml).
+# de:DigitalEmployee specializes dea:Actor, the OpenDEA core entity defined as
+# "a performer of enterprise processes - human, team, system, or AI agent".
+version: 0.1.0
+entities:
+- id: de:DigitalEmployee
+  name: Digital Employee
+  abstract: false
+  specializes: dea:Actor
+  definition: >-
+    An AI-powered software agent or a constellation of agents designed and
+    legally deployed to execute tasks and functions traditionally performed by
+    human employees. It integrates into the enterprise not merely as a tool,
+    but as a digital worker capable of reasoning, deciding, and acting with a
+    defined scope of autonomy. (Authoritative definition: specification
+    section 3.)
+  lifecycle: scaffold
+  properties:
+  # The properties below are the machine-readable projection of the six
+  # hallmarks (specification section 3.2) and the charter (Appendix C).
+  - id: de:performsRealWork
+    name: Performs Real Work
+    type: boolean
+    hallmark: 1
+    definition: Executes consequential, end-to-end workflows; not a passive assistant.
+  - id: de:takesDirection
+    name: Takes Instructions and Direction
+    type: boolean
+    hallmark: 2
+    definition: Receives mission, scope, and targets from a manager; does not define its own goals.
+  - id: de:autonomyWithinGuardrails
+    name: Autonomy within Guardrails
+    type: boolean
+    hallmark: 3
+    definition: Independent execution bounded by policies, permissions, and escalation triggers.
+  - id: de:accountableToSomeone
+    name: Accountable to Someone
+    type: boolean
+    hallmark: 4
+    definition: A named human owner is accountable for behavior, output, and compliance.
+  - id: de:representsEnterprise
+    name: Represents the Enterprise
+    type: boolean
+    hallmark: 5
+    definition: Actions reflect the enterprise's brand, tone, and policies.
+  - id: de:accessesEnterpriseSystems
+    name: Accesses Enterprise Systems
+    type: boolean
+    hallmark: 6
+    definition: Operates through governed identities and permissions across enterprise systems.
+  - id: de:charter
+    name: Charter
+    type: form
+    form_ref: model/forms/charter.form.yaml
+    definition: The constituting document of the instance (Appendix C).
+  - id: de:businessCase
+    name: Business Case
+    type: form
+    form_ref: model/forms/business-case.form.yaml
+    definition: The justification artefact (Appendix B.2, section 10).
+  - id: de:kpiDashboard
+    name: KPI Dashboard
+    type: form
+    form_ref: model/forms/kpi-dashboard.form.yaml
+    definition: The management instrument of the Operate stage (section 7.4).
+  - id: de:lifecycleStage
+    name: Lifecycle Stage
+    type: enum
+    values: [created, configured, adapted, operating, improving, expanded, reassigned, decommissioned]
+    definition: Digital lifecycle stage per section 4.2.
+relationships:
+# Target prefixes resolve to OpenDEA catalog repositories
+# (technehub-labs/dea-catalog-*). Instances assert targets as `unverified`
+# until the target catalog publishes the referenced entity.
+- id: de:performs
+  name: performs
+  source: de:DigitalEmployee
+  target: dea:Role
+  catalog: technehub-labs/dea-catalog-roles
+  definition: The role (taxonomy, Appendix A) the instance is hired into.
+- id: de:requires
+  name: requires
+  source: de:DigitalEmployee
+  target: dea:Skill
+  catalog: technehub-labs/dea-catalog-skills
+  definition: A skill the role requires (Appendix A).
+- id: de:supports
+  name: supports
+  source: de:DigitalEmployee
+  target: dea:BusinessCapability
+  catalog: technehub-labs/dea-catalog-business-capabilities
+  definition: A business capability the instance's work supports.
+- id: de:participatesIn
+  name: participates_in
+  source: de:DigitalEmployee
+  target: dea:BusinessProcess
+  catalog: technehub-labs/dea-catalog-business-processes
+  definition: A business process the instance executes or augments.
+- id: de:measuredBy
+  name: measured_by
+  source: de:DigitalEmployee
+  target: dea:Metric
+  catalog: technehub-labs/dea-catalog-metrics
+  definition: A metric (role KPI, DECU, HPI, OQ input) that measures the instance.
+- id: de:accountableTo
+  name: accountable_to
+  source: de:DigitalEmployee
+  target: dea:Actor
+  catalog: technehub-labs/dea-catalog-actors
+  definition: The named human owner (hallmark 4).
+- id: de:memberOf
+  name: member_of
+  source: de:DigitalEmployee
+  target: dea:OrganizationalUnit
+  catalog: technehub-labs/dea-catalog-organizational-units
+  definition: The organizational unit the instance reports into.
+- id: de:heldBy
+  name: held_by
+  source: de:DigitalEmployee
+  target: dea:DigitalIdentity
+  catalog: technehub-labs/dea-catalog-digital-identities
+  definition: The governed identity through which the instance acts (hallmark 6).
+- id: de:answerableTo
+  name: answerable_to
+  source: de:DigitalEmployee
+  target: dea:Stakeholder
+  catalog: technehub-labs/dea-catalog-stakeholders
+  definition: A stakeholder with oversight interest (ethics committee, risk, compliance).

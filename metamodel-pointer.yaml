@@ -1,0 +1,10 @@
+# Pins the OpenDEA metamodel version this repository aligns to.
+# Same convention as the OpenDEA catalog repositories.
+metamodel:
+  repository: technehub-labs/dea-metamodel
+  version: v0.3.0
+  path: metamodel/dea-metamodel.yaml
+extension:
+  repository: Digital-AI-Employee/digital-employee
+  path: model/digital-employee.yaml
+  prefix: de

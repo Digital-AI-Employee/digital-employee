@@ -1,0 +1,108 @@
+id: de:role-marketing-specialist
+type: Role
+name: Marketing Specialist
+description: Develops marketing campaigns, creates content, manages social media, and analyzes campaign performance.
+version: 0.1.0
+lifecycle_status: active
+tags:
+- digital-employee
+- role-taxonomy
+- appendix-a
+metadata:
+  catalog: Digital-AI-Employee/digital-employee
+  metamodel_version: v0.3.0
+  taxonomy_ladder: Industry -> Segment -> Function -> Role Group -> Role -> Job Title -> Job Description
+  function: Marketing
+  role_group: Demand Generation
+  kpis: website traffic, lead generation, conversion rates, brand engagement
+  potential_risks: brand damage from inappropriate content, legal issues (copyright, defamation), inability to adapt to rapidly changing trends
+  constraints: human review and approval of marketing materials before publication
+relationships:
+- id: de:rel-marketing-specialist-requires-content-creation
+  source_id: de:role-marketing-specialist
+  target_id: skills:skill-content-creation
+  relationship_type: requires
+  status: proposed
+  rationale: Skill from the Appendix A role definition; unverified until dea-catalog-skills publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
+- id: de:rel-marketing-specialist-requires-seo
+  source_id: de:role-marketing-specialist
+  target_id: skills:skill-seo
+  relationship_type: requires
+  status: proposed
+  rationale: Skill from the Appendix A role definition; unverified until dea-catalog-skills publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
+- id: de:rel-marketing-specialist-requires-social-media-management
+  source_id: de:role-marketing-specialist
+  target_id: skills:skill-social-media-management
+  relationship_type: requires
+  status: proposed
+  rationale: Skill from the Appendix A role definition; unverified until dea-catalog-skills publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
+- id: de:rel-marketing-specialist-requires-campaign-management
+  source_id: de:role-marketing-specialist
+  target_id: skills:skill-campaign-management
+  relationship_type: requires
+  status: proposed
+  rationale: Skill from the Appendix A role definition; unverified until dea-catalog-skills publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
+- id: de:rel-marketing-specialist-measured-by-website-traffic
+  source_id: de:role-marketing-specialist
+  target_id: metrics:metric-website-traffic
+  relationship_type: measured_by
+  status: proposed
+  rationale: Role KPI from the Appendix A role definition; unverified until dea-catalog-metrics publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
+- id: de:rel-marketing-specialist-measured-by-lead-generation
+  source_id: de:role-marketing-specialist
+  target_id: metrics:metric-lead-generation
+  relationship_type: measured_by
+  status: proposed
+  rationale: Role KPI from the Appendix A role definition; unverified until dea-catalog-metrics publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
+- id: de:rel-marketing-specialist-measured-by-conversion-rate
+  source_id: de:role-marketing-specialist
+  target_id: metrics:metric-conversion-rate
+  relationship_type: measured_by
+  status: proposed
+  rationale: Role KPI from the Appendix A role definition; unverified until dea-catalog-metrics publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
+- id: de:rel-marketing-specialist-measured-by-brand-engagement
+  source_id: de:role-marketing-specialist
+  target_id: metrics:metric-brand-engagement
+  relationship_type: measured_by
+  status: proposed
+  rationale: Role KPI from the Appendix A role definition; unverified until dea-catalog-metrics publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified

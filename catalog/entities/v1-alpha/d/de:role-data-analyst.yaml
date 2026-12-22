@@ -1,0 +1,108 @@
+id: de:role-data-analyst
+type: Role
+name: Data Analyst
+description: Collects, cleans, and analyzes data; identifies trends and patterns; generates reports and dashboards.
+version: 0.1.0
+lifecycle_status: active
+tags:
+- digital-employee
+- role-taxonomy
+- appendix-a
+metadata:
+  catalog: Digital-AI-Employee/digital-employee
+  metamodel_version: v0.3.0
+  taxonomy_ladder: Industry -> Segment -> Function -> Role Group -> Role -> Job Title -> Job Description
+  function: Data and Analytics
+  role_group: Analysis
+  kpis: report accuracy, insight generation rate, dashboard utilization, data-processing time
+  potential_risks: data misinterpretation, privacy breaches, algorithmic bias
+  constraints: human review of insights before strategic decisions
+relationships:
+- id: de:rel-data-analyst-requires-statistical-analysis
+  source_id: de:role-data-analyst
+  target_id: skills:skill-statistical-analysis
+  relationship_type: requires
+  status: proposed
+  rationale: Skill from the Appendix A role definition; unverified until dea-catalog-skills publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
+- id: de:rel-data-analyst-requires-data-visualization
+  source_id: de:role-data-analyst
+  target_id: skills:skill-data-visualization
+  relationship_type: requires
+  status: proposed
+  rationale: Skill from the Appendix A role definition; unverified until dea-catalog-skills publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
+- id: de:rel-data-analyst-requires-sql
+  source_id: de:role-data-analyst
+  target_id: skills:skill-sql
+  relationship_type: requires
+  status: proposed
+  rationale: Skill from the Appendix A role definition; unverified until dea-catalog-skills publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
+- id: de:rel-data-analyst-requires-pattern-recognition
+  source_id: de:role-data-analyst
+  target_id: skills:skill-pattern-recognition
+  relationship_type: requires
+  status: proposed
+  rationale: Skill from the Appendix A role definition; unverified until dea-catalog-skills publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
+- id: de:rel-data-analyst-measured-by-report-accuracy
+  source_id: de:role-data-analyst
+  target_id: metrics:metric-report-accuracy
+  relationship_type: measured_by
+  status: proposed
+  rationale: Role KPI from the Appendix A role definition; unverified until dea-catalog-metrics publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
+- id: de:rel-data-analyst-measured-by-insight-generation-rate
+  source_id: de:role-data-analyst
+  target_id: metrics:metric-insight-generation-rate
+  relationship_type: measured_by
+  status: proposed
+  rationale: Role KPI from the Appendix A role definition; unverified until dea-catalog-metrics publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
+- id: de:rel-data-analyst-measured-by-dashboard-utilization
+  source_id: de:role-data-analyst
+  target_id: metrics:metric-dashboard-utilization
+  relationship_type: measured_by
+  status: proposed
+  rationale: Role KPI from the Appendix A role definition; unverified until dea-catalog-metrics publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
+- id: de:rel-data-analyst-measured-by-data-processing-time
+  source_id: de:role-data-analyst
+  target_id: metrics:metric-data-processing-time
+  relationship_type: measured_by
+  status: proposed
+  rationale: Role KPI from the Appendix A role definition; unverified until dea-catalog-metrics publishes the target.
+  provenance:
+    type: discovery
+    reference: docs/specification/specification-appendix-a-role-taxonomy.md
+    asserted_by: catalog-seed
+    verification_status: unverified
