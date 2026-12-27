@@ -26,13 +26,16 @@ produces, and a status. Status values: `identified`, `specified`, `built`,
 | MA-N-003 | Business case form schema | Appendix C, S8.3 | `model/forms/business-case.form.yaml` | specified |
 | MA-N-004 | KPI dashboard form schema | Appendix D | `model/forms/kpi-dashboard.form.yaml` | specified |
 | MA-N-005 | DNA test as decision table | S4.1.3 (Table 2.1) | `model/dna-test.yaml`: six criteria, eight candidate concepts, all-P qualification rule | built |
-| MA-N-006 | Metamodel conformance mapping | S4.1, model extension | Conformance report of `de:DigitalEmployee` against `dea:Actor` and OpenDEA core constraints | identified |
-| MA-N-007 | Relationship integrity rules | S4.2, model relationships | Rule set: every `requires`/`performs`/`supports`/`measured_by` target resolves in the referenced OpenDEA catalog or is marked `unverified` | identified |
-| MA-N-008 | Role taxonomy conformance | Appendix A | Validation of the catalog seed against the six role categories, interaction modes, and risk levels | identified |
+| MA-N-006 | Metamodel conformance mapping | S4.1, model extension | `docs/traceability/opendea-conformance.yaml`: resolved bindings, paths and upstream findings, checked by `scripts/probe_conformance.py` | verified |
+| MA-N-007 | Relationship integrity rules | S4.2, model relationships | `scripts/probe_conformance.py`: every relationship resolves to a canonical upstream id and is admissible in its own direction | verified |
+| MA-N-008 | Role taxonomy conformance | Appendix A | The six role categories held as a local concept type with unverified upstream role mappings; see `docs/decisions/ADR-DE-003.md` | built |
 | MA-N-009 | DECU/HPI/OQ metric definitions | S8.2.2 (Tables 6.0, 6.1) | `model/metrics.yaml`: formulae, components, ranges, OQ dimensions, KPI groups as data | built |
 | MA-N-010 | Autonomy and supervision rule set | S4.6, S6.1.3 | Machine-readable policy statements for autonomy tiers, authority boundaries, and escalation triggers | identified |
 | MA-N-011 | Legal liability mapping | S9.1 (Fig 6.0) | Liability matrix as structured data: failure mode x actor (vendor, organization, manager) x liability type | identified |
 | MA-N-012 | Language rules linter config | governance/ | D-004 and embargo checks, runnable locally and in CI | built |
+| MA-N-013 | Figure provenance manifest | Appendix A figures | `assets/figures/manifest.yaml`: figure number, caption, source page, extraction method, render resolution and verification method for all twelve figures | verified |
+| MA-N-014 | Source fidelity traceability | All sections | `docs/traceability/source-fidelity.yaml`: every specification section mapped to its source location and load-bearing items | verified |
+| MA-N-015 | Architecture decision records | Whole model | `docs/decisions/ADR-DE-001.md` to `ADR-DE-005.md`: placement, pin, role taxonomy, Definition wording, source rights | verified |
 
 ## Automation tasks (MA-A)
 
@@ -42,10 +45,12 @@ produces, and a status. Status values: `identified`, `specified`, `built`,
 | MA-A-002 | DECU and HPI calculator | S8.2.2 | `scripts/decu.py`: DECU and HPI computed from component ranges read from `model/metrics.yaml`; warns on out-of-range inputs | verified |
 | MA-A-003 | Hybrid requisition generator | S8.4 (Fig 5.1) | Tool that emits a requisition instance from a role and task list | identified |
 | MA-A-004 | KPI dashboard generator | Appendix D | Generator producing a dashboard definition from a Digital Employee instance | identified |
-| MA-A-005 | Repository validators (CI) | governance/, schemas | `scripts/validate.py` plus `.github/workflows/validate.yml`: D-004, embargo, YAML/JSON parse, image links, DNA test coherence, catalog conventions, metric ranges | verified |
+| MA-A-005 | Repository validators (CI) | governance/, schemas | `scripts/validate.py` plus `.github/workflows/validate.yml`: D-004, embargo, YAML/JSON parse, image links, DNA test coherence, catalog conventions, metric ranges, example conformance, figure manifest coverage, traceability coverage, pin agreement | verified |
 | MA-A-006 | Documentation pipeline | All sections | Build that publishes the specification, model, and catalog as a static site | identified |
 | MA-A-007 | Template instantiator | templates/ | CLI that instantiates charter, business case, and KPI dashboard templates with validation | identified |
 | MA-A-008 | Business case modeller | S8.3 (Tables 6.4, 6.5) | FTE vs DECU cost model with the CapEx to OpEx treatment of the specification | identified |
+| MA-A-009 | Conformance probe | Model extension | `scripts/probe_conformance.py`: entity resolution, relationship admissibility and direction, specialisation chain, path admissibility, run against the pinned upstream release in CI | verified |
+| MA-A-010 | Worked example instance | Model, forms | `examples/hybrid-team/`: an instance with charter, business case and KPI dashboard that validates against the JSON Schema | verified |
 
 ## Verification notes
 

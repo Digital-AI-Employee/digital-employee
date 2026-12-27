@@ -1,15 +1,19 @@
 # The Digital Employee
 
-**An authoritative definition, specification, model, catalog, and template set
-for AI agents as demotic extensions of the classic human employee.**
+**An authoritative definition, specification, model, catalog, and research
+programme for AI agents as demotic extensions of the classic human employee.**
 
-This repository is the seed for researching, postulating, designing, and
-advancing the Digital Employee concept. It carries the distilled seminal paper
-("Digital / AI Employee v1.0.0", 2026) as its specification, and expresses the
-concept as machine assets aligned with [OpenDEA](https://github.com/OpenDEA):
-business capabilities, business processes, skills, roles, actors, metrics,
-stakeholders, organizational units, and digital identities are referenced from
-the OpenDEA catalogs rather than duplicated here.
+The Digital Employee is an AI-enabled, organizationally integrated non-human
+agent that is employed: it holds a role, reports to a unit, answers to a named
+human, is measured against stated standards, and can be ended. It is not a tool
+with a licence.
+
+This repository is the seed for researching, discovering, postulating,
+designing, developing and advancing that concept. It carries the distilled
+seminal paper as its specification, expresses the concept as machine assets
+aligned to the [OpenDEA metamodel](https://github.com/technehub-labs/dea-metamodel),
+and separates the open research programme from the normative content so the
+specification can stay authoritative while the programme stays open.
 
 ## The Definition (authoritative)
 
@@ -29,21 +33,40 @@ The Definition changes only by change request (see `change-requests/`).
 A concept qualifies as a Digital Employee only if it satisfies all six
 criteria; there is no partial credit.
 
-1. **Role-Based Task Ownership**
-2. **Bounded Autonomy**
-3. **Persistent Org Identity**
-4. **Collaborative Capability**
-5. **Lifecycle Governance**
-6. **Auditability & Compliance**
+1. **Role-Based Task Ownership** - holds a defined organizational role with
+   owned tasks, not a generic tool invocation.
+2. **Bounded Autonomy** - operates independently within explicit authority
+   limits and approval gates, with autonomy calibrated to risk.
+3. **Persistent Org Identity** - carries a sustained organizational identity
+   that persists over time.
+4. **Collaborative Capability** - works with humans and other agents through
+   defined delegation, handoff and escalation patterns.
+5. **Lifecycle Governance** - is created, onboarded, reviewed, improved and
+   decommissioned under an explicit lifecycle.
+6. **Auditability and Compliance** - produces decision logs, telemetry and
+   explanations sufficient for audit and regulatory review.
 
 > If you cannot "fire" your AI tool for poor performance, it is not a Digital
 > Employee. Firing implies a role, accountability, and a lifecycle predicated on
 > goal ownership with organizational performance obligations.
 
-The pass/fail matrix (Table 2.1, the "DNA test") that separates a Digital
-Employee from an AI Agent, ChatBot, CoPilot, Autonomous Agent, RPABot, and
-Virtual Assistant is machine-readable in
-[`model/dna-test.yaml`](model/dna-test.yaml).
+The pass/fail matrix (the "DNA test") that separates a Digital Employee from an
+AI Agent, ChatBot, CoPilot, Autonomous Agent, RPA Bot and Virtual Assistant is
+machine-readable in [`model/dna-test.yaml`](model/dna-test.yaml), and is
+enforced by the repository validator.
+
+### What a Digital Employee is not
+
+The distinction is load-bearing, and the specification treats it as a
+qualification test rather than a matter of emphasis.
+
+| Not this | Because |
+|---|---|
+| An AI Agent | An agent has capability. A Digital Employee additionally has an organizational identity, a role and an accountable human. |
+| A ChatBot or Virtual Assistant | A conversational interface has no operational agency, no role and no accountability. |
+| A CoPilot | A co-pilot assists a human who retains the goal. A Digital Employee owns tasks in its own right. |
+| An autonomous agent | Autonomy without an authority boundary, an oversight arrangement and an escalation target is a governance failure, not a capability. |
+| A renamed application | Renaming an existing system does not make it an agent, and certainly does not make it employed. |
 
 ## The measurement model
 
@@ -56,23 +79,86 @@ Virtual Assistant is machine-readable in
 Machine-readable definitions: [`model/metrics.yaml`](model/metrics.yaml).
 Calculator: [`scripts/decu.py`](scripts/decu.py).
 
+Autonomy is never a boolean. The specification calibrates it against risk and
+reversibility, which is why the tiers in the model are named behaviours rather
+than levels of freedom.
+
+## OpenDEA alignment
+
+`de:DigitalEmployee` is an actor that is also an agent. The core
+specialisation is `dea:Actor`; the agent refinement is declared at profile
+level in [`profiles/digital-employee/profile.yaml`](profiles/digital-employee/profile.yaml).
+Both decisions are recorded in
+[`docs/decisions/ADR-DE-001.md`](docs/decisions/ADR-DE-001.md).
+
+The upstream metamodel is pinned to a released tag, and the pin resolves:
+
+| | |
+|---|---|
+| Upstream | [technehub-labs/dea-metamodel](https://github.com/technehub-labs/dea-metamodel) at tag `v1.0.0` |
+| Path | `metamodel/dea-metamodel.yaml` |
+| Sha256 | `1dbf8ac92193b24ae93cab52f362872324307014e14494dd3f3f71fa17e8d546` |
+
+Every relationship in the model binds a canonical upstream relationship id, in
+the canonical direction, with both ends admitted by that relationship's own
+type lists:
+
+| Digital Employee | Upstream relation | Direction |
+|---|---|---|
+| Responsible for a role | `dea:responsible-for` | outbound |
+| Performs a business process | `dea:performs` | outbound |
+| Supports a business capability | `dea:supports` | outbound |
+| Uses a digital identity | `dea:uses` | outbound |
+| Holds an agent skill | `dea:has-skill` | outbound |
+| Is authorized by an authority | `dea:authorized-by` | outbound |
+| Is constrained by a policy | `dea:constrained-by` | outbound |
+| Has human oversight | `dea:has-oversight` | outbound |
+| Escalates to an actor | `dea:escalates-to` | outbound |
+| Makes a decision | `dea:makes` | outbound |
+| Accesses knowledge or memory | `dea:accesses` | outbound |
+| Is accountable to a human actor | `dea:accountable-for` | inbound |
+| Is delegated to by a human actor | `dea:delegates` | inbound |
+| Is composed by an organizational unit | `dea:composes` | inbound |
+
+Three relations the paper asserts are expressed as two-hop paths, because the
+upstream metamodel admits the second hop only from a different kind of entity:
+skills arrive through the role, measurement through the supported business
+capability, and stakeholders through the performed business process. The
+reasons are recorded in
+[`docs/traceability/opendea-conformance.yaml`](docs/traceability/opendea-conformance.yaml),
+together with five findings this repository cannot fix unilaterally and intends
+to raise upstream.
+
+**This alignment is checked, not asserted.** The probe reads the upstream entity
+and relationship tables, not the upstream prose:
+
+```
+python3 scripts/probe_conformance.py <upstream metamodel> model/*.yaml
+```
+
 ## Repository map
 
 ```
-docs/specification/         Distilled paper: sections 1-13 + appendices A-D
-docs/machine-assets-task-register.md   Tasks leading to machine assets (MA-N normative, MA-A automation)
-model/digital-employee.yaml            de:DigitalEmployee (specializes dea:Actor)
-model/dna-test.yaml                    Table 2.1 as an evaluable decision table
-model/metrics.yaml                     DECU, HPI, OQ definitions as data
+docs/specification/         Distilled paper: sections 1-13 and appendices A-D
+docs/decisions/             Architecture decision records (ADR-DE-001 .. 005)
+docs/traceability/          Source fidelity map and OpenDEA conformance record
+docs/machine-assets-task-register.md   Tasks leading to machine assets
+model/digital-employee.yaml            de:DigitalEmployee, the local extension
+model/relationships.yaml               Canonical OpenDEA relationship bindings
+model/dna-test.yaml                    The DNA test as an evaluable decision table
+model/metrics.yaml                     DECU, HPI and OQ definitions as data
 model/schemas/                         JSON Schema for Digital Employee instances
-model/forms/                           Charter, business case, KPI dashboard form definitions
+model/forms/                           Instance, charter, business case, KPI dashboard
+profiles/digital-employee/             The local profile over the upstream agentic profile
 catalog/entities/v1-alpha/             Appendix A role categories as entity instances
-templates/                             Charter, business case, KPI dashboard document templates
-assets/figures/                        The 12 figures of the source paper
-governance/                            Language rules (D-004, standards embargo)
-change-requests/                       Change request procedure and CR-DE-001
-scripts/                               DECU calculator and repository validators
-metamodel-pointer.yaml                 Pointer to the OpenDEA metamodel
+research/                              The open research programme (non-normative)
+examples/                              Worked examples (non-normative)
+templates/                             Charter, business case, KPI dashboard templates
+assets/figures/                        The twelve figures, with a provenance manifest
+governance/                            Language rules and source rights
+change-requests/                       Change request procedure and open CRs
+scripts/                               Conformance probe, DECU calculator, validators
+metamodel-pointer.yaml                 The pin on the upstream metamodel
 VERSION, CHANGELOG.md                  Version and change history
 ```
 
@@ -85,37 +171,49 @@ VERSION, CHANGELOG.md                  Version and change history
 | 3 | The Step Shift: Why Now? |
 | 4 | Defining "Digital Employee" (authoritative Definition, hallmarks, DNA test, DEP) |
 | 5 | The CHRO's New Playbook (DECU capacity modeling, OQ, ethical charter) |
-| 6 | How Digital Employees Operate (symbiosis, grunt work transfer, escalation, 24/7) |
+| 6 | How Digital Employees Operate (symbiosis, delegation, escalation, 24/7) |
 | 7 | Redefining Human Contribution (de-drudgery, compressed work week, balance) |
 | 8 | Market and Procurement Management (DECU/HPI/OQ, portfolio planning, investment) |
 | 9 | Legal and Social Guardrails (liability, global landscape, social license) |
 | 10 | Call to Action (foundation, acceleration, scaling) |
 | 11 | Recommendations (CEO, COO, CHRO, CFO) |
 | 12 | Conclusion, terms and abbreviations, references |
-| 13 | Administrative Appendix (version history, acknowledgments) |
+| 13 | Administrative Appendix (version history, acknowledgements) |
 | A | Reference Digital Employee Role Taxonomy |
 | B | Sample Digital Employee Charter |
 | C | Sample Digital Employee Business Case Template |
 | D | Sample Key Performance Indicators Dashboard |
 
-## OpenDEA alignment
+## The research programme
 
-`de:DigitalEmployee` specializes `dea:Actor` ("a performer of enterprise
-processes - human, team, system, or AI agent"). Its typed relationships resolve
-into OpenDEA catalogs:
+Everything under [`research/`](research/) is **non-normative**. It may propose,
+challenge or refine the specification, but only a change request can alter
+normative content. The programme is seeded with twelve research questions,
+eight hypotheses, four bounded experiments and an evidence register.
 
-- `performs -> Role` (`technehub-labs/dea-catalog-roles`)
-- `requires -> Skill` (`technehub-labs/dea-catalog-skills`)
-- `supports -> BusinessCapability` (`technehub-labs/dea-catalog-business-capabilities`)
-- `participates_in -> BusinessProcess` (`technehub-labs/dea-catalog-business-processes`)
-- `measured_by -> Metric` (`technehub-labs/dea-catalog-metrics`)
-- `accountable_to -> Actor` (`technehub-labs/dea-catalog-actors`)
-- `member_of -> OrganizationalUnit` (`technehub-labs/dea-catalog-organizational-units`)
-- `held_by -> DigitalIdentity` (`technehub-labs/dea-catalog-digital-identities`)
-- `answerable_to -> Stakeholder` (`technehub-labs/dea-catalog-stakeholders`)
+The evidence register is deliberately honest about its current state: the
+primary source and this repository's own verified material are registered, and
+the absence of independent external evidence is recorded as such rather than
+papered over.
 
-Instances assert external targets as `unverified` until the target catalog
-publishes the entity.
+## Source fidelity
+
+Every normative claim in this repository traces to the source document, and
+every figure carries recorded provenance: figure number, caption, source page,
+extraction method and verification method.
+
+- Source map: [`docs/traceability/source-fidelity.yaml`](docs/traceability/source-fidelity.yaml)
+- Figure provenance: [`assets/figures/manifest.yaml`](assets/figures/manifest.yaml)
+
+Figures were verified computationally rather than by eye. Each of the twelve
+maps to exactly one source page; ten match that page's embedded raster by
+aspect ratio to within 0.35 percent, and the remaining two, whose pages are
+predominantly vector artwork, were confirmed by direct pixel comparison
+against a render of the claimed page.
+
+The source document itself is not redistributed here. See
+[`docs/decisions/ADR-DE-005.md`](docs/decisions/ADR-DE-005.md) and
+[`governance/source-rights.md`](governance/source-rights.md).
 
 ## Machine assets
 
@@ -134,8 +232,25 @@ identifies the tasks that turn this specification into machine assets:
 python3 scripts/validate.py
 ```
 
-Checks D-004 character rules, the standards embargo, YAML/JSON well-formedness,
-instance conformance to the JSON Schema, and DNA test coherence.
+Checks D-004 character rules, the standards embargo, YAML and JSON
+well-formedness, image link resolution, DNA test coherence, catalog entity
+conventions and metric range well-formedness.
+
+```
+python3 scripts/probe_conformance.py <upstream metamodel> model/*.yaml
+```
+
+Checks the model against the pinned upstream metamodel: entity resolution,
+relationship admissibility and direction, specialisation chain legality, pin
+resolution and path admissibility. Both scripts exit non-zero on failure, and
+both are exercised by negative tests so the gates are not false-green.
+
+## Governance
+
+The Definition, the model, the schemas, the forms and the catalog entities
+change only by change request, recorded in [`change-requests/`](change-requests/).
+Language rules, including the standards-body embargo, are in
+[`governance/language-rules.md`](governance/language-rules.md).
 
 ## License
 

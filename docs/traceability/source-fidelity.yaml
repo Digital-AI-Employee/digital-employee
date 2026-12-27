@@ -1,0 +1,129 @@
+# Source fidelity record - Digital Employee
+#
+# The mapping from the source document's normative content to this repository's
+# distillation of it. Each row names the source location, what the source
+# establishes, and where that content lives here.
+#
+# The source document is not redistributed by this repository. The map exists so
+# that a reader can check the fidelity of the distillation against the source
+# they hold, without this repository having to distribute it.
+version: 0.2.0
+source_document: Digital / AI Employee v1.0.0 (2026)
+source_page_count: 46
+verified_on: 2026-12-27
+verification_method: >-
+  The source text was extracted page by page. Every section heading, table
+  caption, figure caption, formula, numeric range and criteria set in the
+  repository's specification was located in the extracted text and compared
+  against it. The twelve figures were additionally verified computationally
+  against renders of their source pages; see assets/figures/manifest.yaml.
+sections:
+- source_section: 1
+  source_title: Executive Summary
+  repository: docs/specification/specification-section-01-executive-summary.md
+- source_section: 2
+  source_title: Introduction
+  repository: docs/specification/specification-section-02-introduction.md
+  load_bearing:
+  - The Step Shift framing and the four-C history of work
+  - The relational view between the concepts, shown in Figure 3.0
+- source_section: 3
+  source_title: The Step Shift - Why Now
+  repository: docs/specification/specification-section-03-the-step-shift.md
+  load_bearing:
+  - The maturity ladder of augmented work, shown in Figure 2.1
+  - The new non-human workforce, shown in Figure 1.0
+- source_section: 4
+  source_title: Defining Digital Employee
+  repository: docs/specification/specification-section-04-defining-digital-employee.md
+  load_bearing:
+  - The Definition, section 4.1
+  - The six hallmarks, section 4.1.1
+  - The DNA test as a pass/fail matrix over eight candidate concepts, Table 2.1
+  - The Digital Employee Platform features, Table 2.2
+  - The agentic AI foundation capabilities, section 4.6
+- source_section: 5
+  source_title: The CHRO New Playbook
+  repository: docs/specification/specification-section-05-chro-playbook.md
+  load_bearing:
+  - The human versus digital lifecycle comparison, shown in Figure 4.0
+  - The ethical charter and the capacity modelling that underpins it
+- source_section: 6
+  source_title: How Digital Employees Operate
+  repository: docs/specification/specification-section-06-how-digital-employees-operate.md
+  load_bearing:
+  - The human-agent symbiosis model, section 6.1
+  - The orchestration layer, delegation patterns and escalation matrix, section 6.1.3
+  - Asynchronous collaboration and the night shift, section 6.3
+- source_section: 7
+  source_title: Redefining Human Contribution
+  repository: docs/specification/specification-section-07-redefining-human-contribution.md
+- source_section: 8
+  source_title: Market and Procurement Management
+  repository: docs/specification/specification-section-08-market-and-procurement.md
+  load_bearing:
+  - The DECU formula and its four components with their ranges, Table 6.0
+  - The HPI formula and its synergy factor range
+  - The Orchestration Quotient and its five dimensions, Table 6.1
+  - The capacity mix sample, Table 6.2
+  - The workforce scaling mechanisms, Table 6.3
+  - The workforce investment shift, Table 6.4
+  - The recruitment to procurement shift, Table 6.5
+  - The procurement and hybrid requisition figures, Figures 5.0 and 5.1
+- source_section: 9
+  source_title: Legal and Social Guardrails
+  repository: docs/specification/specification-section-09-legal-and-social-guardrails.md
+  load_bearing:
+  - The legal liability flow, shown in Figure 6.0
+  - The regulatory landscape and the heatmap, shown in Figure 6.1
+  - The social licence requirement, section 9.3
+- source_section: 10
+  source_title: Call to Action
+  repository: docs/specification/specification-section-10-call-to-action.md
+- source_section: 11
+  source_title: Recommendations
+  repository: docs/specification/specification-section-11-recommendations.md
+- source_section: 12
+  source_title: Conclusion
+  repository: docs/specification/specification-section-12-conclusion.md
+  load_bearing:
+  - The abbreviations and acronyms list, source section 12.2.1
+  - The references list, source section 12.2.2
+- source_section: 13
+  source_title: Administrative Appendix
+  repository: docs/specification/specification-section-13-administrative-appendix.md
+  load_bearing:
+  - The version history and the release history
+- source_appendix: A
+  source_title: Reference Digital Employee Role Taxonomy
+  repository: docs/specification/specification-appendix-a-role-taxonomy.md
+  load_bearing:
+  - The six role categories with their human interaction modes and risk levels
+- source_appendix: B
+  source_title: Sample Digital Employee Charter
+  repository: docs/specification/specification-appendix-b-charter.md
+- source_appendix: C
+  source_title: Sample Digital Employee Business Case Template
+  repository: docs/specification/specification-appendix-c-business-case.md
+- source_appendix: D
+  source_title: Sample Key Performance Indicators Dashboard
+  repository: docs/specification/specification-appendix-d-kpi-dashboard.md
+figures:
+  manifest: assets/figures/manifest.yaml
+  count: 12
+  verification: >-
+    Every figure's caption was located in the source text and mapped to a
+    source page; every one of those pages carries exactly one embedded raster
+    object; and the published figure's aspect ratio matches that raster to
+    within 0.35 percent for ten of the twelve, the remainder verified by direct
+    pixel comparison against a render of the claimed page.
+known_gaps: []
+gaps_note: >-
+  No content gap between the source and the distillation was found. Every
+  section, appendix, table, formula, numeric range and criteria set in the
+  source was located in this repository's specification and compared against
+  it. An earlier audit pass reported Table 6.4 and the section 12.2.1 heading
+  as missing; on re-check both were present, the audit search having used
+  wording that did not match the repository's own headings. That false positive
+  is recorded here rather than silently dropped, because a fidelity record that
+  has never been wrong is not evidence that it was checked carefully.

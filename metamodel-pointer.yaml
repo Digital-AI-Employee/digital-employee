@@ -1,9 +1,71 @@
-# Pins the OpenDEA metamodel version this repository aligns to.
-# Same convention as the OpenDEA catalog repositories.
+# Upstream metamodel pointer - Digital Employee concept repository.
+#
+# This pointer names a RELEASED upstream tag and a verified path within it.
+# It is not a compatibility range and not a branch name: every value below
+# was resolved against the upstream repository's tag list and its tree.
+#
+# Resolution evidence (2026-12-27):
+#   gh api repos/technehub-labs/dea-metamodel/tags
+#     -> v1.0.0, v0.12.0, v0.11.0, v0.10.0, v0.9.0, v0.8.0, v0.7.0, v0.6.0,
+#        v0.1.0-draft, v0.1.0-alpha
+#     There is no v0.3.0 tag. The v0.3.0 pointer in this repository therefore
+#     named nothing and resolved to no artefact.
+#   gh api repos/technehub-labs/dea-metamodel/contents/metamodel/dea-metamodel.yaml?ref=v1.0.0
+#     -> present, 167057 bytes
+#   gh api repos/technehub-labs/dea-metamodel/contents/VERSION?ref=v1.0.0
+#     -> 1.0.0
+#
+# Why the tag rather than the branch head: at the time of resolution the
+# branch head reported version 1.0.0 but carried 164 entities against the
+# tag's 142, and the upstream changelog lists CR-MET-025 (which introduces
+# dea:fulfills) and CR-MET-026 as Unreleased. A released tag is immutable, so
+# conformance checks against it remain reproducible.
+#
+# Consequence for this repository: at tag v1.0.0 there is no dea:fulfills
+# relationship and dea:measured-by does not admit dea:Actor as a source.
+# The canonical Actor-to-Role relation at this pin is dea:responsible-for.
+# See docs/decisions/ADR-DE-002.md for the full binding analysis.
 metamodel:
   repository: technehub-labs/dea-metamodel
-  version: v0.3.0
+  tag: v1.0.0
+  commit: 8da4ebf96f9855a1a1571952f225aaba36951183
   path: metamodel/dea-metamodel.yaml
+  version: 1.0.0
+  profile_paths:
+    agentic: metamodel/profiles/agentic
+  sha256: 1dbf8ac92193b24ae93cab52f362872324307014e14494dd3f3f71fa17e8d546
+  blob_sha: 3cc6440efcc7ef357780bcf264cdd39233b2fa7e
+  size_bytes: 167057
+
+# The range a consumer may resolve against and still expect this repository's
+# assertions to hold. Kept separate from the pin above: the pin says what this
+# repository was verified against, the range says what may be consumed.
+compatibility:
+  metamodel_version: "^1.0.0"
+  notes: >-
+    Verified against 1.0.0 only. A future release that adds or redefines an
+    entity or relationship used here requires re-running the conformance
+    probe before this range is widened.
+
+# Root model whose entity allocation the metamodel projects.
+root_model:
+  repository: technehub-labs/dea-architecture-framework
+  version: v0.9.3
+
+# Upstream catalogs this repository references. Instance-level references are
+# recorded as unverified until the target catalog publishes the referenced
+# entity; see docs/traceability/opendea-conformance.yaml.
+catalogs:
+  roles: technehub-labs/dea-catalog-roles
+  skills: technehub-labs/dea-catalog-skills
+  actors: technehub-labs/dea-catalog-actors
+  business_capabilities: technehub-labs/dea-catalog-business-capabilities
+  business_processes: technehub-labs/dea-catalog-business-processes
+  metrics: technehub-labs/dea-catalog-metrics
+  digital_identities: technehub-labs/dea-catalog-digital-identities
+  organizational_units: technehub-labs/dea-catalog-organizational-units
+  stakeholders: technehub-labs/dea-catalog-stakeholders
+
 extension:
   repository: Digital-AI-Employee/digital-employee
   path: model/digital-employee.yaml

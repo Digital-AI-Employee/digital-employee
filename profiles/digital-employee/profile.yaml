@@ -1,0 +1,95 @@
+# Digital Employee Profile (de:profile-digital-employee)
+#
+# A local profile over the OpenDEA metamodel, extending the upstream core and
+# agentic profiles with the Digital Employee concept. It follows the upstream
+# profile convention: a profile may extend, specialize, add entities,
+# relationships, classifications and constraints, and must not redefine core
+# semantics.
+#
+# This profile is where the Digital Employee's placement in the upstream entity
+# hierarchy is declared, because the placement cannot be expressed as a core
+# `dea:specializes` instance at the pinned release. See
+# docs/decisions/ADR-DE-001.md and docs/traceability/opendea-conformance.yaml.
+id: de:profile-digital-employee
+name: Digital Employee Profile
+version: 0.2.0
+status: draft
+depends_on:
+- dea:core
+- dea:agentic
+- dea:governance
+- dea:lifecycle
+scope: >-
+  The Digital Employee concept: an AI-enabled, organizationally integrated
+  non-human agent with sustained operational identity, governed role clarity
+  and auditable decision rights that augments and extends human employee
+  capability within enterprise governance frameworks.
+entities:
+- de:DigitalEmployee
+concepts:
+- id: de:digital-employee
+  name: Digital Employee
+  definition: >-
+    An AI-enabled, organizationally integrated non-human agent with sustained
+    operational identity, governed role clarity, and auditable decision rights
+    that augments and extends human employee capability while maintaining
+    transparent accountability within enterprise governance frameworks.
+  source: docs/specification/specification-section-04-defining-digital-employee.md
+# Profile-level specialisation.
+#
+# At tag v1.0.0 the upstream `dea:specializes` relationship admits these target
+# types: dea:Actor, dea:ArchitecturePattern, dea:ArchitectureState,
+# dea:TemporalEvent, dea:TemporalState, dea:BusinessCapability,
+# dea:BusinessProcess, dea:BusinessService, dea:Concept, dea:Capability,
+# dea:InformationSystemComponent, dea:Process.
+#
+# dea:Agent is NOT among them, so no entity can be declared a specialisation of
+# dea:Agent through a core `dea:specializes` instance. The upstream agentic
+# profile does not need it: it asserts the link in the other direction, namely
+# that dea:Agent specialises dea:Actor, with dea:Actor as an admissible target.
+#
+# The Digital Employee needs the agent semantics that hang off dea:Agent:
+# dea:has-skill, dea:authorized-by, dea:constrained-by, dea:has-oversight,
+# dea:escalates-to and dea:accesses all admit dea:Agent, and none of them
+# admits dea:Actor. Without the refinement below the Digital Employee could
+# not carry a skill, an authority, a policy, an oversight arrangement, an
+# escalation target or a knowledge access.
+#
+# The refinement is therefore declared here, as a profile-level extension, on
+# the same footing as the upstream agentic profile's own assertion. It extends
+# the vocabulary rather than redefining it: every core type list is untouched,
+# and the Digital Employee inherits the agent semantics that already exist
+# upstream.
+#
+# The upstream type-list gap is recorded as a finding in
+# docs/traceability/opendea-conformance.yaml and is intended to be raised with
+# the upstream metamodel programme, which would allow a future release to
+# express this link as a core specialisation.
+specializations:
+- source: de:DigitalEmployee
+  target: dea:Agent
+  basis: profile-extension
+  upstream_evidence: >-
+    Upstream agentic profile at metamodel/profiles/agentic/agent.yaml declares
+    as_enterprise_actor.specializes: dea:Actor, which places dea:Agent inside
+    the actor hierarchy. This profile places de:DigitalEmployee inside the agent
+    hierarchy, one step below the upstream actor root, so that a Digital
+    Employee carries both employee semantics and agent semantics.
+  rationale: >-
+    The paper's concept is an agent that is employed. Modelling it only as an
+    actor loses authority, delegation, policy, oversight, escalation and skill
+    semantics; modelling it only as an agent loses the organisational role,
+    reporting line and accountability to a human that the paper requires.
+  core_specialization: dea:Actor
+  core_specialization_note: >-
+    The core `dea:specializes` instance asserted by the model is
+    de:DigitalEmployee specialises dea:Actor, which is admissible at the pinned
+    release. The agent refinement is this profile-level extension.
+rules:
+- A Digital Employee is an actor that is also an agent. Neither half is optional.
+- A Digital Employee must hold a role, an authority, an oversight arrangement
+  and an escalation target before it may operate.
+- A Digital Employee without a named accountable human is not conformant.
+- Autonomy is never a boolean. It is a policy bound by risk and reversibility.
+- The six hallmarks are jointly required. Partial satisfaction is not
+  qualification.

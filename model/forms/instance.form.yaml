@@ -1,0 +1,37 @@
+# Form Definition - Digital Employee Instance Registration
+#
+# The registration record that brings a Digital Employee into being: the
+# identity, the organisational placement, the authority and the governance
+# bindings that must all exist before the instance may operate. This is the
+# form the specification's four lifecycle stages begin from.
+#
+# Relationship fields name canonical upstream OpenDEA relationship ids. The
+# binding table is model/relationships.yaml and the entity semantics are the
+# upstream metamodel at the release pinned in metamodel-pointer.yaml.
+id: de:form-instance
+name: Digital Employee Instance Registration
+version: 0.2.0
+scope: One Digital Employee instance; the record that authorises it to operate.
+sections:
+- id: identity
+  fields: [instance_id, name, description, version, lifecycle_stage,
+           digital_identity_ref, agent_profile_ref]
+- id: hallmarks
+  fields: [role_based_task_ownership, bounded_autonomy, persistent_org_identity,
+           collaborative_capability, lifecycle_governance, auditability_compliance]
+- id: organisational-placement
+  fields: [role_ref, supported_capability_ref, performed_process_ref,
+           organizational_unit_ref]
+- id: authority-and-policy
+  fields: [authority_ref, delegation_scope, delegation_duration,
+           delegation_conditions, delegation_revocation_terms, policy_ref]
+- id: oversight-and-escalation
+  fields: [human_oversight_ref, human_oversight_pattern, oversight_frequency,
+           escalation_target_actor_ref, escalation_triggers]
+- id: capability
+  fields: [agent_skill_refs, tool_refs, knowledge_refs, memory_ref]
+- id: measurement
+  fields: [performance_metric_refs, decu_target, hpi_target, oq_target]
+- id: governance
+  fields: [charter_ref, business_case_ref, kpi_dashboard_ref,
+           accountable_human_actor_ref, audit_trail_ref, review_frequency]

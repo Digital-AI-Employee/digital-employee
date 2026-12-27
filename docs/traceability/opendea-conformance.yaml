@@ -1,0 +1,230 @@
+# OpenDEA conformance record - Digital Employee
+#
+# The resolved bindings between this repository's model and the upstream
+# OpenDEA metamodel at the release pinned in metamodel-pointer.yaml.
+#
+# This is a record of what was RESOLVED, not a list of what is claimed. Every
+# row below was checked by scripts/probe_conformance.py against the upstream
+# entity and relationship tables at tag v1.0.0. The probe reports zero defects
+# on the model as it stands.
+#
+# Pin: technehub-labs/dea-metamodel tag v1.0.0
+#      commit 8da4ebf96f9855a1a1571952f225aaba36951183
+#      path   metamodel/dea-metamodel.yaml
+#      sha256 1dbf8ac92193b24ae93cab52f362872324307014e14494dd3f3f71fa17e8d546
+upstream_pin:
+  repository: technehub-labs/dea-metamodel
+  tag: v1.0.0
+  commit: 8da4ebf96f9855a1a1571952f225aaba36951183
+  path: metamodel/dea-metamodel.yaml
+  sha256: 1dbf8ac92193b24ae93cab52f362872324307014e14494dd3f3f71fa17e8d546
+  entities: 142
+  relationships: 104
+verified_on: 2026-12-27
+
+# Resolved direct bindings. Each names the local relation, the canonical
+# upstream relation it binds, and the direction. `direction: outbound` means the
+# Digital Employee is the source; `inbound` means the upstream relation runs
+# from the human or organisational side to the instance.
+bindings:
+- local: de:performs-role
+  upstream: dea:responsible-for
+  direction: outbound
+  target: dea:Role
+  upstream_catalog: technehub-labs/dea-catalog-roles
+  note: >-
+    The semantically preferred Actor-to-Role relation is dea:fulfills, which
+    upstream introduces under CR-MET-025. That change is Unreleased and does
+    not exist at this pin, so the binding uses dea:responsible-for and is
+    marked for review when the upstream next publishes.
+- local: de:performs-process
+  upstream: dea:performs
+  direction: outbound
+  target: dea:BusinessProcess
+  upstream_catalog: technehub-labs/dea-catalog-business-processes
+- local: de:supports-capability
+  upstream: dea:supports
+  direction: outbound
+  target: dea:BusinessCapability
+  upstream_catalog: technehub-labs/dea-catalog-business-capabilities
+- local: de:uses-digital-identity
+  upstream: dea:uses
+  direction: outbound
+  target: dea:DigitalIdentity
+  upstream_catalog: technehub-labs/dea-catalog-digital-identities
+- local: de:has-agent-skill
+  upstream: dea:has-skill
+  direction: outbound
+  target: dea:AgentSkill
+  upstream_catalog: technehub-labs/dea-catalog-skills
+- local: de:authorized-by
+  upstream: dea:authorized-by
+  direction: outbound
+  target: dea:Authority
+- local: de:constrained-by
+  upstream: dea:constrained-by
+  direction: outbound
+  target: dea:Policy
+- local: de:has-oversight
+  upstream: dea:has-oversight
+  direction: outbound
+  target: dea:HumanOversight
+- local: de:escalates-to
+  upstream: dea:escalates-to
+  direction: outbound
+  target: dea:Actor
+- local: de:makes-decision
+  upstream: dea:makes
+  direction: outbound
+  target: dea:Decision
+- local: de:accesses-knowledge
+  upstream: dea:accesses
+  direction: outbound
+  target: dea:Memory
+- local: de:accountable-to-human
+  upstream: dea:accountable-for
+  direction: inbound
+  target: de:DigitalEmployee
+  upstream_catalog: technehub-labs/dea-catalog-actors
+- local: de:delegated-by-human
+  upstream: dea:delegates
+  direction: inbound
+  target: de:DigitalEmployee
+- local: de:composed-by-unit
+  upstream: dea:composes
+  direction: inbound
+  target: de:DigitalEmployee
+  upstream_catalog: technehub-labs/dea-catalog-organizational-units
+
+# Resolved two-hop paths. The paper asserts each of these facts about a Digital
+# Employee, but the upstream metamodel admits the second hop only from a
+# different kind of entity, so the fact is recorded as a path rather than
+# asserted as a direct edge.
+paths:
+- local: de:requires-skill
+  upstream: dea:requires
+  from: de:DigitalEmployee
+  to: dea:Skill
+  hops:
+  - source: de:DigitalEmployee
+    upstream_relationship: dea:responsible-for
+    target: dea:Role
+  - source: dea:Role
+    upstream_relationship: dea:requires
+    target: dea:Skill
+  reason: >-
+    dea:requires admits dea:Role as its source and does not admit an actor, so
+    the instance inherits the skills of the role it is responsible for.
+- local: de:measured-by-metric
+  upstream: dea:measured-by
+  from: de:DigitalEmployee
+  to: dea:PerformanceMetric
+  hops:
+  - source: de:DigitalEmployee
+    upstream_relationship: dea:supports
+    target: dea:BusinessCapability
+  - source: dea:BusinessCapability
+    upstream_relationship: dea:measured-by
+    target: dea:PerformanceMetric
+  reason: >-
+    At this pin dea:measured-by does not admit dea:Actor as its source, so
+    measurement is asserted on the business capability the instance supports.
+- local: de:serves-stakeholder
+  upstream: dea:serves
+  from: de:DigitalEmployee
+  to: dea:Stakeholder
+  hops:
+  - source: de:DigitalEmployee
+    upstream_relationship: dea:performs
+    target: dea:BusinessProcess
+  - source: dea:BusinessProcess
+    upstream_relationship: dea:serves
+    target: dea:Stakeholder
+  reason: >-
+    No upstream relation admits an actor as the source of dea:serves, so the
+    instance serves stakeholders through the processes it performs.
+
+# Upstream findings that this repository cannot fix unilaterally. Each is
+# intended to be raised with the upstream metamodel programme.
+upstream_findings:
+- id: UP-F-001
+  severity: high
+  finding: >-
+    dea:fulfills, the canonical Actor-to-Role relation, does not exist at tag
+    v1.0.0. It is introduced upstream by CR-MET-025, which the upstream
+    changelog lists as Unreleased.
+  impact: >-
+    The Digital Employee must bind the Actor-to-Role relation to
+    dea:responsible-for at this pin. The binding is marked for review at the
+    next upstream release.
+  proposed_action: >-
+    Adopt dea:fulfills when an upstream release containing CR-MET-025 is
+    published, and re-run the conformance probe.
+- id: UP-F-002
+  severity: high
+  finding: >-
+    dea:Agent is not an admissible target of dea:specializes at tag v1.0.0,
+    although dea:Agent is an admissible source. No entity can therefore be
+    declared a specialisation of dea:Agent through a core specialisation
+    instance.
+  impact: >-
+    The Digital Employee's agent refinement is declared at profile level
+    rather than as a core specialisation. This is not a workaround of
+    convenience: without dea:Agent in its ancestry the Digital Employee is not
+    an admissible source of dea:specializes at all, and none of the six
+    agent-scoped relations would admit it.
+  proposed_action: >-
+    Request that the upstream metamodel programme add dea:Agent to the target
+    types of dea:specializes, so that an agent specialisation can be expressed
+    as a core instance.
+- id: UP-F-003
+  severity: medium
+  finding: >-
+    dea:measured-by does not admit dea:Actor as its source at tag v1.0.0.
+  impact: >-
+    Measurement of a Digital Employee is asserted on the business capability
+    it supports rather than on the instance.
+  proposed_action: >-
+    Consider admitting dea:Actor as a source of dea:measured-by, consistent
+    with the actor being a measurable subject.
+- id: UP-F-004
+  severity: medium
+  finding: >-
+    No upstream relation admits an actor as the source of dea:serves.
+  impact: >-
+    The relationship between a Digital Employee and an affected stakeholder is
+    expressed through the business process the instance performs.
+  proposed_action: >-
+    Consider whether an actor should be able to serve a stakeholder directly.
+- id: UP-F-005
+  severity: low
+  finding: >-
+    The upstream entity table at tag v1.0.0 records no `specializes` field on
+    any of its 142 entities. The Agent-to-Actor specialisation is asserted only
+    in the agentic profile at metamodel/profiles/agentic/agent.yaml.
+  impact: >-
+    A consumer reading only the entity table cannot discover the specialisation
+    hierarchy.
+  proposed_action: >-
+    Consider projecting the profile-declared specialisations into the entity
+    registry.
+
+# Upstream catalogue population, recorded as evidence that the referenced
+# vocabularies are populated. Population is not evidence that a particular
+# Digital Employee concept has a counterpart upstream.
+catalog_population:
+  roles: 1252
+  skills: 742
+  business_capabilities: 43
+  business_processes: 3883
+  metrics: 4436
+  digital_identities: 0
+  organizational_units: 0
+  stakeholders: 23
+  actors: 9
+  note: >-
+    Counts are entity YAML files under entities/ in each upstream catalogue at
+    the time of verification. The digital identity and organizational unit
+    catalogues are empty, so any instance-level reference to them in this
+    repository is necessarily a reference to a future record and is marked
+    unverified.

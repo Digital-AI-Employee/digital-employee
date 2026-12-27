@@ -1,18 +1,25 @@
 # Form Definition - Digital Employee Charter (source paper, Appendix B)
 id: de:form-charter
 name: Digital Employee Charter
-version: 0.1.0
+version: 0.2.0
 scope: One Digital Employee instance; approved before onboarding.
 sections:
 - id: purpose
   fields: [instance_id, name, purpose_statement, human_role_augmented, higher_value_work_enabled]
 - id: scope
-  fields: [authorized_activities, prohibited_activities, escalation_triggers]
+  fields: [authorized_activities, prohibited_activities, escalation_triggers,
+           authority_ref, policy_ref, escalation_target_actor_ref]
 - id: accountability
-  fields: [reports_to_actor_ref, oversight_frequency_and_method, audit_trail_contents]
+  fields: [reports_to_actor_ref, oversight_frequency_and_method, audit_trail_contents,
+           accountable_human_actor_ref, human_oversight_ref,
+           human_oversight_pattern, delegation_scope, delegation_conditions,
+           delegation_revocation_terms]
 - id: performance-standards
   fields: [quality_metrics, speed_metrics, accuracy_targets]
 - id: ethical-guidelines
   fields: [bias_prevention_controls, privacy_protection_measures, transparency_provisions]
 - id: review-cycle
   fields: [performance_review_frequency, charter_update_frequency]
+- id: opendea-bindings
+  fields: [role_ref, supported_capability_ref, performed_process_ref,
+           organizational_unit_ref, digital_identity_ref, agent_skill_refs]

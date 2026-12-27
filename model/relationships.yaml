@@ -1,0 +1,222 @@
+# OpenDEA relationship bindings - Digital Employee.
+#
+# Single source of truth for how a Digital Employee binds to the upstream
+# OpenDEA metamodel at the release pinned in metamodel-pointer.yaml
+# (technehub-labs/dea-metamodel, tag v1.0.0).
+#
+# Rules this table obeys, each checked mechanically by scripts/probe_conformance.py:
+#   1. Every `upstream_relationship` is a canonical upstream relationship id.
+#      No locally minted relationship id is used to shadow an upstream one.
+#   2. The source and target are admitted by that upstream relationship's own
+#      `source.types` and `target.types` lists.
+#   3. The direction is the canonical one. Where the paper's intent would
+#      require the reverse direction, the relation is expressed from the other
+#      end, or it is recorded under `derived_paths` as a two-hop path.
+#   4. `de:DigitalEmployee` carries the ancestry dea:Agent then dea:Actor, so it
+#      is admitted wherever an Actor or an Agent is admitted.
+#
+# The v0.1.0 table in this repository asserted nine relations under locally
+# minted ids. Six were direction-inverted or named differently from upstream,
+# one targeted an entity that does not exist upstream, and two had no canonical
+# counterpart at all. See change-requests/CR-DE-002.md for the defect list and
+# docs/decisions/ADR-DE-002.md for the pin analysis.
+version: 0.2.0
+upstream_pin: technehub-labs/dea-metamodel@v1.0.0
+local_entity: de:DigitalEmployee
+
+# Relations asserted directly on a Digital Employee instance.
+relationships:
+- id: de:performs-role
+  name: responsible_for
+  upstream_relationship: dea:responsible-for
+  source: de:DigitalEmployee
+  target: dea:Role
+  catalog: technehub-labs/dea-catalog-roles
+  definition: >-
+    The organizational role the instance is deployed into, and whose required
+    skills and responsibilities it carries (Appendix A).
+  note: >-
+    dea:fulfills is the semantically preferred Actor-to-Role relation, but it
+    does not exist at tag v1.0.0. It is introduced upstream by CR-MET-025, which
+    the upstream changelog lists as Unreleased. At the pinned release the
+    canonical Actor-to-Role relation is dea:responsible-for. Re-check this
+    binding when the upstream next publishes a release.
+
+- id: de:performs-process
+  name: performs
+  upstream_relationship: dea:performs
+  source: de:DigitalEmployee
+  target: dea:BusinessProcess
+  catalog: technehub-labs/dea-catalog-business-processes
+  definition: A business process the instance executes or augments.
+
+- id: de:supports-capability
+  name: supports
+  upstream_relationship: dea:supports
+  source: de:DigitalEmployee
+  target: dea:BusinessCapability
+  catalog: technehub-labs/dea-catalog-business-capabilities
+  definition: A business capability the instance's work supports.
+
+- id: de:uses-digital-identity
+  name: uses
+  upstream_relationship: dea:uses
+  source: de:DigitalEmployee
+  target: dea:DigitalIdentity
+  catalog: technehub-labs/dea-catalog-digital-identities
+  definition: >-
+    The governed Digital Employee identity through which the instance acts
+    (Table 2.2, identity and access management).
+
+- id: de:has-agent-skill
+  name: has-skill
+  upstream_relationship: dea:has-skill
+  source: de:DigitalEmployee
+  target: dea:AgentSkill
+  catalog: technehub-labs/dea-catalog-skills
+  definition: >-
+    A reusable competency the instance is competent to invoke. An AgentSkill is
+    a competence of the agent, which is distinct from a BusinessCapability,
+    which belongs to the enterprise.
+
+- id: de:authorized-by
+  name: authorized-by
+  upstream_relationship: dea:authorized-by
+  source: de:DigitalEmployee
+  target: dea:Authority
+  definition: >-
+    The authority under which the instance may decide and act. Capability to
+    act is not authority to act.
+
+- id: de:constrained-by
+  name: constrained-by
+  upstream_relationship: dea:constrained-by
+  source: de:DigitalEmployee
+  target: dea:Policy
+  definition: The policy, rule or constraint that bounds the instance's actions.
+
+- id: de:has-oversight
+  name: has-oversight
+  upstream_relationship: dea:has-oversight
+  source: de:DigitalEmployee
+  target: dea:HumanOversight
+  definition: >-
+    The human oversight arrangement governing the instance: approve before
+    action, review after action, intervene on exception, or continuous
+    supervision.
+
+- id: de:escalates-to
+  name: escalates-to
+  upstream_relationship: dea:escalates-to
+  source: de:DigitalEmployee
+  target: dea:Actor
+  definition: >-
+    The actor to whom the instance escalates when authority, confidence or
+    policy boundaries are exceeded. The paper's escalation matrix (section
+    6.1.3) is the local specification of when this relation is used.
+
+- id: de:makes-decision
+  name: makes
+  upstream_relationship: dea:makes
+  source: de:DigitalEmployee
+  target: dea:Decision
+  definition: A decision the instance makes within its delegated authority.
+
+- id: de:accesses-knowledge
+  name: accesses
+  upstream_relationship: dea:accesses
+  source: de:DigitalEmployee
+  target: dea:Memory
+  definition: >-
+    The knowledge, information or memory the instance reads. Bounded access
+    is part of the platform's memory and knowledge capability.
+
+# Relations asserted from the other end. The paper states these as facts about
+# the Digital Employee, but the upstream relation runs from the human or
+# organisational side, so the instance is the target.
+reverse_relationships:
+- id: de:accountable-to-human
+  name: accountable_for
+  upstream_relationship: dea:accountable-for
+  source: dea:Actor
+  target: de:DigitalEmployee
+  catalog: technehub-labs/dea-catalog-actors
+  definition: >-
+    The named human manager accountable for the instance (charter, Appendix B).
+    The upstream relation runs from the accountable actor to the agent, so the
+    instance is the target of the relation, not its source.
+
+- id: de:delegated-by-human
+  name: delegates
+  upstream_relationship: dea:delegates
+  source: dea:Actor
+  target: de:DigitalEmployee
+  definition: >-
+    The delegation of authority from a human actor to the instance. Delegation
+    carries explicit scope, constraints, duration, conditions and revocation.
+
+- id: de:composed-by-unit
+  name: composes
+  upstream_relationship: dea:composes
+  source: dea:OrganizationalUnit
+  target: de:DigitalEmployee
+  catalog: technehub-labs/dea-catalog-organizational-units
+  definition: >-
+    The organizational unit the instance reports into. The upstream relation
+    runs from the organizational unit to the actor it comprises.
+
+# Paths the paper asserts but which the upstream metamodel admits only
+# indirectly. These are recorded as explicit two-hop paths and are
+# deliberately NOT asserted as direct edges, because no upstream relation
+# admits a Digital Employee as the source of the second hop.
+derived_paths:
+- id: de:requires-skill
+  name: requires
+  from: de:DigitalEmployee
+  to: dea:Skill
+  hops:
+  - source: de:DigitalEmployee
+    target: dea:Role
+    upstream_relationship: dea:responsible-for
+  - source: dea:Role
+    target: dea:Skill
+    upstream_relationship: dea:requires
+  note: >-
+    The upstream requires relation admits a Role as its source, not an Actor.
+    The instance therefore acquires the skills of the role it is responsible
+    for, and the skill set is asserted on that role. The relation that carries
+    a skill directly onto an agent is dea:has-skill, which is bound above as
+    de:has-agent-skill.
+
+- id: de:measured-by-metric
+  name: measured-by
+  from: de:DigitalEmployee
+  to: dea:PerformanceMetric
+  hops:
+  - source: de:DigitalEmployee
+    target: dea:BusinessCapability
+    upstream_relationship: dea:supports
+  - source: dea:BusinessCapability
+    target: dea:PerformanceMetric
+    upstream_relationship: dea:measured-by
+  note: >-
+    At tag v1.0.0 the upstream measured-by relation does not admit an Actor as
+    its source. Measurement is therefore asserted on the business capability
+    the instance supports, and the instance inherits that measurement by
+    virtue of supporting the capability. The same measurement is carried on
+    the instance through the KPI dashboard form.
+
+- id: de:serves-stakeholder
+  name: serves
+  from: de:DigitalEmployee
+  to: dea:Stakeholder
+  hops:
+  - source: de:DigitalEmployee
+    target: dea:BusinessProcess
+    upstream_relationship: dea:performs
+  - source: dea:BusinessProcess
+    target: dea:Stakeholder
+    upstream_relationship: dea:serves
+  note: >-
+    No upstream relation admits an Actor as the source of serves. The
+    instance serves stakeholders through the business processes it performs.
