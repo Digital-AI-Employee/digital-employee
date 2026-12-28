@@ -2,3 +2,6 @@
 __pycache__/
 *.pyc
 .tmp/
+
+# Documentation pipeline build artefact (MA-A-006); reproduced from the repository
+site/

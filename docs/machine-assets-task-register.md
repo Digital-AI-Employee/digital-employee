@@ -46,7 +46,7 @@ produces, and a status. Status values: `identified`, `specified`, `built`,
 | MA-A-003 | Hybrid requisition generator | S8.4 (Fig 5.1) | `scripts/generate_requisition.py` with `model/forms/hybrid-requisition.form.yaml` and `model/stakeholder-map.yaml`: emits a requisition instance from a role and task list, aggregating task capabilities by assignee, enforcing the section 8.4 baselines in the source's own wording, and attaching the Figure 5.1 stakeholder map. The worked example `examples/hybrid-team/requisition.yaml` is drift-checked by `scripts/validate.py` | verified |
 | MA-A-004 | KPI dashboard generator | Appendix D | `scripts/generate_kpi_dashboard.py`: emits a dashboard definition from a Digital Employee instance, pairing the form's field ids with the appendix's metric names by reading the appendix and failing when the counts disagree, binding a metric only where the repository defines it (DECU, instance oversight) and emitting the rest with `binding: null` rather than an invented definition. The worked example `examples/hybrid-team/kpi-dashboard.definition.yaml` is drift-checked by `scripts/validate.py` | verified |
 | MA-A-005 | Repository validators (CI) | governance/, schemas | `scripts/validate.py` plus `.github/workflows/validate.yml`: D-004, embargo, YAML/JSON parse, image links, DNA test coherence, catalog conventions, metric ranges, example conformance, figure manifest coverage, traceability coverage, pin agreement | verified |
-| MA-A-006 | Documentation pipeline | All sections | Build that publishes the specification, model, and catalog as a static site | identified |
+| MA-A-006 | Documentation pipeline | All sections | `scripts/build_docs.py`: zero-dependency build of a static site into `site/` (gitignored build artefact) publishing README, the specification, the register, the model as data pages, and the catalog with derived tables rendered as HTML tables; links to repository files outside the published set point back to GitHub; `scripts/validate.py` rebuilds the site and fails when any local link does not resolve | verified |
 | MA-A-007 | Template instantiator | templates/ | CLI that instantiates charter, business case, and KPI dashboard templates with validation | identified |
 | MA-A-008 | Business case modeller | S8.3 (Tables 6.4, 6.5) | FTE vs DECU cost model with the CapEx to OpEx treatment of the specification | identified |
 | MA-A-009 | Conformance probe | Model extension | `scripts/probe_conformance.py`: entity resolution, relationship admissibility and direction, specialisation chain, path admissibility, run against the pinned upstream release in CI | verified |
@@ -85,7 +85,11 @@ produces, and a status. Status values: `identified`, `specified`, `built`,
 - MA-A-004: the generator pairs 24 metrics across the five Appendix D groups
   with the form's fields and fails when the counts disagree. A stale committed
   definition produced `FAILED: 1 problem(s)` and exit 1.
-- MA-A-005: `python3 scripts/validate.py` reports `OK: 236 checks passed` on the
+- MA-A-006: `--check` builds into a temporary directory and verifies that every
+  published page is present and every local href and src resolves inside the
+  site. A broken figure reference failed the gate twice (broken image link in
+  the source, unresolvable link in the built page) and exited 1.
+- MA-A-005: `python3 scripts/validate.py` reports `OK: 237 checks passed` on the
   clean tree. A negative test (an em dash, an embargoed term, and a broken image
   link in a scratch file) produced `FAILED: 3 problem(s)` and exit code 1, so
   the validators are not false-green.

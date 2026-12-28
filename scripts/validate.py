@@ -31,6 +31,8 @@ Checks, in order:
  16. The worked KPI dashboard definition is current against the instance, the
      form and metrics.yaml agree on the five groups, and every binding names an
      artefact that exists.
+ 17. The documentation pipeline builds the static site with every local link
+     resolving inside it.
 
 Exit code 0 when every check passes; 1 otherwise.
 """
@@ -705,6 +707,27 @@ def check_kpi_dashboard() -> None:
         errors.append("kpi: the definition must state that it carries no values")
 
 
+def check_docs_pipeline() -> None:
+    """The documentation pipeline builds the site with resolvable links."""
+    global checks_run
+    tool = ROOT / "scripts" / "build_docs.py"
+    if not tool.is_file():
+        errors.append("docs: scripts/build_docs.py is missing")
+        return
+    checks_run += 1
+    result = subprocess.run(
+        [sys.executable, str(tool), "--check"],
+        capture_output=True, text=True, cwd=str(ROOT),
+    )
+    if result.returncode != 0:
+        for line in (result.stdout + result.stderr).splitlines():
+            line = line.strip().lstrip("- ").strip()
+            if line.startswith("docs: "):
+                line = line[len("docs: "):]
+            if line and not line.startswith("FAILED:"):
+                errors.append(f"docs: {line}")
+
+
 def main() -> int:
     check_characters_and_embargo()
     check_parse()
@@ -721,6 +744,7 @@ def main() -> int:
     check_ingestion()
     check_requisition()
     check_kpi_dashboard()
+    check_docs_pipeline()
     if errors:
         print(f"FAILED: {len(errors)} problem(s) across {checks_run} checks")
         for err in errors:
