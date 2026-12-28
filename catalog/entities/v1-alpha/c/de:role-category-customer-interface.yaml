@@ -1,5 +1,5 @@
 id: de:role-category-customer-interface
-type: RoleCategory
+type: DigitalEmployeeRoleCategory
 name: Customer Interface
 description: Tier-1 support, FAQ bot, appointment setter.
 version: 0.1.0
@@ -10,12 +10,14 @@ tags:
 - appendix-a
 metadata:
   catalog: Digital-AI-Employee/digital-employee
-  metamodel_version: v0.3.0
+  metamodel_version: v1.0.0
   source: docs/specification/specification-appendix-a-role-taxonomy.md
   example_roles: Tier-1 support, FAQ bot, appointment setter.
   human_interaction_mode: Augment (with human escalation)
   risk_level: Medium-High
+  classification: local-concept-type
+  upstream_role_mapping: unverified
+  upstream_role_mapping_note: The source's Appendix A gives role CATEGORIES, not enterprise role records.
+    These are not asserted as upstream dea:Role instances and no upstream role mapping is claimed. See
+    docs/decisions/ADR-DE-003.md.
 relationships: []
-# Relationships to OpenDEA catalogs (skills, metrics, business capabilities)
-# are asserted only once the source specifies them; the Appendix A taxonomy
-# carries none. See task MA-N-007 in docs/machine-assets-task-register.md.

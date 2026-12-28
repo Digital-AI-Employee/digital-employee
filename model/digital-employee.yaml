@@ -1,16 +1,45 @@
 # Metamodel Extension - Digital Employee (prefix: de)
-# Aligns to OpenDEA dea-metamodel (see metamodel-pointer.yaml).
-# de:DigitalEmployee specializes dea:Actor, the OpenDEA core entity defined as
-# "a performer of enterprise processes - human, team, system, or AI agent".
-version: 0.1.0
+#
+# Aligns to the OpenDEA metamodel at the release pinned in metamodel-pointer.yaml
+# (technehub-labs/dea-metamodel, tag v1.0.0). Every relationship below binds a
+# CANONICAL upstream relationship id, in the canonical direction, with both ends
+# admitted by that upstream relationship's own source and target type lists.
+#
+# Placement (see docs/decisions/ADR-DE-001.md):
+#   The core specialisation is de:DigitalEmployee specialises dea:Actor, which
+#   is admissible at the pinned release because dea:Actor is an admissible
+#   target of dea:specializes.
+#
+#   The agent refinement, de:DigitalEmployee as an agent, is declared at
+#   profile level in profiles/digital-employee/profile.yaml rather than here.
+#   It cannot be a core `dea:specializes` instance at this release: the
+#   upstream target types of dea:specializes do not include dea:Agent, so no
+#   entity can specialise dea:Agent through the core relationship. The upstream
+#   agentic profile asserts the comparable link in the other direction, that
+#   dea:Agent specialises dea:Actor.
+#
+#   The refinement is not optional. The relations that carry authority,
+#   delegation, policy, oversight, escalation, skills and knowledge access all
+#   admit dea:Agent as their source and none of them admits dea:Actor, so
+#   without it a Digital Employee could hold no authority, be overseen by
+#   nobody, escalate to no one and carry no skill.
+version: 0.2.0
 source:
   document: Digital / AI Employee v1.0.0 (2026)
   authoritative_definition: docs/specification/specification-section-04-defining-digital-employee.md
+  upstream_pin: technehub-labs/dea-metamodel@v1.0.0
 entities:
 - id: de:DigitalEmployee
   name: Digital Employee
   abstract: false
   specializes: dea:Actor
+  # The agent refinement is a profile-level extension, declared in
+  # profiles/digital-employee/profile.yaml. It is listed here so the
+  # conformance probe can admit the Digital Employee wherever the upstream
+  # relations admit an agent, but it is NOT asserted as a core specialisation.
+  agent_refinement: dea:Agent
+  agent_refinement_basis: profile-extension
+  agent_refinement_profile: profiles/digital-employee/profile.yaml
   definition: >-
     An AI-enabled, organizationally integrated non-human agent with sustained
     operational identity, governed role clarity, and auditable decision rights
@@ -106,61 +135,3 @@ entities:
     type: enum
     values: [created, onboarded, operating, reviewed, improving, redeployed, decommissioned]
     definition: Lifecycle position per section 5.2.4 and Figure 4.0.
-relationships:
-# Target prefixes resolve to OpenDEA catalog repositories
-# (technehub-labs/dea-catalog-*). Instances assert targets as `unverified`
-# until the target catalog publishes the referenced entity.
-- id: de:performs
-  name: performs
-  source: de:DigitalEmployee
-  target: dea:Role
-  catalog: technehub-labs/dea-catalog-roles
-  definition: The role or role category the instance is deployed into (Appendix A).
-- id: de:requires
-  name: requires
-  source: de:DigitalEmployee
-  target: dea:Skill
-  catalog: technehub-labs/dea-catalog-skills
-  definition: A skill the role requires.
-- id: de:supports
-  name: supports
-  source: de:DigitalEmployee
-  target: dea:BusinessCapability
-  catalog: technehub-labs/dea-catalog-business-capabilities
-  definition: A business capability the instance's work supports.
-- id: de:participatesIn
-  name: participates_in
-  source: de:DigitalEmployee
-  target: dea:BusinessProcess
-  catalog: technehub-labs/dea-catalog-business-processes
-  definition: A business process the instance executes or augments.
-- id: de:measuredBy
-  name: measured_by
-  source: de:DigitalEmployee
-  target: dea:Metric
-  catalog: technehub-labs/dea-catalog-metrics
-  definition: A metric (DECU, HPI, OQ input, KPI dashboard measure) that measures the instance.
-- id: de:accountableTo
-  name: accountable_to
-  source: de:DigitalEmployee
-  target: dea:Actor
-  catalog: technehub-labs/dea-catalog-actors
-  definition: The named human manager accountable for the instance (charter, Appendix B).
-- id: de:memberOf
-  name: member_of
-  source: de:DigitalEmployee
-  target: dea:OrganizationalUnit
-  catalog: technehub-labs/dea-catalog-organizational-units
-  definition: The organizational unit the instance reports into.
-- id: de:heldBy
-  name: held_by
-  source: de:DigitalEmployee
-  target: dea:DigitalIdentity
-  catalog: technehub-labs/dea-catalog-digital-identities
-  definition: The governed DE identity through which the instance acts (Table 2.2, IAM).
-- id: de:answerableTo
-  name: answerable_to
-  source: de:DigitalEmployee
-  target: dea:Stakeholder
-  catalog: technehub-labs/dea-catalog-stakeholders
-  definition: A stakeholder with oversight interest (AI ethics board, risk, compliance).

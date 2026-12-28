@@ -10,6 +10,11 @@ Checks, in order:
      every criterion scores P, and the qualification rule scores all P.
   6. Catalog entity conventions (id, type, name, version, lifecycle_status).
   7. Metric component ranges are well-formed (model/metrics.yaml).
+  8. Every example instance validates against the JSON Schema.
+  9. The figure manifest covers every published figure, and every figure in
+     the manifest exists on disk.
+ 10. The traceability records exist and name every specification section.
+ 11. The metamodel pointer names a released tag and a resolvable path.
 
 Exit code 0 when every check passes; 1 otherwise.
 """
@@ -18,6 +23,7 @@ from __future__ import annotations
 import json
 import pathlib
 import re
+from pathlib import Path
 import sys
 
 try:
@@ -151,6 +157,125 @@ def check_metrics() -> None:
                     errors.append(f"metrics: {metric['acronym']}.{comp['id']} has a malformed range {rng}")
 
 
+def check_examples() -> None:
+    """Every example instance validates against the JSON Schema."""
+    global checks_run
+    schema_path = ROOT / "model" / "schemas" / "digital-employee.schema.json"
+    schema = json.loads(schema_path.read_text(encoding="utf-8"))
+    examples = list((ROOT / "examples").rglob("*.yaml")) if (ROOT / "examples").is_dir() else []
+    if not examples:
+        errors.append("examples: no example instance found")
+    for path in examples:
+        checks_run += 1
+        rel = path.relative_to(ROOT)
+        instance = yaml.safe_load(path.read_text(encoding="utf-8"))
+        try:
+            import jsonschema
+        except ImportError:
+            errors.append(f"{rel}: jsonschema is required to validate example instances")
+            return
+        try:
+            jsonschema.validate(instance, schema)
+        except jsonschema.ValidationError as exc:
+            errors.append(f"{rel}: instance does not conform to the schema: {exc.message}")
+
+
+def check_figure_manifest() -> None:
+    """The figure manifest covers every published figure, and every entry exists."""
+    global checks_run
+    manifest_path = ROOT / "assets" / "figures" / "manifest.yaml"
+    if not manifest_path.is_file():
+        errors.append("figures: assets/figures/manifest.yaml is missing")
+        return
+    checks_run += 1
+    manifest = yaml.safe_load(manifest_path.read_text(encoding="utf-8"))
+    entries = manifest.get("figures") or []
+    if not entries:
+        errors.append("figures: manifest lists no figures")
+        return
+    listed = set()
+    for entry in entries:
+        rel = entry.get("file")
+        if not rel:
+            errors.append("figures: manifest entry has no file")
+            continue
+        listed.add(Path(rel).name)
+        if not (ROOT / rel).is_file():
+            errors.append(f"figures: manifest names a missing file {rel}")
+        for field in ("figure", "caption", "source_page", "extraction", "verification"):
+            if entry.get(field) in (None, ""):
+                errors.append(f"figures: manifest entry {rel} is missing {field}")
+    published = {p.name for p in (ROOT / "assets" / "figures").glob("*.png")}
+    for name in sorted(published - listed):
+        errors.append(f"figures: {name} is published but not listed in the manifest")
+
+
+def check_traceability() -> None:
+    """The traceability records exist and name every specification section."""
+    global checks_run
+    fidelity_path = ROOT / "docs" / "traceability" / "source-fidelity.yaml"
+    conformance_path = ROOT / "docs" / "traceability" / "opendea-conformance.yaml"
+    for path in (fidelity_path, conformance_path):
+        checks_run += 1
+        if not path.is_file():
+            errors.append(f"traceability: {path.relative_to(ROOT)} is missing")
+            return
+    fidelity = yaml.safe_load(fidelity_path.read_text(encoding="utf-8"))
+    sections = fidelity.get("sections") or []
+    if not sections:
+        errors.append("traceability: source-fidelity.yaml lists no sections")
+    spec_dir = ROOT / "docs" / "specification"
+    if spec_dir.is_dir():
+        for path in sorted(spec_dir.glob("*.md")):
+            checks_run += 1
+            if not any(s.get("repository", "").endswith(path.name) for s in sections):
+                errors.append(
+                    f"traceability: specification file {path.name} is not mapped "
+                    f"in source-fidelity.yaml"
+                )
+    conformance = yaml.safe_load(conformance_path.read_text(encoding="utf-8"))
+    pin = conformance.get("upstream_pin") or {}
+    for field in ("repository", "tag", "commit", "path", "sha256"):
+        if not pin.get(field):
+            errors.append(f"traceability: conformance record is missing pin field {field}")
+
+
+def check_metamodel_pointer() -> None:
+    """The pointer names a released tag and a resolvable path, not a range."""
+    global checks_run
+    pointer_path = ROOT / "metamodel-pointer.yaml"
+    if not pointer_path.is_file():
+        errors.append("pointer: metamodel-pointer.yaml is missing")
+        return
+    checks_run += 1
+    pointer = yaml.safe_load(pointer_path.read_text(encoding="utf-8"))
+    metamodel = pointer.get("metamodel") or {}
+    for field in ("repository", "tag", "commit", "path"):
+        if not metamodel.get(field):
+            errors.append(f"pointer: metamodel.{field} is missing")
+    tag = str(metamodel.get("tag") or "")
+    if tag and not tag.startswith("v"):
+        errors.append(f"pointer: metamodel.tag {tag!r} does not name a released tag")
+    compatibility = pointer.get("compatibility") or {}
+    if not compatibility.get("metamodel_version"):
+        errors.append("pointer: compatibility.metamodel_version is missing")
+    # The pointer and the conformance record must agree on the pin. A pointer
+    # that names a different release than the record that was verified against
+    # would let the repository claim conformance it never established.
+    conformance_path = ROOT / "docs" / "traceability" / "opendea-conformance.yaml"
+    if conformance_path.is_file():
+        conformance = yaml.safe_load(conformance_path.read_text(encoding="utf-8"))
+        record = conformance.get("upstream_pin") or {}
+        for field in ("tag", "commit", "path", "sha256"):
+            pointer_value = metamodel.get(field)
+            record_value = record.get(field)
+            if pointer_value and record_value and pointer_value != record_value:
+                errors.append(
+                    f"pointer: metamodel.{field} is {pointer_value!r} but the "
+                    f"conformance record was verified against {record_value!r}"
+                )
+
+
 def main() -> int:
     check_characters_and_embargo()
     check_parse()
@@ -158,6 +283,10 @@ def main() -> int:
     check_dna_test()
     check_catalog_entities()
     check_metrics()
+    check_examples()
+    check_figure_manifest()
+    check_traceability()
+    check_metamodel_pointer()
     if errors:
         print(f"FAILED: {len(errors)} problem(s) across {checks_run} checks")
         for err in errors:

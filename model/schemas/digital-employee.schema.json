@@ -2,57 +2,250 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/Digital-AI-Employee/digital-employee/model/schemas/digital-employee.schema.json",
   "title": "Digital Employee Instance Schema",
-  "description": "A Digital Employee instance conforming to de:DigitalEmployee (model/digital-employee.yaml). Conformance requires all six hallmarks to be true (specification section 4.1.1); there is no partial credit.",
+  "description": "A Digital Employee instance conforming to de:DigitalEmployee (model/digital-employee.yaml) and the canonical OpenDEA relationship bindings (model/relationships.yaml). Conformance requires all six hallmarks to be true (specification section 4.1.1); there is no partial credit. Relationship types are canonical upstream OpenDEA relationship ids, not local aliases.",
   "type": "object",
-  "required": ["id", "type", "name", "version", "lifecycle_status", "hallmarks", "charter_ref", "relationships"],
+  "required": [
+    "id",
+    "type",
+    "name",
+    "version",
+    "lifecycle_status",
+    "hallmarks",
+    "charter_ref",
+    "relationships"
+  ],
   "properties": {
-    "id": {"type": "string", "pattern": "^de:digital-employee-[a-z0-9-]+$"},
-    "type": {"const": "DigitalEmployee"},
-    "name": {"type": "string"},
-    "description": {"type": "string"},
-    "version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
-    "lifecycle_status": {"enum": ["proposed", "active", "suspended", "retired"]},
+    "id": {
+      "type": "string",
+      "pattern": "^de:digital-employee-[a-z0-9-]+$"
+    },
+    "type": {
+      "const": "DigitalEmployee"
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "lifecycle_status": {
+      "enum": [
+        "proposed",
+        "active",
+        "suspended",
+        "retired"
+      ]
+    },
     "hallmarks": {
       "type": "object",
-      "required": ["roleBasedTaskOwnership", "boundedAutonomy", "persistentOrgIdentity", "collaborativeCapability", "lifecycleGovernance", "auditabilityCompliance"],
+      "required": [
+        "roleBasedTaskOwnership",
+        "boundedAutonomy",
+        "persistentOrgIdentity",
+        "collaborativeCapability",
+        "lifecycleGovernance",
+        "auditabilityCompliance"
+      ],
       "properties": {
-        "roleBasedTaskOwnership": {"const": true},
-        "boundedAutonomy": {"const": true},
-        "persistentOrgIdentity": {"const": true},
-        "collaborativeCapability": {"const": true},
-        "lifecycleGovernance": {"const": true},
-        "auditabilityCompliance": {"const": true}
+        "roleBasedTaskOwnership": {
+          "const": true
+        },
+        "boundedAutonomy": {
+          "const": true
+        },
+        "persistentOrgIdentity": {
+          "const": true
+        },
+        "collaborativeCapability": {
+          "const": true
+        },
+        "lifecycleGovernance": {
+          "const": true
+        },
+        "auditabilityCompliance": {
+          "const": true
+        }
       },
       "additionalProperties": false
     },
     "platform_capabilities": {
       "type": "array",
-      "items": {"enum": ["identity-access-management", "orchestration", "memory-knowledge", "observability-audit", "security-compliance", "skill-development", "organization-hierarchy", "agent-lifecycle-management"]},
+      "items": {
+        "enum": [
+          "identity-access-management",
+          "orchestration",
+          "memory-knowledge",
+          "observability-audit",
+          "security-compliance",
+          "skill-development",
+          "organization-hierarchy",
+          "agent-lifecycle-management"
+        ]
+      },
       "minItems": 1
     },
-    "interaction_mode": {"enum": ["analyze", "assist", "augment", "collaborative"]},
-    "risk_level": {"enum": ["low", "low-medium", "medium", "medium-high", "high"]},
-    "autonomy_tier": {"enum": ["full-autonomy", "constrained-with-approval-gates", "human-in-the-loop"]},
-    "lifecycle_stage": {"enum": ["created", "onboarded", "operating", "reviewed", "improving", "redeployed", "decommissioned"]},
-    "charter_ref": {"type": "string", "description": "Path or URI of the approved charter instance (Appendix B)."},
-    "business_case_ref": {"type": "string"},
-    "kpi_dashboard_ref": {"type": "string"},
-    "metadata": {"type": "object"},
+    "interaction_mode": {
+      "enum": [
+        "analyze",
+        "assist",
+        "augment",
+        "collaborative"
+      ]
+    },
+    "risk_level": {
+      "enum": [
+        "low",
+        "low-medium",
+        "medium",
+        "medium-high",
+        "high"
+      ]
+    },
+    "autonomy_tier": {
+      "enum": [
+        "full-autonomy",
+        "constrained-with-approval-gates",
+        "human-in-the-loop"
+      ]
+    },
+    "lifecycle_stage": {
+      "enum": [
+        "created",
+        "onboarded",
+        "operating",
+        "reviewed",
+        "improving",
+        "redeployed",
+        "decommissioned"
+      ]
+    },
+    "charter_ref": {
+      "type": "string",
+      "description": "Path or URI of the approved charter instance (Appendix B)."
+    },
+    "business_case_ref": {
+      "type": "string"
+    },
+    "kpi_dashboard_ref": {
+      "type": "string"
+    },
+    "metadata": {
+      "type": "object"
+    },
     "relationships": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "source_id", "target_id", "relationship_type", "status"],
+        "required": [
+          "id",
+          "source_id",
+          "target_id",
+          "relationship_type",
+          "direction",
+          "status"
+        ],
         "properties": {
-          "id": {"type": "string"},
-          "source_id": {"type": "string"},
-          "target_id": {"type": "string"},
-          "relationship_type": {"enum": ["performs", "requires", "supports", "participates_in", "measured_by", "accountable_to", "member_of", "held_by", "answerable_to"]},
-          "status": {"enum": ["proposed", "verified", "rejected"]},
-          "rationale": {"type": "string"},
-          "provenance": {"type": "object"}
+          "id": {
+            "type": "string"
+          },
+          "source_id": {
+            "type": "string"
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "relationship_type": {
+            "enum": [
+              "dea:responsible-for",
+              "dea:performs",
+              "dea:supports",
+              "dea:uses",
+              "dea:has-skill",
+              "dea:authorized-by",
+              "dea:constrained-by",
+              "dea:has-oversight",
+              "dea:escalates-to",
+              "dea:makes",
+              "dea:accesses",
+              "dea:accountable-for",
+              "dea:delegates",
+              "dea:composes"
+            ]
+          },
+          "status": {
+            "enum": [
+              "proposed",
+              "verified",
+              "unverified",
+              "rejected"
+            ],
+            "description": "The verification state of this relationship claim. 'unverified' means the upstream catalogue has not yet published the referenced record, or has published it but it has not yet been identified with confidence. 'verified' means the upstream record was located and matched."
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "provenance": {
+            "type": "object"
+          },
+          "direction": {
+            "enum": [
+              "outbound",
+              "inbound"
+            ]
+          }
         }
       }
+    },
+    "accountable_human": {
+      "type": "string",
+      "description": "Identifier of the human Actor accountable for this instance (dea:accountable-for, asserted inbound)."
+    },
+    "organizational_unit": {
+      "type": "string",
+      "description": "Identifier of the OrganizationalUnit that comprises this instance (dea:composes, asserted inbound)."
+    },
+    "role": {
+      "type": "string",
+      "description": "Identifier of the Role this instance is responsible for (dea:responsible-for)."
+    },
+    "supported_capability": {
+      "type": "string",
+      "description": "Identifier of the BusinessCapability this instance supports (dea:supports)."
+    },
+    "performed_process": {
+      "type": "string",
+      "description": "Identifier of the BusinessProcess this instance performs (dea:performs)."
+    },
+    "digital_identity": {
+      "type": "string",
+      "description": "Identifier of the DigitalIdentity this instance uses (dea:uses)."
+    },
+    "agent_skills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Identifiers of AgentSkills this instance holds (dea:has-skill)."
+    },
+    "authority": {
+      "type": "string",
+      "description": "Identifier of the Authority under which this instance may act (dea:authorized-by)."
+    },
+    "policy": {
+      "type": "string",
+      "description": "Identifier of the Policy bounding this instance (dea:constrained-by)."
+    },
+    "human_oversight": {
+      "type": "string",
+      "description": "Identifier of the HumanOversight arrangement governing this instance (dea:has-oversight)."
+    },
+    "escalation_target": {
+      "type": "string",
+      "description": "Identifier of the Actor to which this instance escalates (dea:escalates-to)."
     }
   }
 }

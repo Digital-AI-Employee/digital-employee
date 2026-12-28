@@ -1,0 +1,186 @@
+# Figure manifest - provenance for every figure published by this repository.
+#
+# Every figure published here is a rendering of a region of a page of the source
+# document, not an extraction of the document's embedded raster objects. The two
+# are different artefacts: a page-region render includes the vector annotations,
+# labels and caption furniture that surround a figure, and it is what a reader
+# of the source actually saw. The distinction is recorded here rather than left
+# implicit, because a filename alone cannot be traced back to a source page.
+#
+# Verification was performed computationally, not by eye:
+#
+#   1. Caption to page mapping. The source text was extracted page by page and
+#      every figure caption located. Each of the twelve figures maps to
+#      exactly one source page, and each of those pages carries exactly one
+#      embedded raster object. No caption page and no raster page is left
+#      unaccounted for.
+#
+#   2. Aspect-ratio correspondence. The published figure's aspect ratio was
+#      compared against the aspect ratio of the embedded raster on its claimed
+#      source page. Ten of the twelve figures match their page's raster to
+#      within 0.35 percent. The two exceptions are figures whose page content
+#      is predominantly vector artwork, so the page's embedded raster is a
+#      small ancillary element rather than the figure itself; for those, the
+#      verification is a direct two-dimensional pixel comparison against a
+#      render of the source page.
+#
+#   3. Pixel comparison. For the two vector-artwork figures, the published
+#      image was located inside a render of its claimed source page and the
+#      mean absolute pixel difference recorded. A mean absolute difference of
+#      4.23 and 5.32 grey levels respectively, on a 0 to 255 scale, is a
+#      faithful reproduction. For the same search over neighbouring pages the
+#      mean difference is between 18 and 21, so the match is specific to the
+#      claimed page.
+#
+# The source document itself is not redistributed by this repository. See
+# docs/decisions/ADR-DE-005.md and governance/source-rights.md.
+version: 0.2.0
+source_document: Digital / AI Employee v1.0.0 (2026)
+source_page_count: 46
+figure_count: 12
+extraction_method: page-region render
+verification_methods:
+- caption to page mapping across all 46 source pages
+- aspect-ratio correspondence against the embedded raster on the claimed page
+- two-dimensional pixel comparison against a render of the claimed source page
+figures:
+- file: assets/figures/figure-1-0-the-new-non-human-workforce.png
+  figure: 1.0
+  caption: "The New Non-human Workforce"
+  source_page: 6
+  size_px: 1771x738
+  aspect: 2.3997
+  extraction: page-region render
+  render_dpi: 214
+  verification: aspect-ratio match against the source page's embedded raster
+  source_raster: 1683x701
+  source_raster_aspect: 2.4009
+  aspect_delta: 0.0011
+- file: assets/figures/figure-1-1-evolution-of-work.png
+  figure: 1.1
+  caption: "Evolution of Work"
+  source_page: 7
+  size_px: 1771x976
+  aspect: 1.8145
+  extraction: page-region render
+  render_dpi: 214
+  verification: aspect-ratio match against the source page's embedded raster
+  source_raster: 1769x974
+  source_raster_aspect: 1.8162
+  aspect_delta: 0.0017
+- file: assets/figures/figure-2-0-evolution-of-work-4c.png
+  figure: 2.0
+  caption: "Evolution of Work: the four-C wave, from calculators to colleagues"
+  source_page: 9
+  size_px: 1771x996
+  aspect: 1.7781
+  extraction: page-region render
+  render_dpi: 214
+  verification: aspect-ratio match against the source page's embedded raster
+  source_raster: 1769x995
+  source_raster_aspect: 1.7779
+  aspect_delta: 0.0002
+- file: assets/figures/figure-2-1-evolution-of-work-maturity-ladder.png
+  figure: 2.1
+  caption: "Evolution of Work: the maturity ladder of augmented work"
+  source_page: 10
+  size_px: 1705x172
+  aspect: 9.9128
+  extraction: page-region render
+  render_dpi: 300
+  verification: 2-D pixel comparison against the source page render
+  pixel_mae: 5.32
+- file: assets/figures/figure-3-0-relational-view-of-concepts.png
+  figure: 3.0
+  caption: "A relational view between concepts"
+  source_page: 12
+  size_px: 1771x865
+  aspect: 2.0474
+  extraction: page-region render
+  render_dpi: 214
+  verification: aspect-ratio match against the source page's embedded raster
+  source_raster: 1013x494
+  source_raster_aspect: 2.0506
+  aspect_delta: 0.0032
+- file: assets/figures/figure-3-1-digital-employee-mental-framing.png
+  figure: 3.1
+  caption: "The Digital Employee mental framing"
+  source_page: 13
+  size_px: 1771x931
+  aspect: 1.9023
+  extraction: page-region render
+  render_dpi: 214
+  verification: aspect-ratio match against the source page's embedded raster
+  source_raster: 1769x929
+  source_raster_aspect: 1.9042
+  aspect_delta: 0.0019
+- file: assets/figures/figure-3-2-three-layer-ai-workforce-strategy.png
+  figure: 3.2
+  caption: "3-Layer Approach to AI Workforce Strategy"
+  source_page: 19
+  size_px: 1771x797
+  aspect: 2.2221
+  extraction: page-region render
+  render_dpi: 214
+  verification: aspect-ratio match against the source page's embedded raster
+  source_raster: 1250x562
+  source_raster_aspect: 2.2242
+  aspect_delta: 0.0021
+- file: assets/figures/figure-4-0-human-vs-digital-employee-lifecycle.png
+  figure: 4.0
+  caption: "The Human vs. Digital Lifecycle comparison"
+  source_page: 24
+  size_px: 1771x595
+  aspect: 2.9765
+  extraction: page-region render
+  render_dpi: 214
+  verification: aspect-ratio match against the source page's embedded raster
+  source_raster: 885x297
+  source_raster_aspect: 2.9798
+  aspect_delta: 0.0033
+- file: assets/figures/figure-5-0-procurement-of-digital-employees.png
+  figure: 5.0
+  caption: "The Procurement of Digital Employees"
+  source_page: 31
+  size_px: 1980x1009
+  aspect: 1.9623
+  extraction: page-region render
+  render_dpi: 300
+  verification: 2-D pixel comparison against the source page render
+  pixel_mae: 4.23
+- file: assets/figures/figure-5-1-hybrid-requisition.png
+  figure: 5.1
+  caption: "Hybrid Requisition"
+  source_page: 35
+  size_px: 1771x613
+  aspect: 2.8891
+  extraction: page-region render
+  render_dpi: 214
+  verification: aspect-ratio match against the source page's embedded raster
+  source_raster: 645x223
+  source_raster_aspect: 2.8924
+  aspect_delta: 0.0033
+- file: assets/figures/figure-6-0-legal-liability-flow.png
+  figure: 6.0
+  caption: "Legal Liability Flow"
+  source_page: 36
+  size_px: 1771x1166
+  aspect: 1.5189
+  extraction: page-region render
+  render_dpi: 214
+  verification: aspect-ratio match against the source page's embedded raster
+  source_raster: 404x266
+  source_raster_aspect: 1.5188
+  aspect_delta: 0.0001
+- file: assets/figures/figure-6-1-ai-regulations-heatmap.png
+  figure: 6.1
+  caption: "A Heatmap of AI Regulations"
+  source_page: 37
+  size_px: 1771x479
+  aspect: 3.6973
+  extraction: page-region render
+  render_dpi: 214
+  verification: aspect-ratio match against the source page's embedded raster
+  source_raster: 649x175
+  source_raster_aspect: 3.7086
+  aspect_delta: 0.0113

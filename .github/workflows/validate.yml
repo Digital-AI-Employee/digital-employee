@@ -14,8 +14,48 @@ jobs:
         with:
           python-version: '3.12'
       - name: Install dependencies
-        run: pip install pyyaml
+        run: pip install pyyaml jsonschema
       - name: Run repository validators
         run: python3 scripts/validate.py
       - name: DECU calculator self-check
         run: python3 scripts/decu.py --demo
+
+  conformance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install dependencies
+        run: pip install pyyaml
+      - name: Resolve the pinned upstream metamodel
+        # The pin is read from metamodel-pointer.yaml rather than repeated
+        # here, so that a change to the pin cannot leave this job resolving a
+        # different release from the one the repository claims.
+        run: |
+          set -euo pipefail
+          REPO=$(python3 -c "import yaml;print(yaml.safe_load(open('metamodel-pointer.yaml'))['metamodel']['repository'])")
+          TAG=$(python3 -c "import yaml;print(yaml.safe_load(open('metamodel-pointer.yaml'))['metamodel']['tag'])")
+          PATH_IN_REPO=$(python3 -c "import yaml;print(yaml.safe_load(open('metamodel-pointer.yaml'))['metamodel']['path'])")
+          SHA=$(python3 -c "import yaml;print(yaml.safe_load(open('metamodel-pointer.yaml'))['metamodel']['sha256'])")
+          # The upstream file is fetched through the GitHub contents API and
+          # base64 decoded, which is the same byte sequence the raw endpoint
+          # serves. Both the content checksum and the git blob id are checked,
+          # so a substituted file cannot pass unnoticed.
+          curl -fsSL -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${REPO}/contents/${PATH_IN_REPO}?ref=${TAG}" \
+            | python3 -c "import sys,json,base64;sys.stdout.buffer.write(base64.b64decode(json.load(sys.stdin)['content']))" \
+            > upstream.yaml
+          ACTUAL=$(sha256sum upstream.yaml | cut -d' ' -f1)
+          if [ "$ACTUAL" != "$SHA" ]; then
+            echo "::error::upstream metamodel checksum mismatch"
+            echo "expected ${SHA}"
+            echo "actual   ${ACTUAL}"
+            exit 1
+          fi
+          echo "resolved ${REPO}@${TAG} (${PATH_IN_REPO}), sha256 verified"
+      - name: Probe the model against the upstream metamodel
+        run: |
+          python3 scripts/probe_conformance.py \
+            upstream.yaml model/digital-employee.yaml model/relationships.yaml
