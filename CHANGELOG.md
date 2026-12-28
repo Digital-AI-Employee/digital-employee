@@ -4,6 +4,25 @@ All notable changes to this repository are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows
 the release naming in the repository's own task register.
 
+## [0.4.1] - 2026-12-28
+
+The verification release. The eight seeded register tasks are verified by
+executing a negative test against each and observing the gate fire; all 25
+tasks in the machine-assets register now read `verified`.
+
+### Added
+
+- Role taxonomy gate (`scripts/validate.py` check 20): exactly the six
+  Appendix A role categories, each held as `classification: local-concept-type`
+  with `upstream_role_mapping: unverified`.
+
+### Changed
+
+- `scripts/validate.py` grew from 251 checks to 258.
+- Register rows MA-N-001, MA-N-002, MA-N-003, MA-N-004, MA-N-005, MA-N-008,
+  MA-N-009 and MA-N-012 move from `specified` or `built` to `verified`, with
+  the negative-test evidence recorded in the register.
+
 ## [0.4.0] - 2026-12-28
 
 The machine-assets release. The two remaining normative assets and the six

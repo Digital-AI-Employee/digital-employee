@@ -37,6 +37,8 @@ Checks, in order:
      every fill map carries every form field, by a slot or by a stated reason.
  19. The worked business case model is current against its input and carries
      the section 8.3 range checks.
+ 20. The role taxonomy holds exactly the six Appendix A role categories, each
+     as a local concept type with the upstream mapping marked unverified.
 
 Exit code 0 when every check passes; 1 otherwise.
 """
@@ -806,6 +808,32 @@ def check_business_case_model() -> None:
         errors.append("business-case: the model does not reference Table 6.5")
 
 
+def check_role_taxonomy() -> None:
+    """The role taxonomy holds the six Appendix A categories as local concepts."""
+    global checks_run
+    entities = []
+    for path in (ROOT / "catalog" / "entities").rglob("*.yaml"):
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        if data.get("type") == "DigitalEmployeeRoleCategory":
+            entities.append((path, data))
+    checks_run += 1
+    if len(entities) != 6:
+        errors.append(f"role-taxonomy: expected 6 Appendix A role categories, found "
+                      f"{len(entities)}")
+    for path, data in entities:
+        checks_run += 1
+        rel = path.relative_to(ROOT)
+        metadata = data.get("metadata") or {}
+        if metadata.get("classification") != "local-concept-type":
+            errors.append(f"role-taxonomy: {rel} classification is "
+                          f"{metadata.get('classification')!r}, expected 'local-concept-type'")
+        if metadata.get("upstream_role_mapping") != "unverified":
+            errors.append(f"role-taxonomy: {rel} upstream_role_mapping is "
+                          f"{metadata.get('upstream_role_mapping')!r}, expected 'unverified'")
+        if "specification-appendix-a" not in str(metadata.get("source", "")):
+            errors.append(f"role-taxonomy: {rel} source is not Appendix A")
+
+
 def main() -> int:
     check_characters_and_embargo()
     check_parse()
@@ -825,6 +853,7 @@ def main() -> int:
     check_docs_pipeline()
     check_template_instantiation()
     check_business_case_model()
+    check_role_taxonomy()
     if errors:
         print(f"FAILED: {len(errors)} problem(s) across {checks_run} checks")
         for err in errors:
