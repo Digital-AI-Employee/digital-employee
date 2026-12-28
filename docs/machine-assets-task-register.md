@@ -47,7 +47,7 @@ produces, and a status. Status values: `identified`, `specified`, `built`,
 | MA-A-004 | KPI dashboard generator | Appendix D | `scripts/generate_kpi_dashboard.py`: emits a dashboard definition from a Digital Employee instance, pairing the form's field ids with the appendix's metric names by reading the appendix and failing when the counts disagree, binding a metric only where the repository defines it (DECU, instance oversight) and emitting the rest with `binding: null` rather than an invented definition. The worked example `examples/hybrid-team/kpi-dashboard.definition.yaml` is drift-checked by `scripts/validate.py` | verified |
 | MA-A-005 | Repository validators (CI) | governance/, schemas | `scripts/validate.py` plus `.github/workflows/validate.yml`: D-004, embargo, YAML/JSON parse, image links, DNA test coherence, catalog conventions, metric ranges, example conformance, figure manifest coverage, traceability coverage, pin agreement | verified |
 | MA-A-006 | Documentation pipeline | All sections | `scripts/build_docs.py`: zero-dependency build of a static site into `site/` (gitignored build artefact) publishing README, the specification, the register, the model as data pages, and the catalog with derived tables rendered as HTML tables; links to repository files outside the published set point back to GitHub; `scripts/validate.py` rebuilds the site and fails when any local link does not resolve | verified |
-| MA-A-007 | Template instantiator | templates/ | CLI that instantiates charter, business case, and KPI dashboard templates with validation | identified |
+| MA-A-007 | Template instantiator | templates/ | `scripts/instantiate_template.py` with `model/fill-maps/`: fills the charter, business case and KPI dashboard templates from a values file. The slot-to-field mapping is declared per template, not inferred; the tool fails when a slot has no value, when a form field is carried by neither a slot nor a stated reason, or when an unfilled slot remains. The worked example `examples/template-instantiation/` is drift-checked by `scripts/validate.py` | verified |
 | MA-A-008 | Business case modeller | S8.3 (Tables 6.4, 6.5) | FTE vs DECU cost model with the CapEx to OpEx treatment of the specification | identified |
 | MA-A-009 | Conformance probe | Model extension | `scripts/probe_conformance.py`: entity resolution, relationship admissibility and direction, specialisation chain, path admissibility, run against the pinned upstream release in CI | verified |
 | MA-A-010 | Worked example instance | Model, forms | `examples/hybrid-team/`: an instance with charter, business case and KPI dashboard that validates against the JSON Schema | verified |
@@ -89,7 +89,12 @@ produces, and a status. Status values: `identified`, `specified`, `built`,
   published page is present and every local href and src resolves inside the
   site. A broken figure reference failed the gate twice (broken image link in
   the source, unresolvable link in the built page) and exited 1.
-- MA-A-005: `python3 scripts/validate.py` reports `OK: 237 checks passed` on the
+- MA-A-007: the charter template wrapped one placeholder across a line
+  break; the wrap was removed (content unchanged) so the placeholder is
+  fillable. Two negative tests were run: a stale committed charter produced
+  `FAILED: 1 problem(s)`, and a fill map missing one not_carried entry
+  produced `FAILED: 1 problem(s)` naming the uncovered field. Both exited 1.
+- MA-A-005: `python3 scripts/validate.py` reports `OK: 247 checks passed` on the
   clean tree. A negative test (an em dash, an embargoed term, and a broken image
   link in a scratch file) produced `FAILED: 3 problem(s)` and exit code 1, so
   the validators are not false-green.

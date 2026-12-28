@@ -3,8 +3,7 @@
 *Machine-readable form: `model/forms/charter.form.yaml`. Source: specification
 Appendix B. Approved before onboarding; changes by governance action only.*
 
-**Purpose:** [Digital Employee Name] exists to augment [Human Role] by [specific
-capability], enabling humans to focus on [higher-value work].
+**Purpose:** [Digital Employee Name] exists to augment [Human Role] by [specific capability], enabling humans to focus on [higher-value work].
 
 ## Scope
 

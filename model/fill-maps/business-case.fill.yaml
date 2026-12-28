@@ -1,0 +1,75 @@
+# Fill Map - Digital Employee Business Case template (MA-A-007)
+#
+# Declares how the labels of templates/business-case-template.md bind to the
+# fields of model/forms/business-case.form.yaml. Every form field is carried
+# by a slot, so not_carried is empty.
+id: de:fill-business-case
+template: templates/business-case-template.md
+form: model/forms/business-case.form.yaml
+style: label
+
+slots:
+- field: opportunity_statement
+  label: "Opportunity statement"
+- field: proposed_role
+  label: "Proposed Digital Employee role"
+- field: expected_impact
+  label: "Expected impact (quantified)"
+- field: investment_required
+  label: "Investment required"
+- field: roi_timeline
+  label: "ROI timeline"
+- field: process_description
+  label: "Process description"
+- field: pain_points
+  label: "Pain points (time, cost, quality, risk)"
+- field: human_capacity_constraints
+  label: "Human capacity constraints"
+- field: opportunity_cost
+  label: "Opportunity cost"
+- field: role_definition
+  label: "Digital Employee role definition"
+- field: human_digital_workflow
+  label: "Human-Digital Employee workflow"
+- field: technology_requirements
+  label: "Technology requirements"
+- field: integration_points
+  label: "Integration points"
+- field: development_costs_one_time
+  label: "Development costs (one-time)"
+- field: operational_costs_recurring
+  label: "Operational costs (recurring)"
+- field: benefit_human_time_freed
+  label: "Human time freed (hours x hourly rate)"
+- field: benefit_quality_improvement
+  label: "Quality improvement (error reduction x error cost)"
+- field: benefit_speed_improvement
+  label: "Speed improvement (cycle time reduction x time value)"
+- field: benefit_scale_enablement
+  label: "Scale enablement (additional capacity x margin)"
+- field: roi_npv_3y
+  label: "ROI calculation (3-year NPV)"
+- field: payback_period
+  label: "Payback period"
+- field: technical_risks
+  label: "Technical risks and mitigations"
+- field: organizational_risks
+  label: "Organizational risks and mitigations"
+- field: regulatory_risks
+  label: "Regulatory risks and mitigations"
+- field: ethical_risks
+  label: "Ethical risks and mitigations"
+- field: phases_and_timeline
+  label: "Phases and timeline"
+- field: resource_requirements
+  label: "Resource requirements"
+- field: success_metrics
+  label: "Success metrics"
+- field: governance_structure
+  label: "Governance structure"
+- field: go_no_go_decision
+  label: "Go/no-go decision request"
+- field: next_steps_if_approved
+  label: "Next steps if approved"
+
+not_carried: []

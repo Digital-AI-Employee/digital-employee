@@ -33,6 +33,8 @@ Checks, in order:
      artefact that exists.
  17. The documentation pipeline builds the static site with every local link
      resolving inside it.
+ 18. The instantiated template documents are current against their values, and
+     every fill map carries every form field, by a slot or by a stated reason.
 
 Exit code 0 when every check passes; 1 otherwise.
 """
@@ -728,6 +730,40 @@ def check_docs_pipeline() -> None:
                 errors.append(f"docs: {line}")
 
 
+def check_template_instantiation() -> None:
+    """The instantiated templates are current and every form field is carried."""
+    global checks_run
+    tool = ROOT / "scripts" / "instantiate_template.py"
+    values = ROOT / "examples" / "template-instantiation" / "values.yaml"
+    fixtures = [
+        ("model/fill-maps/charter.fill.yaml", "charter", "charter.md"),
+        ("model/fill-maps/business-case.fill.yaml", "business_case", "business-case.md"),
+        ("model/fill-maps/kpi-dashboard.fill.yaml", "kpi_dashboard", "kpi-dashboard.md"),
+    ]
+    if not tool.is_file():
+        errors.append("templates: scripts/instantiate_template.py is missing")
+        return
+    for fill_map, key, name in fixtures:
+        checks_run += 1
+        map_path = ROOT / fill_map
+        out_path = ROOT / "examples" / "template-instantiation" / name
+        if not map_path.is_file():
+            errors.append(f"templates: {fill_map} is missing")
+            continue
+        if not out_path.is_file():
+            errors.append(f"templates: examples/template-instantiation/{name} is missing")
+            continue
+        result = subprocess.run(
+            [sys.executable, str(tool), "--fill-map", fill_map, "--values", str(values),
+             "--key", key, "--out", str(out_path), "--check"],
+            capture_output=True, text=True, cwd=str(ROOT),
+        )
+        if result.returncode != 0:
+            detail = (result.stderr or result.stdout).strip().splitlines()
+            errors.append(f"templates: {name}: "
+                          f"{detail[0] if detail else 'instantiation failed'}")
+
+
 def main() -> int:
     check_characters_and_embargo()
     check_parse()
@@ -745,6 +781,7 @@ def main() -> int:
     check_requisition()
     check_kpi_dashboard()
     check_docs_pipeline()
+    check_template_instantiation()
     if errors:
         print(f"FAILED: {len(errors)} problem(s) across {checks_run} checks")
         for err in errors:

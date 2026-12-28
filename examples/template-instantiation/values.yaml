@@ -1,0 +1,93 @@
+# Values for scripts/instantiate_template.py (MA-A-007 worked example).
+#
+# NON-NORMATIVE worked example. These values fill the charter, business case
+# and KPI dashboard templates for the same worked deployment as
+# examples/hybrid-team/. They are this example's content, not source content.
+
+charter:
+  name: Service Request Triage Analyst
+  human_role_augmented: the service request triage analyst
+  capability_augmented: reading and classifying inbound service requests
+  higher_value_work_enabled: the requests that need a person's judgment
+  authorized_activities:
+  - read inbound service requests
+  - classify each request against the published service criteria
+  - propose a routing decision with a confidence value
+  - draft the summary the receiving queue sees
+  prohibited_activities:
+  - final routing of requests below the confidence threshold
+  - contact with a customer on a protected category
+  - any change to the service criteria
+  escalation_triggers:
+  - authority boundary exceedance
+  - classification confidence below the published threshold
+  - request matching a protected category
+  - material drift of the classification basis
+  reports_to_actor_ref: the service operations lead
+  oversight_frequency_and_method: weekly review of escalations and overturned proposals
+  audit_trail_contents: every classification, the confidence value, every escalation and its outcome
+  quality_metrics: classification agreement with human reviewers
+  speed_metrics: median time from receipt to proposed routing
+  accuracy_targets: agreement at or above the human baseline on the sampled set
+  bias_prevention_controls: protected categories escalate unconditionally
+  privacy_protection_measures: request content is processed inside the deployment boundary
+  transparency_provisions: the human reviewer sees the classification, the confidence value and the basis
+
+business_case:
+  opportunity_statement: inbound triage consumes analyst capacity that the requests needing judgment do not use
+  proposed_role: Service Request Triage Analyst, digital, working beside the human triage analyst
+  expected_impact: the human analyst's time moves to escalations and customer conversations; cycle time to first routing falls
+  investment_required: one delivery cycle plus the oversight pattern's running cost
+  roi_timeline: payback expected inside the first operating year
+  process_description: requests arrive in one queue, are read, classified and routed by a human analyst
+  pain_points: reading and classifying is repetitive, backlogs form at volume peaks, and quality drifts under load
+  human_capacity_constraints: one analyst, fixed hours, no cover for peaks
+  opportunity_cost: analyst hours spent on routine classification are hours not spent on the hard requests
+  role_definition: classify against the published criteria and propose routing with a confidence value
+  human_digital_workflow: the agent proposes, the human decides escalations and holds customer conversations
+  technology_requirements: access to the request queue and the published service criteria, inside the deployment boundary
+  integration_points: the request queue and the routing hand-off to the receiving queues
+  development_costs_one_time: criteria codification, integration, oversight pattern stand-up
+  operational_costs_recurring: operation, monitoring, weekly oversight review
+  benefit_human_time_freed: most of the analyst's reading and classifying hours
+  benefit_quality_improvement: classification drift under load is removed by a constant reviewer
+  benefit_speed_improvement: first routing at receipt rather than at analyst availability
+  benefit_scale_enablement: volume peaks absorbed without hiring against peak
+  roi_npv_3y: positive on the freed-hours line alone at conservative rates
+  payback_period: inside the first operating year
+  technical_risks: classification basis drift; mitigated by drift triggers and weekly review
+  organizational_risks: analyst confidence in the agent's proposals; mitigated by transparency provisions
+  regulatory_risks: protected-category handling; mitigated by unconditional escalation
+  ethical_risks: silent automation of decisions that affect customers; mitigated by the charter's escalation triggers
+  phases_and_timeline: criteria codification, shadow operation, supervised operation, then operating
+  resource_requirements: the service operations lead for oversight, the analyst for reviews
+  success_metrics: the KPI dashboard for this instance
+  governance_structure: the service operations lead owns the charter; changes by governance action only
+  go_no_go_decision: proceed to shadow operation
+  next_steps_if_approved: codify the service criteria and stand up the oversight pattern
+
+kpi_dashboard:
+  augmentation_ratio_decu_per_fte: to be measured
+  human_value_index: to be measured
+  digital_employee_utilization_rate: to be measured
+  task_automation_rate: share of requests classified without human confirmation, reported with the exception share
+  task_handling_efficiency_rate: to be measured
+  error_rate_human_vs_digital: classification agreement with human reviewers; the primary quality measure
+  customer_satisfaction_pre_post: to be measured
+  compliance_rate: share of handled requests within the authorized activities
+  rework_rate: share of proposals overturned on review
+  employee_satisfaction_score: to be measured
+  burnout_indicators: to be monitored
+  after_hours_work_frequency: to be measured
+  vacation_utilization_rate: to be measured
+  voluntary_turnover_rate: to be measured
+  revenue_per_employee: to be measured
+  operating_margin: to be measured
+  cycle_time_reduction: median time from receipt to first routing, against the pre-deployment baseline
+  capacity_utilization: to be measured
+  innovation_rate: to be measured
+  ai_audit_findings: count and severity per period
+  bias_detection_incidents: count per period; protected-category escalations are recorded separately
+  data_privacy_incidents: count per period; zero is the expectation
+  human_oversight_compliance_rate: share of weeks the oversight review ran as chartered
+  regulatory_violations: count per period; zero is the expectation
