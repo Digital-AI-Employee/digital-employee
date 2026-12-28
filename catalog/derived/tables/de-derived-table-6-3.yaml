@@ -1,0 +1,34 @@
+id: de:derived-table-6-3
+type: de:DerivedTable
+name: Table 6.3 - Workforce scaling mechanisms
+version: 0.1.0
+lifecycle_status: derived
+provenance:
+  source_file: docs/specification/specification-section-08-market-and-procurement.md
+  heading: Table 6.3 - Workforce scaling mechanisms
+  line_start: 83
+  line_end: 88
+  extraction: deterministic-markdown-table-parse
+  tool: scripts/ingest_specification.py
+columns:
+- Scaling mechanism
+- Activation time
+- Cost structure
+- Use case
+rows:
+- Scaling mechanism: License expansion
+  Activation time: Hours to days
+  Cost structure: Variable (usage-based)
+  Use case: Predictable demand patterns
+- Scaling mechanism: Additional agent deployment
+  Activation time: Days to weeks
+  Cost structure: Fixed + variable
+  Use case: Sustained capacity increase
+- Scaling mechanism: Cross-functional agent redeployment
+  Activation time: Hours
+  Cost structure: Opportunity cost
+  Use case: Emergency surge response
+- Scaling mechanism: Cloud compute scaling
+  Activation time: Minutes
+  Cost structure: Variable (compute-based)
+  Use case: Technical capacity constraints

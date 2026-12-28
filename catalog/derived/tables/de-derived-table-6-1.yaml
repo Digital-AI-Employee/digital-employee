@@ -1,0 +1,32 @@
+id: de:derived-table-6-1
+type: de:DerivedTable
+name: Table 6.1 - OQ dimensions
+version: 0.1.0
+lifecycle_status: derived
+provenance:
+  source_file: docs/specification/specification-section-08-market-and-procurement.md
+  heading: Table 6.1 - OQ dimensions
+  line_start: 61
+  line_end: 67
+  extraction: deterministic-markdown-table-parse
+  tool: scripts/ingest_specification.py
+columns:
+- OQ dimension
+- High performance indicator
+- Development need
+rows:
+- OQ dimension: Goal Clarity
+  High performance indicator: Precise, prioritized objective specification
+  Development need: Vague or conflicting direction
+- OQ dimension: Delegation Precision
+  High performance indicator: Appropriate task-agent matching
+  Development need: Over-delegation or under-utilization
+- OQ dimension: Feedback Quality
+  High performance indicator: Timely, specific, actionable guidance
+  Development need: Delayed, generic, or absent feedback
+- OQ dimension: Escalation Judgment
+  High performance indicator: Appropriate human intervention timing
+  Development need: Excessive escalation or dangerous absence
+- OQ dimension: Integration Skill
+  High performance indicator: Seamless incorporation of agent output into human work
+  Development need: Fragmented or ignored agent contribution

@@ -23,6 +23,9 @@ Checks, in order:
      of section 9.1, resolves every failure mode to a declared actor and
      liability type, keeps conditional and personal entries consistent with the
      source, and reproduces the edge structure of Figure 6.0.
+ 14. The derived catalogue (catalog/derived) is current against the
+     specification, and every derived table record is well formed and traces to
+     a source file that exists.
 
 Exit code 0 when every check passes; 1 otherwise.
 """
@@ -31,6 +34,7 @@ from __future__ import annotations
 import json
 import pathlib
 import re
+import subprocess
 from pathlib import Path
 import sys
 
@@ -498,6 +502,72 @@ def check_liability_matrix() -> None:
                           f"{entry.get('status')!r}")
 
 
+def check_ingestion() -> None:
+    """The derived catalogue is current against the specification and well formed."""
+    global checks_run
+    tool = ROOT / "scripts" / "ingest_specification.py"
+    if not tool.is_file():
+        errors.append("ingest: scripts/ingest_specification.py is missing")
+        return
+    checks_run += 1
+    result = subprocess.run(
+        [sys.executable, str(tool), "--check"],
+        capture_output=True, text=True, cwd=str(ROOT),
+    )
+    if result.returncode != 0:
+        for line in (result.stdout + result.stderr).splitlines():
+            line = line.strip().lstrip("- ").strip()
+            if line.startswith("ingest: "):
+                line = line[len("ingest: "):]
+            if line and not line.startswith("FAILED:"):
+                errors.append(f"ingest: {line}")
+
+    tables_dir = ROOT / "catalog" / "derived" / "tables"
+    if not tables_dir.is_dir():
+        errors.append("ingest: catalog/derived/tables is missing")
+        return
+    for path in sorted(tables_dir.glob("*.yaml")):
+        checks_run += 1
+        data = yaml.safe_load(path.read_text(encoding="utf-8"))
+        for field in ("id", "type", "name", "version", "lifecycle_status",
+                      "provenance", "columns", "rows"):
+            if field not in data:
+                errors.append(f"ingest: {path.name} is missing {field}")
+        if data.get("id") and data["id"].replace(":", "-") not in path.stem:
+            errors.append(f"ingest: {path.name} does not carry its id in the filename")
+        source_file = (data.get("provenance") or {}).get("source_file")
+        if not source_file or not (ROOT / source_file).is_file():
+            errors.append(f"ingest: {path.name} names a source file that does not exist")
+        columns = data.get("columns") or []
+        rows = data.get("rows") or []
+        if not columns or not rows:
+            errors.append(f"ingest: {path.name} has no columns or no rows")
+        for row in rows:
+            if set(row) != set(columns):
+                errors.append(f"ingest: {path.name} has a row whose keys differ from its columns")
+                break
+
+    report_path = ROOT / "catalog" / "derived" / "ingest-report.yaml"
+    if not report_path.is_file():
+        errors.append("ingest: catalog/derived/ingest-report.yaml is missing")
+        return
+    checks_run += 1
+    report = yaml.safe_load(report_path.read_text(encoding="utf-8"))
+    tables = report.get("tables") or []
+    on_disk = {str(p.relative_to(ROOT)) for p in tables_dir.glob("*.yaml")}
+    reported = {t.get("file") for t in tables}
+    if on_disk != reported:
+        errors.append("ingest: the report and the derived tables disagree on which files exist")
+    totals = report.get("totals") or {}
+    if totals.get("tables") != len(tables):
+        errors.append("ingest: the report total for tables disagrees with its table list")
+    if totals.get("table_rows") != sum(t.get("rows", 0) for t in tables):
+        errors.append("ingest: the report total for rows disagrees with its table list")
+    emission = report.get("entity_emission") or {}
+    if "active_mappings" not in emission or "entities_emitted" not in emission:
+        errors.append("ingest: the report does not state the entity emission position")
+
+
 def main() -> int:
     check_characters_and_embargo()
     check_parse()
@@ -511,6 +581,7 @@ def main() -> int:
     check_metamodel_pointer()
     check_autonomy_policy()
     check_liability_matrix()
+    check_ingestion()
     if errors:
         print(f"FAILED: {len(errors)} problem(s) across {checks_run} checks")
         for err in errors:

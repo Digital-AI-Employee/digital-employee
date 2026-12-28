@@ -1,0 +1,30 @@
+id: de:derived-table-2-3
+type: de:DerivedTable
+name: Table 2.3 - Dimensions of delayed adoption
+version: 0.1.0
+lifecycle_status: derived
+provenance:
+  source_file: docs/specification/specification-section-04-defining-digital-employee.md
+  heading: Table 2.3 - Dimensions of delayed adoption
+  line_start: 184
+  line_end: 189
+  extraction: deterministic-markdown-table-parse
+  tool: scripts/ingest_specification.py
+columns:
+- Disadvantage category
+- Mechanism
+- Time horizon
+rows:
+- Disadvantage category: Operational
+  Mechanism: Competitors achieve superior cost structures through agent-enabled efficiency
+  Time horizon: 12-24 months
+- Disadvantage category: Talent
+  Mechanism: Top performers migrate to agent-enabled workplaces offering better work-life
+    balance
+  Time horizon: 6-18 months
+- Disadvantage category: Innovation
+  Mechanism: Human cognitive resources remain consumed by routine tasks
+  Time horizon: 18-36 months
+- Disadvantage category: Ecosystem
+  Mechanism: Partners and customers expect 24/7 responsiveness
+  Time horizon: 12-24 months

@@ -1,0 +1,26 @@
+# Table to Entity Mappings (governed input to scripts/ingest_specification.py)
+#
+# The ingestion pipeline extracts every specification table deterministically.
+# It emits entity instances only for tables named here with `active: true`.
+# This keeps the decision about which table rows are entities in a governed
+# file rather than in a heuristic inside the script.
+#
+# The file ships with no active mappings. Adding one is a change request, so
+# that the first entity emitted from a table is a reviewed decision.
+#
+# Mapping shape:
+#   id            identifier of this mapping, recorded on every emitted entity
+#   active        true to emit, false to keep the mapping on record without emitting
+#   table_id      id of a derived table, for example de:derived-table-2-2
+#   entity_type   type of the emitted instances
+#   id_column     table column whose value names the entity
+#   name_column   table column used as the display name (defaults to id_column)
+#   id_prefix     prefix for the emitted entity ids
+version: 0.1.0
+policy:
+  statement: >-
+    A table may be mapped to entities only when each row of the mapped column
+    names one thing of a single type. Tables whose rows are ratios, dates or
+    prose fragments are not mapped.
+  requires_change_request: true
+mappings: []

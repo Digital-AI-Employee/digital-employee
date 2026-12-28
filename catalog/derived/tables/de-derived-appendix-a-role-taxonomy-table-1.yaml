@@ -1,0 +1,42 @@
+id: de:derived-appendix-a-role-taxonomy-table-1
+type: de:DerivedTable
+name: 'Specification - Appendix A: Reference Digital Employee Role Taxonomy'
+version: 0.1.0
+lifecycle_status: derived
+provenance:
+  source_file: docs/specification/specification-appendix-a-role-taxonomy.md
+  heading: 'Specification - Appendix A: Reference Digital Employee Role Taxonomy'
+  line_start: 6
+  line_end: 13
+  extraction: deterministic-markdown-table-parse
+  tool: scripts/ingest_specification.py
+columns:
+- Role category
+- Examples
+- Human interaction mode
+- Risk level
+rows:
+- Role category: Information Worker
+  Examples: Research assistant, data analyst, report generator
+  Human interaction mode: Analyze -> Assist -> Augment
+  Risk level: Low-Medium
+- Role category: Process Coordinator
+  Examples: Workflow manager, scheduler, compliance checker
+  Human interaction mode: Assist -> Augment
+  Risk level: Medium
+- Role category: Customer Interface
+  Examples: Tier-1 support, FAQ bot, appointment setter
+  Human interaction mode: Augment (with human escalation)
+  Risk level: Medium-High
+- Role category: Knowledge Specialist
+  Examples: Legal research, medical literature review, technical documentation
+  Human interaction mode: augmented -> Assist
+  Risk level: High
+- Role category: Decision Support
+  Examples: Risk assessment, candidate screening, investment analysis
+  Human interaction mode: Assist (human decision)
+  Risk level: High
+- Role category: Creative Partner
+  Examples: Content drafting, design iteration, code generation
+  Human interaction mode: Collaborative
+  Risk level: Medium

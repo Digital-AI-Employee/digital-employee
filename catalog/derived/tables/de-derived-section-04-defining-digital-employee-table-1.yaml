@@ -1,0 +1,86 @@
+id: de:derived-section-04-defining-digital-employee-table-1
+type: de:DerivedTable
+name: 4.1.3 Table 2.1 - The DNA test (six hallmarks as inclusion criteria)
+version: 0.1.0
+lifecycle_status: derived
+provenance:
+  source_file: docs/specification/specification-section-04-defining-digital-employee.md
+  heading: 4.1.3 Table 2.1 - The DNA test (six hallmarks as inclusion criteria)
+  line_start: 88
+  line_end: 96
+  extraction: deterministic-markdown-table-parse
+  tool: scripts/ingest_specification.py
+columns:
+- Criterion
+- AI Agent
+- Digital Workforce
+- Digital Worker
+- ChatBot
+- CoPilot
+- Autonomous Agent
+- RPABot
+- Virtual Assistant
+rows:
+- Criterion: 1. Role-Based Task Ownership
+  AI Agent: F
+  Digital Workforce: '~'
+  Digital Worker: '~'
+  ChatBot: F
+  CoPilot: F
+  Autonomous Agent: F
+  RPABot: F
+  Virtual Assistant: F
+- Criterion: 2. Bounded Autonomy
+  AI Agent: '~'
+  Digital Workforce: n/a
+  Digital Worker: '~'
+  ChatBot: F
+  CoPilot: '~'
+  Autonomous Agent: P (unbounded)
+  RPABot: F
+  Virtual Assistant: F
+- Criterion: 3. Persistent Org Identity
+  AI Agent: F
+  Digital Workforce: n/a
+  Digital Worker: '~'
+  ChatBot: F
+  CoPilot: F
+  Autonomous Agent: F
+  RPABot: F
+  Virtual Assistant: F
+- Criterion: 4. Collaborative Capability
+  AI Agent: '~'
+  Digital Workforce: P
+  Digital Worker: '~'
+  ChatBot: F
+  CoPilot: '~'
+  Autonomous Agent: F
+  RPABot: F
+  Virtual Assistant: F
+- Criterion: 5. Lifecycle Governance
+  AI Agent: F
+  Digital Workforce: '~'
+  Digital Worker: '~'
+  ChatBot: F
+  CoPilot: F
+  Autonomous Agent: F
+  RPABot: '~'
+  Virtual Assistant: F
+- Criterion: 6. Auditability & Compliance
+  AI Agent: F
+  Digital Workforce: '~'
+  Digital Worker: '~'
+  ChatBot: F
+  CoPilot: F
+  Autonomous Agent: F
+  RPABot: '~'
+  Virtual Assistant: F
+- Criterion: '**Is it a Digital Employee?**'
+  AI Agent: Component
+  Digital Workforce: Container
+  Digital Worker: Umbrella
+  ChatBot: Interface
+  CoPilot: Tool
+  Autonomous Agent: Peer (ungoverned)
+  RPABot: Distinct
+  Virtual Assistant: Distinct

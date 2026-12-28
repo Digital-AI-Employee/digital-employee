@@ -41,7 +41,7 @@ produces, and a status. Status values: `identified`, `specified`, `built`,
 
 | ID | Task | Source (spec) | Machine asset | Status |
 |---|---|---|---|---|
-| MA-A-001 | Specification ingestion pipeline | All sections | Parser that emits entity and relationship instances from specification prose into `catalog/` | identified |
+| MA-A-001 | Specification ingestion pipeline | All sections | `scripts/ingest_specification.py`: deterministic extraction of every specification table into `catalog/derived/tables/` with caption, heading, source file and line range, plus a coverage report that counts the prose and list blocks deliberately left unextracted. Entity emission runs through `model/ingestion/table-mappings.yaml`, which ships with no active mappings. `scripts/validate.py` fails when the committed derived files drift from the specification | verified |
 | MA-A-002 | DECU and HPI calculator | S8.2.2 | `scripts/decu.py`: DECU and HPI computed from component ranges read from `model/metrics.yaml`; warns on out-of-range inputs | verified |
 | MA-A-003 | Hybrid requisition generator | S8.4 (Fig 5.1) | Tool that emits a requisition instance from a role and task list | identified |
 | MA-A-004 | KPI dashboard generator | Appendix D | Generator producing a dashboard definition from a Digital Employee instance | identified |
@@ -68,7 +68,14 @@ produces, and a status. Status values: `identified`, `specified`, `built`,
   Figure 6.0, and the disclaimer. A negative test (personal liability claimed
   for the AI provider, a conditional mode with its condition removed, a primary
   edge recorded as dashed) produced `FAILED: 3 problem(s)` and exit code 1.
-- MA-A-005: `python3 scripts/validate.py` reports `OK: 160 checks passed` on the
+- MA-A-001: prose ingestion is out of scope by design. A sentence becomes an
+  entity only through interpretation, so the pipeline extracts tables and
+  counts the prose it does not read (408 prose blocks, 149 list items). The
+  emission path is exercised by `--selftest`, which wrote 6 candidate entities
+  to a temporary directory. Two negative tests were run: a hand-edited derived
+  table produced `FAILED: 1 problem(s)`, and an orphan derived file produced
+  `FAILED: 10 problem(s)`. Both exited 1.
+- MA-A-005: `python3 scripts/validate.py` reports `OK: 199 checks passed` on the
   clean tree. A negative test (an em dash, an embargoed term, and a broken image
   link in a scratch file) produced `FAILED: 3 problem(s)` and exit code 1, so
   the validators are not false-green.

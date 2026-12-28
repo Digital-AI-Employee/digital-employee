@@ -1,0 +1,64 @@
+id: de:derived-section-12-conclusion-table-1
+type: de:DerivedTable
+name: 12.2.1 Abbreviations and acronyms
+version: 0.1.0
+lifecycle_status: derived
+provenance:
+  source_file: docs/specification/specification-section-12-conclusion.md
+  heading: 12.2.1 Abbreviations and acronyms
+  line_start: 25
+  line_end: 42
+  extraction: deterministic-markdown-table-parse
+  tool: scripts/ingest_specification.py
+columns:
+- Abbreviation
+- Description
+rows:
+- Abbreviation: AI
+  Description: 'Artificial Intelligence: systems that simulate human intelligence
+    for reasoning, learning, and decision-making'
+- Abbreviation: API
+  Description: 'Application Programming Interface: protocols enabling different software
+    systems to communicate'
+- Abbreviation: CHRO
+  Description: 'Chief Human Resources Officer: senior executive responsible for workforce
+    strategy and talent management'
+- Abbreviation: C-suite
+  Description: Senior executive leadership team (CEO, CFO, COO, CHRO, CTO, and others)
+- Abbreviation: Dark NOC
+  Description: 'Dark Network Operations Center: AI-driven network monitoring operating
+    continuously without human intervention'
+- Abbreviation: DECU
+  Description: 'Digital Employee Capacity Unit: standardized measure of a Digital
+    Employee''s productive output (one DECU approximates one human hour at specified
+    task complexity)'
+- Abbreviation: DEP
+  Description: 'Digital Employee Platform: technology platform managing DE identity,
+    orchestration, memory, observability, and security'
+- Abbreviation: ERP
+  Description: 'Enterprise Resource Planning: integrated management software for core
+    business processes'
+- Abbreviation: EU AI Act
+  Description: 'European Union AI Act (2024): regulatory framework governing AI systems
+    within the EU'
+- Abbreviation: FTE
+  Description: 'Full-Time Equivalent: unit of measurement for workforce capacity representing
+    one full-time human employee'
+- Abbreviation: HPI
+  Description: 'Hybrid Productivity Index: metric measuring combined output of human-Digital
+    Employee teams'
+- Abbreviation: HRIS
+  Description: 'Human Resource Information System: digital system managing employee
+    data, payroll, and HR processes'
+- Abbreviation: IAM
+  Description: 'Identity and Access Management: frameworks controlling system and
+    data access'
+- Abbreviation: LLM
+  Description: 'Large Language Model: AI systems trained on vast text data to understand
+    and generate human language'
+- Abbreviation: OQ
+  Description: 'Orchestration Quotient: measure of human effectiveness in directing
+    and managing Digital Employees'
+- Abbreviation: RPA
+  Description: 'Robotic Process Automation: rules-based automation for structured,
+    repetitive digital tasks'

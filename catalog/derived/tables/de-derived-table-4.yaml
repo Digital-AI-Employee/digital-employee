@@ -1,0 +1,38 @@
+id: de:derived-table-4
+type: de:DerivedTable
+name: Table 4 - Grunt work transfer model
+version: 0.1.0
+lifecycle_status: derived
+provenance:
+  source_file: docs/specification/specification-section-06-how-digital-employees-operate.md
+  heading: Table 4 - Grunt work transfer model
+  line_start: 21
+  line_end: 27
+  extraction: deterministic-markdown-table-parse
+  tool: scripts/ingest_specification.py
+columns:
+- Category
+- Examples
+- Human retention
+- Agent assumption
+rows:
+- Category: Information gathering
+  Examples: Research, data compilation, status monitoring
+  Human retention: Goal definition; source evaluation
+  Agent assumption: Search, extraction, synthesis, alerting
+- Category: Communication drafting
+  Examples: Email, reports, documentation, social media
+  Human retention: Strategy, key messages, sensitive content
+  Agent assumption: First draft, formatting, distribution, follow-up
+- Category: Process execution
+  Examples: Data entry, record updating, transaction processing
+  Human retention: Exception handling; approval authority
+  Agent assumption: Routine processing; validation; error flagging
+- Category: Scheduling coordination
+  Examples: Meeting arrangement, travel planning, resource booking
+  Human retention: Priority setting; conflict resolution
+  Agent assumption: Availability checking; option generation; booking execution
+- Category: Analysis preparation
+  Examples: Data cleaning, visualization, pattern identification
+  Human retention: Interpretation; hypothesis generation; action implication
+  Agent assumption: Processing; charting; statistical testing; anomaly detection
