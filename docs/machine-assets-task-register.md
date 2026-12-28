@@ -30,7 +30,7 @@ produces, and a status. Status values: `identified`, `specified`, `built`,
 | MA-N-007 | Relationship integrity rules | S4.2, model relationships | `scripts/probe_conformance.py`: every relationship resolves to a canonical upstream id and is admissible in its own direction | verified |
 | MA-N-008 | Role taxonomy conformance | Appendix A | The six role categories held as a local concept type with unverified upstream role mappings; see `docs/decisions/ADR-DE-003.md` | built |
 | MA-N-009 | DECU/HPI/OQ metric definitions | S8.2.2 (Tables 6.0, 6.1) | `model/metrics.yaml`: formulae, components, ranges, OQ dimensions, KPI groups as data | built |
-| MA-N-010 | Autonomy and supervision rule set | S4.6, S6.1.3 | Machine-readable policy statements for autonomy tiers, authority boundaries, and escalation triggers | identified |
+| MA-N-010 | Autonomy and supervision rule set | S4.6, S6.1.1, S6.1.3, S6.2.2, S6.2.3 | `model/policies/autonomy-supervision.yaml`: three autonomy tiers bound to the model's `de:autonomyTier` enum, per-action-class tier assignment with the cells the source leaves open marked unresolved rather than invented, authority boundary classes with graduation, the four escalation triggers, oversight patterns, feedback loops, and instance obligations attributed to fields that exist; checked by `scripts/validate.py` | verified |
 | MA-N-011 | Legal liability mapping | S9.1 (Fig 6.0) | Liability matrix as structured data: failure mode x actor (vendor, organization, manager) x liability type | identified |
 | MA-N-012 | Language rules linter config | governance/ | D-004 and embargo checks, runnable locally and in CI | built |
 | MA-N-013 | Figure provenance manifest | Appendix A figures | `assets/figures/manifest.yaml`: figure number, caption, source page, extraction method, render resolution and verification method for all twelve figures | verified |
@@ -57,7 +57,12 @@ produces, and a status. Status values: `identified`, `specified`, `built`,
 - MA-A-002: `python3 scripts/decu.py --demo` and an explicit complex-case
   invocation both ran to exit code 0; out-of-range inputs emit a warning to
   stderr rather than failing silently.
-- MA-A-005: `python3 scripts/validate.py` reports `OK: 52 checks passed` on the
+- MA-N-010: the policy is checked against the model enum, the source's four
+  escalation triggers, and the fields named by every instance obligation.
+  A negative test (an escalation trigger renamed, an obligation pointed at a
+  charter field that does not exist) produced `FAILED: 2 problem(s)` and exit
+  code 1, so the gate is not false-green.
+- MA-A-005: `python3 scripts/validate.py` reports `OK: 144 checks passed` on the
   clean tree. A negative test (an em dash, an embargoed term, and a broken image
   link in a scratch file) produced `FAILED: 3 problem(s)` and exit code 1, so
   the validators are not false-green.

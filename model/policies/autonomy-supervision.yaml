@@ -1,0 +1,357 @@
+# Policy - Autonomy, Authority and Supervision (MA-N-010)
+#
+# Machine-readable policy statements for autonomy tiers, authority boundaries
+# and escalation triggers. Source: specification section 4.6 (governance
+# calibration), section 6.1.1 (authority boundaries and human override),
+# section 6.1.3 (escalation matrix), section 6.2.2 (graduated authority) and
+# section 6.2.3 (feedback loops).
+#
+# Every rule carries a `provenance` field with one of two values:
+#   source               the rule restates the specification
+#   repository-extension the rule is this repository's own governance addition
+#                        and is not claimed to be in the source paper
+# A rule with provenance `repository-extension` may be removed or changed by
+# change request without contradicting the source.
+#
+# The tier vocabulary is normative and must stay identical to the values of
+# the `de:autonomyTier` property in model/digital-employee.yaml. The validator
+# enforces that agreement.
+version: 0.1.0
+source:
+  sections:
+  - docs/specification/specification-section-04-defining-digital-employee.md#46-agentic-ai-foundation-capabilities-for-digital-employees
+  - docs/specification/specification-section-06-how-digital-employees-operate.md#611-the-orchestration-layer-human-direction-agent-execution
+  - docs/specification/specification-section-06-how-digital-employees-operate.md#613-the-escalation-matrix-when-humans-reclaim-control
+  - docs/specification/specification-section-06-how-digital-employees-operate.md#622-action-capability-from-retrieval-to-transaction-execution
+  - docs/specification/specification-section-06-how-digital-employees-operate.md#623-learning-loops-continuous-improvement-from-human-feedback
+
+# ---------------------------------------------------------------------------
+# Autonomy tiers
+# ---------------------------------------------------------------------------
+autonomy_tiers:
+- id: full-autonomy
+  name: Full autonomy
+  provenance: source
+  source_statement: >-
+    Full autonomy for low-risk reversible actions (section 4.6).
+  applies_when:
+    risk_level: [low]
+    reversibility: [reversible]
+  agent_action: Executes without prior human approval.
+  approval_gate: none
+  oversight_pattern: review-after-action
+  required_controls:
+  - decision logging for every action (section 4.2, Observability / Audit)
+  - performance telemetry (section 4.2)
+  - reversibility: the action can be undone or corrected after the fact
+  prohibited:
+  - actions classified as irreversible
+  - actions outside the instance's declared authority boundary
+- id: constrained-with-approval-gates
+  name: Constrained autonomy with human approval gates
+  provenance: source
+  source_statement: >-
+    Constrained autonomy with human approval gates for moderate-risk actions
+    (section 4.6).
+  applies_when:
+    risk_level: [low-medium, medium]
+    reversibility: [reversible, partially-reversible]
+  agent_action: Prepares and proposes the action; executes only after approval.
+  approval_gate: human approval required before execution
+  oversight_pattern: approval-gate
+  required_controls:
+  - named approver recorded with the decision
+  - approval decision logged with the proposed action and its rationale
+  - authority boundary stated in the instance's charter
+- id: human-in-the-loop
+  name: Human in the loop
+  provenance: source
+  source_statement: >-
+    Human-in-the-loop for high-risk consequential decisions (section 4.6).
+  applies_when:
+    risk_level: [medium-high, high]
+    reversibility: [partially-reversible, irreversible]
+  agent_action: >-
+    Assembles the decision, the evidence and the options; the human decides and
+    the agent records the decision.
+  approval_gate: human decision required; the agent may not execute the action
+  oversight_pattern: in-line-human-decision
+  required_controls:
+  - human decision recorded with identity, timestamp and rationale
+  - agent recommendation and confidence recorded separately from the decision
+  - no execution path that bypasses the human decision
+
+# ---------------------------------------------------------------------------
+# Tier assignment
+# ---------------------------------------------------------------------------
+# The source states three calibration rules and is silent on the remaining
+# combinations of risk class and reversibility. The cells the source settles
+# are listed as `settled_cells`. The remainder are listed as `unresolved_cells`
+# and are NOT assigned a tier here: assigning one would be an invention. An
+# instance whose risk class and reversibility fall in an unresolved cell may
+# not be given an autonomy tier unless a named local policy supplies it.
+tier_assignment:
+  # The source calibrates autonomy to the action ("low-risk reversible
+  # actions", "moderate-risk actions", "high-risk consequential decisions"),
+  # not to the instance as a whole. The unit of assignment is therefore the
+  # action class.
+  unit: action-class
+  unit_provenance: source
+  basis: [risk_level, reversibility]
+  risk_levels: [low, low-medium, medium, medium-high, high]
+  reversibility_values: [reversible, partially-reversible, irreversible]
+  settled_cells:
+  - risk_level: [low]
+    reversibility: [reversible]
+    tier: full-autonomy
+    provenance: source
+  - risk_level: [low-medium, medium]
+    reversibility: [reversible, partially-reversible]
+    tier: constrained-with-approval-gates
+    provenance: source
+  - risk_level: [medium-high, high]
+    reversibility: [partially-reversible, irreversible]
+    tier: human-in-the-loop
+    provenance: source
+  unresolved_cells:
+  - risk_level: [low]
+    reversibility: [partially-reversible, irreversible]
+  - risk_level: [low-medium, medium]
+    reversibility: [irreversible]
+  - risk_level: [medium-high, high]
+    reversibility: [reversible]
+  unresolved_rule:
+    provenance: repository-extension
+    statement: >-
+      An instance whose risk class and reversibility fall in an unresolved cell
+      carries no tier from this policy. It may operate only under a named
+      local policy that states the tier, the controls and the approver, and
+      that policy reference is recorded on the instance.
+    required_instance_field: local_autonomy_policy_ref
+
+# ---------------------------------------------------------------------------
+# Authority boundaries
+# ---------------------------------------------------------------------------
+authority_boundaries:
+  principle:
+    provenance: source
+    statement: >-
+      The human defines what should be accomplished and why; the agent
+      determines how, within defined authority boundaries (section 6.1.1).
+  classes:
+  - id: permitted-without-approval
+    provenance: source
+    statement: Actions the instance may take on its own within its tier.
+    permitted_tiers: [full-autonomy]
+  - id: permitted-with-approval
+    provenance: source
+    statement: Actions the instance may take only after a human approval gate.
+    permitted_tiers: [constrained-with-approval-gates]
+  - id: prohibited
+    provenance: source
+    statement: >-
+      Actions outside the instance's authority. The instance may not take them
+      at any tier; it escalates instead (section 6.1.3).
+    permitted_tiers: []
+  graduation:
+    provenance: source
+    statement: >-
+      Trust development parallels human maturation: initial constraint,
+      demonstrated reliability, graduated expansion (section 6.2.2).
+    required_controls:
+    - authority expansion is recorded as a governance action with a named approver
+    - authority may be revoked at any time by the accountable human
+    - revocation takes effect without requiring the agent's cooperation
+  declaration:
+    provenance: repository-extension
+    statement: >-
+      An instance declares its authority boundary as an explicit list of
+      permitted and prohibited action classes in its charter. A charter that
+      does not enumerate them is incomplete.
+    required_fields: [authorized_activities, prohibited_activities]
+
+# ---------------------------------------------------------------------------
+# Escalation
+# ---------------------------------------------------------------------------
+escalation:
+  principle:
+    provenance: source
+    statement: >-
+      The matrix must balance excessive escalation, which undermines
+      productivity, against insufficient escalation, which compounds errors
+      (section 6.1.3).
+  triggers:
+  - id: authority-boundary-exceedance
+    name: Authority boundary exceedance
+    provenance: source
+    condition: The action required falls outside the instance's declared authority boundary.
+    required_action:
+    - do not execute the action
+    - notify the escalation target with the action, the boundary and the reason
+    - record the escalation in the audit trail
+  - id: confidence-threshold
+    name: Confidence threshold
+    provenance: source
+    condition: Uncertainty exceeds the acceptable level for the task.
+    required_action:
+    - do not execute the action
+    - present the evidence and the uncertainty to the escalation target
+    - record the confidence value with the escalation
+  - id: anomaly-detection
+    name: Anomaly detection
+    provenance: source
+    condition: The observed pattern is inconsistent with training or expectation.
+    required_action:
+    - suspend the affected work
+    - notify the escalation target with the observed pattern
+    - record the anomaly and the suspension
+  - id: human-request
+    name: Human request
+    provenance: source
+    condition: A human asks the instance to stop, hand over, or escalate.
+    required_action:
+    - yield control immediately
+    - record the request and the handover
+    - resume only on an explicit human instruction
+  common_requirements:
+    provenance: source
+    items:
+    - the escalation target is a named human actor, recorded on the instance
+    - every escalation is written to the audit trail
+  human_override:
+    provenance: source
+    statement: >-
+      Intervention mechanisms enable human override without disrupting agent
+      operation (section 6.1.1).
+    required_controls:
+    - override is available at every tier
+    - override does not require the agent to be restarted or reconfigured
+  tuning:
+    provenance: source
+    statement: >-
+      Escalation rate is monitored in both directions. The source sets no
+      numeric threshold.
+    thresholds:
+      status: not-settled-by-source
+      required_instance_field: local_escalation_policy_ref
+
+# ---------------------------------------------------------------------------
+# Oversight patterns
+# ---------------------------------------------------------------------------
+oversight_patterns:
+- id: review-after-action
+  name: Review after action
+  provenance: repository-extension
+  basis: examples/hybrid-team/digital-employee.yaml
+  statement: >-
+    The instance acts; a human reviews a sampled and exception-triggered
+    subset. This pattern is used by the worked example and is not stated as a
+    named pattern in the source paper.
+  permitted_tiers: [full-autonomy]
+- id: approval-gate
+  name: Approval gate
+  provenance: source
+  basis: section 4.6
+  statement: A named human approves before the instance executes.
+  permitted_tiers: [constrained-with-approval-gates]
+- id: in-line-human-decision
+  name: In-line human decision
+  provenance: source
+  basis: section 4.6
+  statement: The human decides; the instance prepares and records.
+  permitted_tiers: [human-in-the-loop]
+- id: continuous-monitoring
+  name: Continuous monitoring
+  provenance: source
+  basis: section 4.3
+  statement: >-
+    Humans specify goals and intent, monitor progress, provide feedback and
+    assess outcomes through the orchestration layer.
+  permitted_tiers: [full-autonomy, constrained-with-approval-gates, human-in-the-loop]
+
+# ---------------------------------------------------------------------------
+# Feedback loops (section 6.2.3)
+# ---------------------------------------------------------------------------
+feedback_loops:
+  provenance: source
+  timescales:
+  - id: immediate
+    statement: Correction within an interaction.
+  - id: pattern-based
+    statement: Adjustment from accumulated feedback.
+  - id: systematic
+    statement: Model updates from aggregated experience.
+  signals:
+  - id: explicit
+    statement: ratings and corrections
+  - id: implicit
+    statement: response patterns and time allocation
+
+# ---------------------------------------------------------------------------
+# Instance obligations
+# ---------------------------------------------------------------------------
+# Each obligation names where it is satisfied: an instance field declared in
+# model/schemas/digital-employee.schema.json, or a charter field declared in
+# model/forms/charter.form.yaml. The validator checks that every named field
+# exists in the artefact it is attributed to, so an obligation cannot be
+# satisfied by a field that does not exist.
+instance_obligations:
+  provenance: repository-extension
+  statement: >-
+    An instance that does not satisfy every obligation below has no operative
+    autonomy policy and may not be treated as operating within bounded
+    autonomy.
+  obligations:
+  - id: autonomy-tier-declared
+    satisfied_by: instance_field
+    field: autonomy_tier
+    note: The tier governing the instance's principal action class.
+  - id: risk-class-declared
+    satisfied_by: instance_field
+    field: risk_level
+  - id: authorized-activities-enumerated
+    satisfied_by: charter_field
+    field: authorized_activities
+  - id: prohibited-activities-enumerated
+    satisfied_by: charter_field
+    field: prohibited_activities
+  - id: escalation-triggers-enumerated
+    satisfied_by: charter_field
+    field: escalation_triggers
+  - id: escalation-target-named
+    satisfied_by: charter_field
+    field: escalation_target_actor_ref
+  - id: oversight-named
+    satisfied_by: charter_field
+    field: human_oversight_ref
+  - id: oversight-pattern-named
+    satisfied_by: charter_field
+    field: human_oversight_pattern
+  - id: audit-trail-defined
+    satisfied_by: charter_field
+    field: audit_trail_contents
+  - id: revocation-terms-defined
+    satisfied_by: charter_field
+    field: delegation_revocation_terms
+  instance_tier_binding:
+    provenance: repository-extension
+    statement: >-
+      The instance-level autonomy tier governs the instance's principal action
+      class. An action class that falls in a more restrictive settled cell is
+      governed by that cell's tier regardless of the instance-level value. The
+      source does not state this binding; it follows from the source assigning
+      tiers per action.
+
+# ---------------------------------------------------------------------------
+# Research note (non-normative)
+# ---------------------------------------------------------------------------
+research_note:
+  status: non-normative
+  related: [research/hypotheses/H-003.md, research/questions/Q-004.md]
+  statement: >-
+    H-003 argues that autonomy is better modelled as a policy over risk and
+    reversibility than as tiers. This asset keeps the source's tier vocabulary
+    because the source uses it, but assigns every settled tier as a function
+    of risk class and reversibility, which is the direction H-003 proposes. If
+    H-003 is supported, the tiers become derived labels rather than primitives
+    and this file changes by change request.

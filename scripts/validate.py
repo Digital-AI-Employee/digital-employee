@@ -15,6 +15,10 @@ Checks, in order:
      the manifest exists on disk.
  10. The traceability records exist and name every specification section.
  11. The metamodel pointer names a released tag and a resolvable path.
+ 12. The autonomy policy (model/policies/autonomy-supervision.yaml) agrees with
+     the model's autonomy tier enum, covers the four escalation triggers the
+     source names, and attributes every instance obligation to a field that
+     exists in the artefact it names.
 
 Exit code 0 when every check passes; 1 otherwise.
 """
@@ -276,6 +280,114 @@ def check_metamodel_pointer() -> None:
                 )
 
 
+def check_autonomy_policy() -> None:
+    """The autonomy policy agrees with the model and covers the source triggers."""
+    global checks_run
+    path = ROOT / "model" / "policies" / "autonomy-supervision.yaml"
+    if not path.is_file():
+        errors.append("policy: model/policies/autonomy-supervision.yaml is missing")
+        return
+    checks_run += 1
+    policy = yaml.safe_load(path.read_text(encoding="utf-8"))
+    model = yaml.safe_load((ROOT / "model" / "digital-employee.yaml").read_text(encoding="utf-8"))
+
+    model_tiers = None
+    for entity in model.get("entities", []):
+        for prop in entity.get("properties", []):
+            if prop.get("id") == "de:autonomyTier":
+                model_tiers = prop.get("values")
+    tiers = policy.get("autonomy_tiers") or []
+    tier_ids = [t.get("id") for t in tiers]
+    if model_tiers is None:
+        errors.append("policy: the model declares no de:autonomyTier property")
+    elif sorted(tier_ids) != sorted(model_tiers):
+        errors.append(
+            f"policy: tier ids {sorted(tier_ids)} do not match the model enum {sorted(model_tiers)}"
+        )
+
+    patterns = {p.get("id") for p in policy.get("oversight_patterns") or []}
+    for tier in tiers:
+        tid = tier.get("id")
+        for field in ("id", "name", "provenance", "applies_when", "agent_action",
+                      "approval_gate", "oversight_pattern", "required_controls"):
+            if not tier.get(field):
+                errors.append(f"policy: tier {tid} is missing {field}")
+        if tier.get("provenance") not in ("source", "repository-extension"):
+            errors.append(f"policy: tier {tid} has an unknown provenance {tier.get('provenance')!r}")
+        if tier.get("oversight_pattern") not in patterns:
+            errors.append(
+                f"policy: tier {tid} names oversight pattern {tier.get('oversight_pattern')!r} "
+                f"which is not declared"
+            )
+
+    assignment = policy.get("tier_assignment") or {}
+    risk_levels = set(assignment.get("risk_levels") or [])
+    reversibility = set(assignment.get("reversibility_values") or [])
+    if assignment.get("unit") != "action-class":
+        errors.append("policy: tier_assignment.unit must be action-class")
+    for cell in assignment.get("settled_cells") or []:
+        checks_run += 1
+        if cell.get("tier") not in tier_ids:
+            errors.append(f"policy: settled cell names unknown tier {cell.get('tier')!r}")
+        for key, allowed in (("risk_level", risk_levels), ("reversibility", reversibility)):
+            values = cell.get(key)
+            values = values if isinstance(values, list) else [values]
+            for value in values:
+                if value not in allowed:
+                    errors.append(f"policy: settled cell {key} value {value!r} is not declared")
+    for cell in assignment.get("unresolved_cells") or []:
+        checks_run += 1
+        if cell.get("tier"):
+            errors.append("policy: an unresolved cell must not name a tier")
+        for key, allowed in (("risk_level", risk_levels), ("reversibility", reversibility)):
+            values = cell.get(key)
+            values = values if isinstance(values, list) else [values]
+            for value in values:
+                if value not in allowed:
+                    errors.append(f"policy: unresolved cell {key} value {value!r} is not declared")
+
+    required_triggers = {
+        "authority-boundary-exceedance",
+        "confidence-threshold",
+        "anomaly-detection",
+        "human-request",
+    }
+    triggers = (policy.get("escalation") or {}).get("triggers") or []
+    present = {t.get("id") for t in triggers}
+    missing = sorted(required_triggers - present)
+    if missing:
+        errors.append(f"policy: escalation triggers missing from the source set: {missing}")
+    for trigger in triggers:
+        for field in ("id", "name", "provenance", "condition", "required_action"):
+            if not trigger.get(field):
+                errors.append(f"policy: escalation trigger {trigger.get('id')} is missing {field}")
+
+    # Every instance obligation must name a field that exists where it says.
+    schema = json.loads((ROOT / "model" / "schemas" / "digital-employee.schema.json")
+                        .read_text(encoding="utf-8"))
+    instance_fields = set((schema.get("properties") or {}).keys())
+    charter = yaml.safe_load((ROOT / "model" / "forms" / "charter.form.yaml")
+                             .read_text(encoding="utf-8"))
+    charter_fields = {f for section in charter.get("sections") or [] for f in section.get("fields") or []}
+    obligations = (policy.get("instance_obligations") or {}).get("obligations") or []
+    if not obligations:
+        errors.append("policy: no instance obligations are declared")
+    for obligation in obligations:
+        checks_run += 1
+        where = obligation.get("satisfied_by")
+        field = obligation.get("field")
+        if where == "instance_field":
+            if field not in instance_fields:
+                errors.append(f"policy: obligation {obligation.get('id')} names instance field "
+                              f"{field!r} which the schema does not declare")
+        elif where == "charter_field":
+            if field not in charter_fields:
+                errors.append(f"policy: obligation {obligation.get('id')} names charter field "
+                              f"{field!r} which the charter form does not declare")
+        else:
+            errors.append(f"policy: obligation {obligation.get('id')} has unknown satisfied_by {where!r}")
+
+
 def main() -> int:
     check_characters_and_embargo()
     check_parse()
@@ -287,6 +399,7 @@ def main() -> int:
     check_figure_manifest()
     check_traceability()
     check_metamodel_pointer()
+    check_autonomy_policy()
     if errors:
         print(f"FAILED: {len(errors)} problem(s) across {checks_run} checks")
         for err in errors:
