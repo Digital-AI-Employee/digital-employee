@@ -4,6 +4,54 @@ All notable changes to this repository are documented here. Format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows
 the release naming in the repository's own task register.
 
+## [0.4.0] - 2026-12-28
+
+The machine-assets release. The two remaining normative assets and the six
+automation assets of the task register land, each with a validator gate and an
+executed negative test proving the gate fires.
+
+### Added
+
+- `model/policies/autonomy-supervision.yaml` (MA-N-010): the three autonomy
+  tiers bound to the model's `de:autonomyTier` enum, tier assignment per
+  action class, authority boundaries with graduation and revocation, the four
+  escalation triggers of section 6.1.3, oversight patterns and the three
+  feedback timescales. Cells the source leaves open are marked unresolved
+  rather than invented.
+- `model/liability-matrix.yaml` (MA-N-011): the three parties of section 9.1,
+  the liability types, the failure modes each resolving to one party, the
+  edge structure of Figure 6.0, and an explicit list of what the source does
+  not settle.
+- `scripts/ingest_specification.py` (MA-A-001): deterministic extraction of
+  every specification table into `catalog/derived/tables/` with a coverage
+  report. Prose is not read into entities; entity emission runs through
+  `model/ingestion/table-mappings.yaml`, which ships with no active mappings.
+- `scripts/generate_requisition.py` (MA-A-003): the hybrid requisition
+  generator, with `model/forms/hybrid-requisition.form.yaml` and
+  `model/stakeholder-map.yaml` rendering Figure 5.1 as nodes and edges.
+- `scripts/generate_kpi_dashboard.py` (MA-A-004): KPI dashboard definitions
+  from a Digital Employee instance, pairing the Appendix D names with the
+  form's fields and binding only the metrics the repository defines.
+- `scripts/build_docs.py` (MA-A-006): a zero-dependency static site build of
+  the specification, the model and the catalog into `site/`, a gitignored
+  build artefact checked for resolvable links.
+- `scripts/instantiate_template.py` (MA-A-007): the template instantiator,
+  with declared fill maps in `model/fill-maps/`. A form field carried by
+  neither a slot nor a stated reason fails the build.
+- `scripts/model_business_case.py` (MA-A-008): the business case modeller,
+  computing DECU capacity by the formula in `model/metrics.yaml` with each
+  factor checked against the range that file publishes, plus the CapEx to
+  OpEx composition and the section 8.3 range checks.
+
+### Changed
+
+- `scripts/validate.py` grew from 179 checks to 251, adding gates for the
+  autonomy policy, the liability matrix, ingestion currency, the hybrid
+  requisition, the dashboard definition, the documentation build, template
+  instantiation and the business case model. The example-schema check is now
+  scoped to Digital Employee instances so other artefacts under `examples/`
+  are checked by their own gates.
+
 ## [0.3.0] - 2026-12-27
 
 The conformance release. The v0.2.0 model asserted OpenDEA relationships that
