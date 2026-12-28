@@ -26,6 +26,8 @@ Checks, in order:
  14. The derived catalogue (catalog/derived) is current against the
      specification, and every derived table record is well formed and traces to
      a source file that exists.
+ 15. The worked hybrid requisition is current against its input and satisfies
+     the requisition form, including the section 8.4 baselines.
 
 Exit code 0 when every check passes; 1 otherwise.
 """
@@ -175,9 +177,15 @@ def check_examples() -> None:
     schema_path = ROOT / "model" / "schemas" / "digital-employee.schema.json"
     schema = json.loads(schema_path.read_text(encoding="utf-8"))
     examples = list((ROOT / "examples").rglob("*.yaml")) if (ROOT / "examples").is_dir() else []
-    if not examples:
-        errors.append("examples: no example instance found")
-    for path in examples:
+    # Only Digital Employee instances are checked against the DE schema. Other
+    # artefacts under examples/ (requisitions, generator inputs) carry their own
+    # type and are checked elsewhere.
+    instances = [p for p in examples
+                 if (yaml.safe_load(p.read_text(encoding="utf-8")) or {}).get("type")
+                 in ("DigitalEmployee", "de:DigitalEmployee")]
+    if not instances:
+        errors.append("examples: no Digital Employee instance found")
+    for path in instances:
         checks_run += 1
         rel = path.relative_to(ROOT)
         instance = yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -568,6 +576,62 @@ def check_ingestion() -> None:
         errors.append("ingest: the report does not state the entity emission position")
 
 
+def check_requisition() -> None:
+    """The worked hybrid requisition is current and satisfies its form."""
+    global checks_run
+    tool = ROOT / "scripts" / "generate_requisition.py"
+    input_path = ROOT / "examples" / "hybrid-team" / "requisition-input.yaml"
+    output_path = ROOT / "examples" / "hybrid-team" / "requisition.yaml"
+    for path in (tool, input_path, output_path):
+        if not path.is_file():
+            errors.append(f"requisition: {path.relative_to(ROOT)} is missing")
+            return
+    checks_run += 1
+    result = subprocess.run(
+        [sys.executable, str(tool), "--input", str(input_path), "--out", str(output_path), "--check"],
+        capture_output=True, text=True, cwd=str(ROOT),
+    )
+    if result.returncode != 0:
+        for line in (result.stdout + result.stderr).splitlines():
+            line = line.strip()
+            if line and not line.startswith(("OK:", "warning:")):
+                errors.append(f"requisition: {line}")
+
+    form = yaml.safe_load((ROOT / "model" / "forms" / "hybrid-requisition.form.yaml")
+                          .read_text(encoding="utf-8"))
+    data = yaml.safe_load(output_path.read_text(encoding="utf-8"))
+    if data.get("type") != "de:HybridRequisition":
+        errors.append("requisition: the instance does not declare type de:HybridRequisition")
+    baselines = form["required_baselines"]
+    for field in ("human_capabilities_required", "agent_capabilities_required"):
+        values = {str(v).strip().lower() for v in data.get(field) or []}
+        for baseline in baselines[field]:
+            if baseline.strip().lower() not in values:
+                errors.append(f"requisition: {field} omits the source baseline {baseline!r}")
+    metric_names = {str(m.get("metric", "")).strip().lower()
+                    for m in data.get("joint_performance_metrics") or []}
+    for baseline in baselines["joint_performance_metrics"]:
+        if baseline.strip().lower() not in metric_names:
+            errors.append(f"requisition: joint_performance_metrics omits {baseline!r}")
+    for component in form["required_components"]["collaboration_architecture"]:
+        if not data.get(component):
+            errors.append(f"requisition: collaboration component {component} is empty")
+    tasks = data.get("tasks") or []
+    if not tasks:
+        errors.append("requisition: no tasks are declared")
+    for task in tasks:
+        checks_run += 1
+        for field in ("id", "description", "assignee", "capabilities_required"):
+            if not task.get(field):
+                errors.append(f"requisition: task {task.get('id')} is missing {field}")
+        if task.get("assignee") not in ("human", "agent", "joint"):
+            errors.append(f"requisition: task {task.get('id')} has assignee "
+                          f"{task.get('assignee')!r}")
+    figure = (data.get("stakeholder_map") or {}).get("source_figure")
+    if not figure or not (ROOT / figure).is_file():
+        errors.append("requisition: the stakeholder map does not resolve to Figure 5.1 on disk")
+
+
 def main() -> int:
     check_characters_and_embargo()
     check_parse()
@@ -582,6 +646,7 @@ def main() -> int:
     check_autonomy_policy()
     check_liability_matrix()
     check_ingestion()
+    check_requisition()
     if errors:
         print(f"FAILED: {len(errors)} problem(s) across {checks_run} checks")
         for err in errors:

@@ -1,0 +1,89 @@
+# Stakeholder Map - the hybrid requisition (source paper, Figure 5.1)
+#
+# Figure 5.1 is captioned "Hybrid Requisition" and drawn as an organisation
+# chart: an Executive Board above four functions, a Business Unit above the two
+# kinds of employee, and a dashed line from Human Resources to an external
+# works council, drawn in a contrasting colour.
+#
+# The figure draws no arrowheads, so the edges below record the parent to child
+# reading of the chart and the line style, not a flow direction. That reading
+# is this repository's interpretation and is marked as such.
+version: 0.1.0
+source:
+  section: docs/specification/specification-section-08-market-and-procurement.md#84-the-stakeholder-map-the-hybrid-requisition
+  figure: assets/figures/figure-5-1-hybrid-requisition.png
+  figure_caption: Hybrid Requisition
+nodes:
+- id: executive-board
+  name: Executive Board
+  kind: governance
+  provenance: source
+- id: business-unit
+  name: Business Unit
+  kind: function
+  provenance: source
+- id: human-resources
+  name: Human Resources
+  kind: function
+  provenance: source
+- id: legal-risk
+  name: Legal/Risk
+  kind: function
+  provenance: source
+- id: technology-functions
+  name: Technology Functions
+  kind: function
+  provenance: source
+- id: human-employee
+  name: Human Employee
+  kind: employee
+  provenance: source
+- id: digital-employee
+  name: Digital Employee
+  kind: employee
+  provenance: source
+- id: works-labor-council-union
+  name: Works/Labor Council/Union
+  kind: external
+  provenance: source
+  figure_style: contrasting outline
+edges:
+- from: executive-board
+  to: business-unit
+  style: solid
+  provenance: source
+- from: executive-board
+  to: human-resources
+  style: solid
+  provenance: source
+- from: executive-board
+  to: legal-risk
+  style: solid
+  provenance: source
+- from: executive-board
+  to: technology-functions
+  style: solid
+  provenance: source
+- from: business-unit
+  to: human-employee
+  style: solid
+  provenance: source
+- from: business-unit
+  to: digital-employee
+  style: solid
+  provenance: source
+- from: human-resources
+  to: works-labor-council-union
+  style: dashed
+  provenance: source
+  interpretation_note: >-
+    The dashed line is recorded as drawn. The source does not state what the
+    dashed style means; the node it reaches is external to the organisation.
+interpretation:
+  provenance: repository-extension
+  statement: >-
+    The chart is read as the set of parties a hybrid requisition passes
+    through: the Executive Board above four functions, the Business Unit above
+    the two kinds of employee it requisitions together, and Human Resources
+    consulting an external works council. The source does not state this in
+    words.
