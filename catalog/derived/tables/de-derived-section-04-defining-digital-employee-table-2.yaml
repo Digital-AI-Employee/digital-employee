@@ -1,0 +1,40 @@
+id: de:derived-section-04-defining-digital-employee-table-2
+type: de:DerivedTable
+name: 4.1.5 Table 2.0 - The spectrum of key terms
+version: 0.1.0
+lifecycle_status: derived
+provenance:
+  source_file: docs/specification/specification-section-04-defining-digital-employee.md
+  heading: 4.1.5 Table 2.0 - The spectrum of key terms
+  line_start: 115
+  line_end: 122
+  extraction: deterministic-markdown-table-parse
+  tool: scripts/ingest_specification.py
+columns:
+- Term
+- Core meaning
+- Limitation for strategic adoption
+rows:
+- Term: RPA
+  Core meaning: Rule-based automation of structured digital tasks
+  Limitation for strategic adoption: Lacks adaptability, learning, contextual understanding
+- Term: Virtual Bots
+  Core meaning: Conversational interfaces for specific service functions
+  Limitation for strategic adoption: Scripted responses; narrow scope
+- Term: AI Workforce
+  Core meaning: Aggregated description of multiple AI applications
+  Limitation for strategic adoption: Lacks specificity; implies substitutability of
+    human labor
+- Term: AI Agents
+  Core meaning: Autonomous, goal-directed systems with environmental interaction
+  Limitation for strategic adoption: Emphasizes autonomy over organizational integration;
+    lacks accountability specification
+- Term: Digital Workforce
+  Core meaning: Collective of all non-human digital labor contributors
+  Limitation for strategic adoption: Overly broad; obscures distinction between tools
+    and sustained operational identities
+- Term: Digital Employee
+  Core meaning: AI agent with sustained operational identity, organizational integration,
+    and human augmentation purpose
+  Limitation for strategic adoption: Requires refinement for regulatory compliance;
+    still emerging

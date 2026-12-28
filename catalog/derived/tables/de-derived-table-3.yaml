@@ -1,0 +1,30 @@
+id: de:derived-table-3
+type: de:DerivedTable
+name: Table 3 - Capacity modeling
+version: 0.1.0
+lifecycle_status: derived
+provenance:
+  source_file: docs/specification/specification-section-05-chro-playbook.md
+  heading: Table 3 - Capacity modeling
+  line_start: 30
+  line_end: 34
+  extraction: deterministic-markdown-table-parse
+  tool: scripts/ingest_specification.py
+columns:
+- Resource type
+- Capacity measure
+- Scaling characteristic
+- Cost structure
+rows:
+- Resource type: Human Employee
+  Capacity measure: FTE (Full-Time Equivalent)
+  Scaling characteristic: Linear (hire/train/integrate)
+  Cost structure: Fixed (salary, benefits, facilities)
+- Resource type: Digital Employee
+  Capacity measure: DECU
+  Scaling characteristic: Elastic (license/activate/deactivate)
+  Cost structure: Variable (licensing, compute, usage)
+- Resource type: Hybrid Team
+  Capacity measure: HPI (Hybrid Productivity Index)
+  Scaling characteristic: Optimized (human-digital ratio tuning)
+  Cost structure: Mixed (fixed + variable)

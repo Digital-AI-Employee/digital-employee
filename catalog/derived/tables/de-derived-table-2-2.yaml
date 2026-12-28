@@ -1,0 +1,62 @@
+id: de:derived-table-2-2
+type: de:DerivedTable
+name: Table 2.2 - Key features inherited by the Digital Employee
+version: 0.1.0
+lifecycle_status: derived
+provenance:
+  source_file: docs/specification/specification-section-04-defining-digital-employee.md
+  heading: Table 2.2 - Key features inherited by the Digital Employee
+  line_start: 138
+  line_end: 147
+  extraction: deterministic-markdown-table-parse
+  tool: scripts/ingest_specification.py
+columns:
+- Feature
+- Purpose
+- Key aspects
+- Platform mapping
+rows:
+- Feature: Identity / Access Management
+  Purpose: Non-human IAM with persistent DE-ID, credential lifecycle, task-scoped
+    access
+  Key aspects: DE Identity Registry, Identity Provisioning Service, Credential Lifecycle
+    Manager, ABAC Engine, Trust Domain Controller
+  Platform mapping: Persistent Identity
+- Feature: Orchestration
+  Purpose: Agent scheduling, workflow management, multi-agent coordination, human
+    handoff
+  Key aspects: Workflow Engine, Scheduler, Multi-Agent Coordinator, Human Handoff
+    Manager, Guardrail Enforcement Engine
+  Platform mapping: Role-Based Task Ownership, Bounded Autonomy
+- Feature: Memory / Knowledge
+  Purpose: Contextual awareness via RAG, knowledge graphs, episodic memory, long-term
+    memory vault
+  Key aspects: Context Window Manager, RAG Pipeline, Knowledge Graph Store, Episodic
+    Memory Vault, LTM Service
+  Platform mapping: Learning & Adaptation, Auditability
+- Feature: Observability / Audit
+  Purpose: Decision logging, performance telemetry, drift detection, explainability
+    pipeline
+  Key aspects: Decision Event Logger, Telemetry Collector, Drift Detection Engine,
+    Explainability Pipeline, Audit Trail Vault
+  Platform mapping: Auditability & Compliance
+- Feature: Security / Compliance
+  Purpose: 'Defense-in-depth: encryption, sandboxing, regulatory policy enforcement,
+    threat detection'
+  Key aspects: Encryption Service, Network Microsegmentation, Runtime Sandbox, Output
+    Sanitization Gateway, Regulatory Policy Engine, TDR
+  Platform mapping: EU AI Act Art. 14/15, ISO 27001, NIST CSF 2.0
+- Feature: Skill Development
+  Purpose: Development of agent skills
+  Key aspects: Agent Skill Definition, deployment of skills, upgrade/downgrade of
+    skills
+  Platform mapping: Skill Development
+- Feature: Organization Hierarchy
+  Purpose: Manage organization hierarchy
+  Key aspects: Define organizations, manage supervisors, super agents, organization
+    role definitions
+  Platform mapping: Organization Management
+- Feature: Agent Lifecycle Management
+  Purpose: Manage agent lifecycle
+  Key aspects: Creation, update, deletion, backup and restore of agents
+  Platform mapping: Agent CI/CD

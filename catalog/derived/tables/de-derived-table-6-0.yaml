@@ -1,0 +1,29 @@
+id: de:derived-table-6-0
+type: de:DerivedTable
+name: Table 6.0 - DECU components
+version: 0.1.0
+lifecycle_status: derived
+provenance:
+  source_file: docs/specification/specification-section-08-market-and-procurement.md
+  heading: Table 6.0 - DECU components
+  line_start: 41
+  line_end: 46
+  extraction: deterministic-markdown-table-parse
+  tool: scripts/ingest_specification.py
+columns:
+- Component
+- Definition
+- Typical range
+rows:
+- Component: Base Agent Hours
+  Definition: Raw agent operating time
+  Typical range: 1.0 (baseline)
+- Component: Task Complexity Factor
+  Definition: Multiplier for task sophistication
+  Typical range: 0.5 (simple) to 2.0 (complex)
+- Component: Quality Adjustment
+  Definition: Correction for error rates, rework needs
+  Typical range: 0.8 (high error) to 1.2 (superior quality)
+- Component: Integration Coefficient
+  Definition: Factor for system integration depth
+  Typical range: 0.6 (limited integration) to 1.4 (deep integration)

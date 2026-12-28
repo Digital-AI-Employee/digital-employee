@@ -1,0 +1,96 @@
+# Fill Map - Digital Employee Charter template (MA-A-007)
+#
+# Declares how the slots of templates/digital-employee-charter-template.md
+# bind to the fields of model/forms/charter.form.yaml. Repeated placeholders
+# (for example the three [list] slots under Scope) are filled in the order the
+# slots appear below.
+id: de:fill-charter
+template: templates/digital-employee-charter-template.md
+form: model/forms/charter.form.yaml
+style: placeholder
+
+slots:
+- field: name
+  match: "[Digital Employee Name]"
+- field: human_role_augmented
+  match: "[Human Role]"
+- field: capability_augmented
+  match: "[specific capability]"
+- field: higher_value_work_enabled
+  match: "[higher-value work]"
+- field: authorized_activities
+  match: "[list]"
+  heading: "## Scope"
+- field: prohibited_activities
+  match: "[list]"
+  heading: "## Scope"
+- field: escalation_triggers
+  match: "[list]"
+  heading: "## Scope"
+- field: reports_to_actor_ref
+  match: "[Human Manager]"
+- field: oversight_frequency_and_method
+  match: "[Frequency and method]"
+- field: audit_trail_contents
+  match: "[What is logged and retained]"
+- field: quality_metrics
+  match: "[specific measures]"
+  heading: "## Performance Standards"
+- field: speed_metrics
+  match: "[specific measures]"
+  heading: "## Performance Standards"
+- field: accuracy_targets
+  match: "[specific thresholds]"
+- field: bias_prevention_controls
+  match: "[specific controls]"
+- field: privacy_protection_measures
+  match: "[specific measures]"
+  heading: "## Ethical Guidelines"
+- field: transparency_provisions
+  match: "[what humans can see and understand]"
+
+# Values the template carries that the form does not carry as a field.
+extras:
+- capability_augmented
+
+# Form fields the template does not carry, with the reason for each. The gate
+# fails if a form field is neither a slot nor listed here.
+not_carried:
+- field: instance_id
+  reason: carried by the instance document, not by the charter text
+- field: purpose_statement
+  reason: assembled from name, human_role_augmented, capability_augmented and higher_value_work_enabled
+- field: authority_ref
+  reason: carried by the instance document
+- field: policy_ref
+  reason: carried by the instance document and the autonomy policy
+- field: escalation_target_actor_ref
+  reason: carried by the instance document
+- field: accountable_human_actor_ref
+  reason: carried by the instance document
+- field: human_oversight_ref
+  reason: carried by the instance document
+- field: human_oversight_pattern
+  reason: carried by the instance document and the autonomy policy
+- field: delegation_scope
+  reason: carried by the autonomy policy
+- field: delegation_conditions
+  reason: carried by the autonomy policy
+- field: delegation_revocation_terms
+  reason: carried by the autonomy policy
+- field: performance_review_frequency
+  reason: fixed by the template text (quarterly)
+- field: charter_update_frequency
+  reason: fixed by the template text (annual)
+- field: role_ref
+  reason: OpenDEA binding carried by the instance document
+- field: supported_capability_ref
+  reason: OpenDEA binding carried by the instance document
+- field: performed_process_ref
+  reason: OpenDEA binding carried by the instance document
+- field: organizational_unit_ref
+  reason: OpenDEA binding carried by the instance document
+- field: digital_identity_ref
+  reason: OpenDEA binding carried by the instance document
+- field: agent_skill_refs
+  reason: OpenDEA binding carried by the instance document

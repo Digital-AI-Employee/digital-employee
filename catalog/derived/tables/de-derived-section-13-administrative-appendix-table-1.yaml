@@ -1,0 +1,22 @@
+id: de:derived-section-13-administrative-appendix-table-1
+type: de:DerivedTable
+name: 13.1.1 Version history
+version: 0.1.0
+lifecycle_status: derived
+provenance:
+  source_file: docs/specification/specification-section-13-administrative-appendix.md
+  heading: 13.1.1 Version history
+  line_start: 7
+  line_end: 9
+  extraction: deterministic-markdown-table-parse
+  tool: scripts/ingest_specification.py
+columns:
+- Version
+- Date modified
+- Modified by
+- Description
+rows:
+- Version: 1.0.0
+  Date modified: 02 Jun 2026
+  Modified by: Nikhita Dhanoa
+  Description: Final edits prior to release

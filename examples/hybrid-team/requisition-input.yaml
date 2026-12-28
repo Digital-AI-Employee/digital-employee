@@ -1,0 +1,69 @@
+# Input to scripts/generate_requisition.py for the worked hybrid team (MA-A-003).
+#
+# NON-NORMATIVE worked example. The assignee and the capabilities of every task
+# are this example's own decisions, supplied as input. The tool aggregates and
+# checks them; it does not make them.
+id: de:requisition-service-request-triage
+name: Hybrid Requisition - Service Request Triage
+version: 0.1.0
+lifecycle_status: draft
+role: roles:role-service-request-triage-analyst
+requester_actor_ref: actors:actor-service-operations-lead
+purpose: >-
+  Procure a hybrid triage team in which a Digital Employee reads, classifies
+  and proposes the routing of inbound service requests, and a human analyst
+  decides escalations and handles the customer conversation where a person is
+  needed.
+
+tasks:
+- id: task-1
+  description: Read inbound service requests and extract the facts the triage decision needs.
+  assignee: agent
+  capabilities_required: [data processing, continuous operation]
+  delegation_pattern: agent executes within the published service criteria
+- id: task-2
+  description: >-
+    Classify each request against the published service criteria and propose a
+    routing decision with a confidence value.
+  assignee: agent
+  capabilities_required: [routine execution, data processing]
+  delegation_pattern: agent proposes, human decides
+  escalation: classification confidence below the published threshold
+- id: task-3
+  description: Decide the routing for the requests the agent escalates.
+  assignee: human
+  capabilities_required: [workload sizing]
+  delegation_pattern: human decides on escalation
+  escalation: none; the human is the decision point
+- id: task-4
+  description: Hold the customer conversation for the requests that need a person.
+  assignee: human
+  capabilities_required: [relationship]
+- id: task-5
+  description: Draft the summary and the wording the receiving queue sees.
+  assignee: joint
+  capabilities_required: [creativity, routine execution]
+  delegation_pattern: agent drafts, human reviews before it is sent
+
+human_capabilities_required: []
+agent_capabilities_required: []
+
+delegation_patterns: []
+escalation_protocols:
+- authority boundary exceedance
+- classification confidence below the published threshold
+- request matching a protected category
+feedback_mechanisms:
+- immediate correction within an interaction
+- pattern-based adjustment from accumulated feedback
+
+joint_performance_metrics:
+- metric: HPI
+  definition: >-
+    Hybrid Productivity Index from model/metrics.yaml, computed over the hybrid
+    team rather than over either member alone.
+  source: model/metrics.yaml
+- metric: individual contribution measures
+  definition: >-
+    Contribution recorded separately for the human and the agent so the
+    hybrid figure can be decomposed.

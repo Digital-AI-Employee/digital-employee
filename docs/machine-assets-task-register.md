@@ -30,8 +30,8 @@ produces, and a status. Status values: `identified`, `specified`, `built`,
 | MA-N-007 | Relationship integrity rules | S4.2, model relationships | `scripts/probe_conformance.py`: every relationship resolves to a canonical upstream id and is admissible in its own direction | verified |
 | MA-N-008 | Role taxonomy conformance | Appendix A | The six role categories held as a local concept type with unverified upstream role mappings; see `docs/decisions/ADR-DE-003.md` | built |
 | MA-N-009 | DECU/HPI/OQ metric definitions | S8.2.2 (Tables 6.0, 6.1) | `model/metrics.yaml`: formulae, components, ranges, OQ dimensions, KPI groups as data | built |
-| MA-N-010 | Autonomy and supervision rule set | S4.6, S6.1.3 | Machine-readable policy statements for autonomy tiers, authority boundaries, and escalation triggers | identified |
-| MA-N-011 | Legal liability mapping | S9.1 (Fig 6.0) | Liability matrix as structured data: failure mode x actor (vendor, organization, manager) x liability type | identified |
+| MA-N-010 | Autonomy and supervision rule set | S4.6, S6.1.1, S6.1.3, S6.2.2, S6.2.3 | `model/policies/autonomy-supervision.yaml`: three autonomy tiers bound to the model's `de:autonomyTier` enum, per-action-class tier assignment with the cells the source leaves open marked unresolved rather than invented, authority boundary classes with graduation, the four escalation triggers, oversight patterns, feedback loops, and instance obligations attributed to fields that exist; checked by `scripts/validate.py` | verified |
+| MA-N-011 | Legal liability mapping | S9.1 (Fig 6.0) | `model/liability-matrix.yaml`: the three parties and three liability types of section 9.1, six failure modes each resolved to one party with its source statement, Figure 6.0 as a flow with one primary and two conditional edges, a not-legal-advice disclaimer, and an explicit record of what the source does not settle; checked by `scripts/validate.py` | verified |
 | MA-N-012 | Language rules linter config | governance/ | D-004 and embargo checks, runnable locally and in CI | built |
 | MA-N-013 | Figure provenance manifest | Appendix A figures | `assets/figures/manifest.yaml`: figure number, caption, source page, extraction method, render resolution and verification method for all twelve figures | verified |
 | MA-N-014 | Source fidelity traceability | All sections | `docs/traceability/source-fidelity.yaml`: every specification section mapped to its source location and load-bearing items | verified |
@@ -41,14 +41,14 @@ produces, and a status. Status values: `identified`, `specified`, `built`,
 
 | ID | Task | Source (spec) | Machine asset | Status |
 |---|---|---|---|---|
-| MA-A-001 | Specification ingestion pipeline | All sections | Parser that emits entity and relationship instances from specification prose into `catalog/` | identified |
+| MA-A-001 | Specification ingestion pipeline | All sections | `scripts/ingest_specification.py`: deterministic extraction of every specification table into `catalog/derived/tables/` with caption, heading, source file and line range, plus a coverage report that counts the prose and list blocks deliberately left unextracted. Entity emission runs through `model/ingestion/table-mappings.yaml`, which ships with no active mappings. `scripts/validate.py` fails when the committed derived files drift from the specification | verified |
 | MA-A-002 | DECU and HPI calculator | S8.2.2 | `scripts/decu.py`: DECU and HPI computed from component ranges read from `model/metrics.yaml`; warns on out-of-range inputs | verified |
-| MA-A-003 | Hybrid requisition generator | S8.4 (Fig 5.1) | Tool that emits a requisition instance from a role and task list | identified |
-| MA-A-004 | KPI dashboard generator | Appendix D | Generator producing a dashboard definition from a Digital Employee instance | identified |
+| MA-A-003 | Hybrid requisition generator | S8.4 (Fig 5.1) | `scripts/generate_requisition.py` with `model/forms/hybrid-requisition.form.yaml` and `model/stakeholder-map.yaml`: emits a requisition instance from a role and task list, aggregating task capabilities by assignee, enforcing the section 8.4 baselines in the source's own wording, and attaching the Figure 5.1 stakeholder map. The worked example `examples/hybrid-team/requisition.yaml` is drift-checked by `scripts/validate.py` | verified |
+| MA-A-004 | KPI dashboard generator | Appendix D | `scripts/generate_kpi_dashboard.py`: emits a dashboard definition from a Digital Employee instance, pairing the form's field ids with the appendix's metric names by reading the appendix and failing when the counts disagree, binding a metric only where the repository defines it (DECU, instance oversight) and emitting the rest with `binding: null` rather than an invented definition. The worked example `examples/hybrid-team/kpi-dashboard.definition.yaml` is drift-checked by `scripts/validate.py` | verified |
 | MA-A-005 | Repository validators (CI) | governance/, schemas | `scripts/validate.py` plus `.github/workflows/validate.yml`: D-004, embargo, YAML/JSON parse, image links, DNA test coherence, catalog conventions, metric ranges, example conformance, figure manifest coverage, traceability coverage, pin agreement | verified |
-| MA-A-006 | Documentation pipeline | All sections | Build that publishes the specification, model, and catalog as a static site | identified |
-| MA-A-007 | Template instantiator | templates/ | CLI that instantiates charter, business case, and KPI dashboard templates with validation | identified |
-| MA-A-008 | Business case modeller | S8.3 (Tables 6.4, 6.5) | FTE vs DECU cost model with the CapEx to OpEx treatment of the specification | identified |
+| MA-A-006 | Documentation pipeline | All sections | `scripts/build_docs.py`: zero-dependency build of a static site into `site/` (gitignored build artefact) publishing README, the specification, the register, the model as data pages, and the catalog with derived tables rendered as HTML tables; links to repository files outside the published set point back to GitHub; `scripts/validate.py` rebuilds the site and fails when any local link does not resolve | verified |
+| MA-A-007 | Template instantiator | templates/ | `scripts/instantiate_template.py` with `model/fill-maps/`: fills the charter, business case and KPI dashboard templates from a values file. The slot-to-field mapping is declared per template, not inferred; the tool fails when a slot has no value, when a form field is carried by neither a slot nor a stated reason, or when an unfilled slot remains. The worked example `examples/template-instantiation/` is drift-checked by `scripts/validate.py` | verified |
+| MA-A-008 | Business case modeller | S8.3 (Tables 6.4, 6.5) | `scripts/model_business_case.py`: computes the human and digital cost lines, the DECU capacity by the formula in `model/metrics.yaml` with each factor checked against the range that file publishes, three-year totals and NPVs, payback, and the CapEx to OpEx composition of each side. Tables 6.4 and 6.5 are carried as source reference; inputs outside the Table 6.5 ranges produce out_of_range checks rather than invented compliance. The worked example `examples/business-case-model/` is drift-checked by `scripts/validate.py` | verified |
 | MA-A-009 | Conformance probe | Model extension | `scripts/probe_conformance.py`: entity resolution, relationship admissibility and direction, specialisation chain, path admissibility, run against the pinned upstream release in CI | verified |
 | MA-A-010 | Worked example instance | Model, forms | `examples/hybrid-team/`: an instance with charter, business case and KPI dashboard that validates against the JSON Schema | verified |
 
@@ -57,7 +57,49 @@ produces, and a status. Status values: `identified`, `specified`, `built`,
 - MA-A-002: `python3 scripts/decu.py --demo` and an explicit complex-case
   invocation both ran to exit code 0; out-of-range inputs emit a warning to
   stderr rather than failing silently.
-- MA-A-005: `python3 scripts/validate.py` reports `OK: 52 checks passed` on the
+- MA-N-010: the policy is checked against the model enum, the source's four
+  escalation triggers, and the fields named by every instance obligation.
+  A negative test (an escalation trigger renamed, an obligation pointed at a
+  charter field that does not exist) produced `FAILED: 2 problem(s)` and exit
+  code 1, so the gate is not false-green.
+- MA-N-011: the matrix is checked for the three source parties, declared actors
+  and liability types on every failure mode, a condition on every conditional
+  mode, personal liability claimed only for the manager, the edge structure of
+  Figure 6.0, and the disclaimer. A negative test (personal liability claimed
+  for the AI provider, a conditional mode with its condition removed, a primary
+  edge recorded as dashed) produced `FAILED: 3 problem(s)` and exit code 1.
+- MA-A-001: prose ingestion is out of scope by design. A sentence becomes an
+  entity only through interpretation, so the pipeline extracts tables and
+  counts the prose it does not read (408 prose blocks, 149 list items). The
+  emission path is exercised by `--selftest`, which wrote 6 candidate entities
+  to a temporary directory. Two negative tests were run: a hand-edited derived
+  table produced `FAILED: 1 problem(s)`, and an orphan derived file produced
+  `FAILED: 10 problem(s)`. Both exited 1.
+- MA-A-003: the generator refuses to emit when a section 8.4 baseline is
+  missing (verified by removing `individual contribution measures`, exit 1).
+  Two gate-level negative tests were run: a stale committed requisition
+  produced `FAILED: 1 problem(s)`, and an input change without regeneration
+  produced `FAILED: 1 problem(s)`. The example-schemata check was scoped to
+  `type: DigitalEmployee` instances so the requisition artefacts are checked
+  by the requisition gate, not by the DE instance schema.
+- MA-A-004: the generator pairs 24 metrics across the five Appendix D groups
+  with the form's fields and fails when the counts disagree. A stale committed
+  definition produced `FAILED: 1 problem(s)` and exit 1.
+- MA-A-006: `--check` builds into a temporary directory and verifies that every
+  published page is present and every local href and src resolves inside the
+  site. A broken figure reference failed the gate twice (broken image link in
+  the source, unresolvable link in the built page) and exited 1.
+- MA-A-007: the charter template wrapped one placeholder across a line
+  break; the wrap was removed (content unchanged) so the placeholder is
+  fillable. Two negative tests were run: a stale committed charter produced
+  `FAILED: 1 problem(s)`, and a fill map missing one not_carried entry
+  produced `FAILED: 1 problem(s)` naming the uncovered field. Both exited 1.
+- MA-A-008: the tool consumes the MA-A-001 derived tables for its source
+  reference, so the ingestion gate and the modeller gate chain. Two negative
+  tests were run: a DECU factor outside the range published by
+  `model/metrics.yaml` exited 1 naming the range, and a stale committed model
+  produced `FAILED: 1 problem(s)` and exit 1.
+- MA-A-005: `python3 scripts/validate.py` reports `OK: 251 checks passed` on the
   clean tree. A negative test (an em dash, an embargoed term, and a broken image
   link in a scratch file) produced `FAILED: 3 problem(s)` and exit code 1, so
   the validators are not false-green.

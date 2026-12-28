@@ -1,0 +1,53 @@
+id: de:derived-section-12-conclusion-table-2
+type: de:DerivedTable
+name: 12.2.2 References
+version: 0.1.0
+lifecycle_status: derived
+provenance:
+  source_file: docs/specification/specification-section-12-conclusion.md
+  heading: 12.2.2 References
+  line_start: 46
+  line_end: 59
+  extraction: deterministic-markdown-table-parse
+  tool: scripts/ingest_specification.py
+columns:
+- Reference
+- Description
+- Source
+rows:
+- Reference: Project Charter
+  Description: Programme charter of the sponsoring body
+  Source: Withheld in this repository per `governance/language-rules.md`
+- Reference: McKinsey Global Institute (2024)
+  Description: 'The Economic Potential of Generative AI: The Next Productivity Frontier'
+  Source: https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-economic-potential-of-generative-ai-the-next-productivity-frontier
+- Reference: Gartner (2025)
+  Description: 'Predicts 2025: AI and the Future of Work'
+  Source: https://www.gartner.com/en/articles/key-trends-shaping-the-future-of-work
+- Reference: Deloitte (2024)
+  Description: 'The Augmented Workforce: Human + AI Collaboration'
+  Source: https://www2.deloitte.com/us/en/pages/consulting/topics/intelligent-automation.html
+- Reference: EU AI Act (2024)
+  Description: Regulation on Artificial Intelligence, European Union
+  Source: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32024R1689
+- Reference: World Economic Forum (2024)
+  Description: Future of Jobs Report
+  Source: https://www.weforum.org/publications/the-future-of-jobs-report-2023/
+- Reference: 4 Day Week Global (2023)
+  Description: 'Results: 6-Month Pilot Program Analysis'
+  Source: https://www.4dayweek.com/research
+- Reference: PwC
+  Description: Human-Led, Agent-Powered Framework
+  Source: https://www.pwc.com/gx/en/issues/operational-effectiveness/ai-workforce.html
+- Reference: MIT/Stanford (2023)
+  Description: 'AI Productivity Study: 5,179 Customer Support Agents Analysis'
+  Source: https://sloanreview.mit.edu/article/how-firms-are-succeeding-with-generative-ai/
+- Reference: Microsoft (2024)
+  Description: Work Trend Index
+  Source: https://www.microsoft.com/work-trend-index
+- Reference: Icelandic Ministry (2015-2019)
+  Description: Reduced Working Hours Trial Results
+  Source: https://www.government.is/news/2019/06/12/Reduced-working-hours-trial-results-published/
+- Reference: Belgium Labor Reform (2022)
+  Description: Four-Day Work Week Legislative Framework
+  Source: https://www.ilo.org/wcmsp5/groups/public/---ed_emp/---emp_ent/---multi/documents/genericdocument/wcms_876992.pdf

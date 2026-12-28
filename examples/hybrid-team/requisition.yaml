@@ -1,0 +1,147 @@
+id: de:requisition-service-request-triage
+type: de:HybridRequisition
+name: Hybrid Requisition - Service Request Triage
+version: 0.1.0
+lifecycle_status: draft
+role: roles:role-service-request-triage-analyst
+requester_actor_ref: actors:actor-service-operations-lead
+purpose: Procure a hybrid triage team in which a Digital Employee reads, classifies
+  and proposes the routing of inbound service requests, and a human analyst decides
+  escalations and handles the customer conversation where a person is needed.
+human_capabilities_required:
+- judgment
+- creativity
+- relationship
+- workload sizing
+- routine execution
+agent_capabilities_required:
+- data processing
+- routine execution
+- continuous operation
+- creativity
+delegation_patterns:
+- agent executes within the published service criteria
+- agent proposes, human decides
+- human decides on escalation
+- agent drafts, human reviews before it is sent
+escalation_protocols:
+- authority boundary exceedance
+- classification confidence below the published threshold
+- request matching a protected category
+feedback_mechanisms:
+- immediate correction within an interaction
+- pattern-based adjustment from accumulated feedback
+joint_performance_metrics:
+- metric: HPI
+  definition: Hybrid Productivity Index from model/metrics.yaml, computed over the
+    hybrid team rather than over either member alone.
+  source: model/metrics.yaml
+- metric: individual contribution measures
+  definition: Contribution recorded separately for the human and the agent so the
+    hybrid figure can be decomposed.
+tasks:
+- id: task-1
+  description: Read inbound service requests and extract the facts the triage decision
+    needs.
+  assignee: agent
+  capabilities_required:
+  - data processing
+  - continuous operation
+  delegation_pattern: agent executes within the published service criteria
+  escalation: null
+- id: task-2
+  description: Classify each request against the published service criteria and propose
+    a routing decision with a confidence value.
+  assignee: agent
+  capabilities_required:
+  - routine execution
+  - data processing
+  delegation_pattern: agent proposes, human decides
+  escalation: classification confidence below the published threshold
+- id: task-3
+  description: Decide the routing for the requests the agent escalates.
+  assignee: human
+  capabilities_required:
+  - workload sizing
+  delegation_pattern: human decides on escalation
+  escalation: none; the human is the decision point
+- id: task-4
+  description: Hold the customer conversation for the requests that need a person.
+  assignee: human
+  capabilities_required:
+  - relationship
+  delegation_pattern: null
+  escalation: null
+- id: task-5
+  description: Draft the summary and the wording the receiving queue sees.
+  assignee: joint
+  capabilities_required:
+  - creativity
+  - routine execution
+  delegation_pattern: agent drafts, human reviews before it is sent
+  escalation: null
+stakeholder_map:
+  source_figure: assets/figures/figure-5-1-hybrid-requisition.png
+  nodes:
+  - executive-board
+  - business-unit
+  - human-resources
+  - legal-risk
+  - technology-functions
+  - human-employee
+  - digital-employee
+  - works-labor-council-union
+  edges:
+  - from: executive-board
+    to: business-unit
+    style: solid
+    provenance: source
+  - from: executive-board
+    to: human-resources
+    style: solid
+    provenance: source
+  - from: executive-board
+    to: legal-risk
+    style: solid
+    provenance: source
+  - from: executive-board
+    to: technology-functions
+    style: solid
+    provenance: source
+  - from: business-unit
+    to: human-employee
+    style: solid
+    provenance: source
+  - from: business-unit
+    to: digital-employee
+    style: solid
+    provenance: source
+  - from: human-resources
+    to: works-labor-council-union
+    style: dashed
+    provenance: source
+    interpretation_note: The dashed line is recorded as drawn. The source does not
+      state what the dashed style means; the node it reaches is external to the organisation.
+  interpretation: 'The chart is read as the set of parties a hybrid requisition passes
+    through: the Executive Board above four functions, the Business Unit above the
+    two kinds of employee it requisitions together, and Human Resources consulting
+    an external works council. The source does not state this in words.'
+provenance:
+  generated_by: scripts/generate_requisition.py
+  form: de:form-hybrid-requisition
+  source_section: docs/specification/specification-section-08-market-and-procurement.md#84-the-stakeholder-map-the-hybrid-requisition
+  source_figure: assets/figures/figure-5-1-hybrid-requisition.png
+  baseline_note: Capability, delegation, escalation, feedback and metric baselines
+    are the source's own wording from section 8.4. Entries beyond a baseline come
+    from the requisition input.
+baseline_exercise:
+  human_capabilities_exercised_by_tasks:
+  - creativity
+  - relationship
+  - routine execution
+  - workload sizing
+  agent_capabilities_exercised_by_tasks:
+  - continuous operation
+  - creativity
+  - data processing
+  - routine execution

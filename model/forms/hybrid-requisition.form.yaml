@@ -1,0 +1,53 @@
+# Form Definition - Hybrid Requisition (source paper, section 8.4 and Figure 5.1)
+id: de:form-hybrid-requisition
+name: Hybrid Requisition
+version: 0.1.0
+scope: >-
+  One integrated human and digital employee deployment, specified before
+  procurement. Section 8.4: hybrid requisition is the simultaneous
+  specification of human and digital employee requirements for integrated team
+  deployment.
+source:
+  section: docs/specification/specification-section-08-market-and-procurement.md#84-the-stakeholder-map-the-hybrid-requisition
+  figure: assets/figures/figure-5-1-hybrid-requisition.png
+
+sections:
+- id: identification
+  fields: [id, name, role, requester_actor_ref, purpose]
+- id: human-capabilities
+  fields: [human_capabilities_required]
+- id: agent-capabilities
+  fields: [agent_capabilities_required]
+- id: collaboration-architecture
+  fields: [delegation_patterns, escalation_protocols, feedback_mechanisms]
+- id: joint-performance-metrics
+  fields: [joint_performance_metrics]
+- id: task-allocation
+  fields: [tasks]
+- id: stakeholder-map
+  fields: [stakeholder_map]
+
+# The four components the source says a hybrid requisition specifies. Each
+# baseline entry is the source's own wording. A requisition that omits any
+# baseline entry does not specify what the source says it must specify; a
+# requisition may add to a baseline, and additions come from its input.
+required_baselines:
+  human_capabilities_required:
+  - judgment
+  - creativity
+  - relationship
+  agent_capabilities_required:
+  - data processing
+  - routine execution
+  - continuous operation
+  joint_performance_metrics:
+  - HPI
+  - individual contribution measures
+
+# The collaboration architecture is required as three named components rather
+# than as fixed entries: the source names the components, not their content.
+required_components:
+  collaboration_architecture:
+  - delegation_patterns
+  - escalation_protocols
+  - feedback_mechanisms

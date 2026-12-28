@@ -1,0 +1,104 @@
+id: de:business-case-model-service-request-triage
+type: de:BusinessCaseModel
+name: Business Case Model - Service Request Triage
+version: 0.1.0
+lifecycle_status: draft
+instance_ref: de:digital-employee-triage-analyst
+assumptions:
+  horizon_years: 3
+  discount_rate: 0.08
+  currency: USD
+  human:
+    fte_count: 1
+    loaded_annual_cost_per_fte: 95000
+    annual_productive_hours_per_fte: 1800
+    time_to_productive_months: 4
+    one_time_costs:
+    - name: recruitment
+      amount: 20000
+      note: search, selection, onboarding
+  digital:
+    cost_per_decu_hour: 14.0
+    time_to_productive_weeks: 6
+    decu_factors:
+      base_agent_hours: 1800.0
+      task_complexity_factor: 1.0
+      quality_adjustment: 1.0
+      integration_coefficient: 1.0
+    one_time_costs:
+    - name: procurement and configuration
+      amount: 15000
+      note: within the Table 6.5 range for Digital Employee procurement
+capacity:
+  digital_decu_hours_per_year: 1800.0
+  digital_decu_formula: base_agent_hours * task_complexity_factor * quality_adjustment
+    * integration_coefficient
+  human_productive_hours_per_year: 1800.0
+  coverage_ratio_digital_over_human: 1.0
+costs:
+  human:
+    one_time: 20000.0
+    annual_recurring: 95000.0
+    three_year_total: 305000.0
+    three_year_npv: 264824.21
+    cost_per_capacity_hour: 52.78
+  digital:
+    one_time: 15000.0
+    annual_recurring: 25200.0
+    three_year_total: 90600.0
+    three_year_npv: 79942.84
+    cost_per_capacity_hour: 14.0
+comparison:
+  annual_recurring_delta: 69800.0
+  three_year_saving: 214400.0
+  three_year_npv_saving: 184881.37
+  payback_years: 0.21
+  payback_note: null
+capex_opex:
+  human:
+    one_time_share: 0.0656
+    recurring_share: 0.9344
+  digital:
+    one_time_share: 0.1656
+    recurring_share: 0.8344
+  source_treatment: 'Section 8.3: the CapEx to OpEx shift improves financial flexibility
+    but requires new budgeting approaches, capital allocation frameworks, and performance
+    metrics.'
+source_range_checks:
+- check: human initial_investment
+  value: 20000.0
+  source_range:
+  - 10000
+  - 50000
+  status: in-range
+  source: Table 6.5, Initial investment, Human hiring
+- check: digital initial_investment
+  value: 15000.0
+  source_range:
+  - 5000
+  - 25000
+  status: in-range
+  source: Table 6.5, Initial investment, Digital Employee procurement
+- check: human time_to_productive_months
+  value: 4
+  source_range:
+  - 3
+  - 12
+  status: in-range
+  source: Table 6.5, Time to productive contribution, Human hiring
+- check: digital time_to_productive_weeks
+  value: 6
+  source_range:
+  - 2
+  - 8
+  status: in-range
+  source: Table 6.5, Time to productive contribution, Digital Employee procurement
+source_reference:
+  investment_shift_table: de:derived-table-6-4
+  recruitment_to_procurement_table: de:derived-table-6-5
+  decu_metric: de:metric-decu
+  section: docs/specification/specification-section-08-market-and-procurement.md#83-investment-and-cost-models
+provenance:
+  generated_by: scripts/model_business_case.py
+  statement: Every number here is arithmetic on the assumptions above. The qualitative
+    levels of Table 6.4 are the source's and are not derived from these numbers.

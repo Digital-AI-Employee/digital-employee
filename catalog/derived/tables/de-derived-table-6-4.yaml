@@ -1,0 +1,32 @@
+id: de:derived-table-6-4
+type: de:DerivedTable
+name: Table 6.4 - Workforce investment shift
+version: 0.1.0
+lifecycle_status: derived
+provenance:
+  source_file: docs/specification/specification-section-08-market-and-procurement.md
+  heading: Table 6.4 - Workforce investment shift
+  line_start: 98
+  line_end: 104
+  extraction: deterministic-markdown-table-parse
+  tool: scripts/ingest_specification.py
+columns:
+- Investment category
+- Traditional human workforce
+- Digital Employee-enabled
+rows:
+- Investment category: Recruitment
+  Traditional human workforce: High (search, selection, onboarding)
+  Digital Employee-enabled: Moderate (procurement, configuration)
+- Investment category: Development
+  Traditional human workforce: High (training, mentoring, experience)
+  Digital Employee-enabled: Moderate (model updates, feedback integration)
+- Investment category: Retention
+  Traditional human workforce: High (compensation, benefits, culture)
+  Digital Employee-enabled: Low (infrastructure maintenance)
+- Investment category: Scaling
+  Traditional human workforce: High (hire-train-integrate cycle)
+  Digital Employee-enabled: Low (license/compute expansion)
+- Investment category: Termination
+  Traditional human workforce: High (severance, knowledge loss, replacement)
+  Digital Employee-enabled: Low (deactivation, archival)

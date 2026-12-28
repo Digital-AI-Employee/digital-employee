@@ -1,0 +1,34 @@
+# Input to scripts/model_business_case.py (MA-A-008 worked example).
+#
+# NON-NORMATIVE worked example. These numbers are illustrative inputs for the
+# worked Service Request Triage deployment, not source figures. The section
+# 8.3 ranges the tool checks against come from the source; the amounts do not.
+id: de:business-case-model-service-request-triage
+name: Business Case Model - Service Request Triage
+instance_ref: de:digital-employee-triage-analyst
+horizon_years: 3
+discount_rate: 0.08
+currency: USD
+
+human:
+  fte_count: 1
+  loaded_annual_cost_per_fte: 95000
+  annual_productive_hours_per_fte: 1800
+  time_to_productive_months: 4
+  one_time_costs:
+  - name: recruitment
+    amount: 20000
+    note: search, selection, onboarding
+
+digital:
+  cost_per_decu_hour: 14.0
+  time_to_productive_weeks: 6
+  decu_factors:
+    base_agent_hours: 1800
+    task_complexity_factor: 1.0
+    quality_adjustment: 1.0
+    integration_coefficient: 1.0
+  one_time_costs:
+  - name: procurement and configuration
+    amount: 15000
+    note: within the Table 6.5 range for Digital Employee procurement

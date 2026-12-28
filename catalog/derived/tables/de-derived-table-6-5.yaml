@@ -1,0 +1,36 @@
+id: de:derived-table-6-5
+type: de:DerivedTable
+name: Table 6.5 - From recruitment to procurement
+version: 0.1.0
+lifecycle_status: derived
+provenance:
+  source_file: docs/specification/specification-section-08-market-and-procurement.md
+  heading: Table 6.5 - From recruitment to procurement
+  line_start: 111
+  line_end: 118
+  extraction: deterministic-markdown-table-parse
+  tool: scripts/ingest_specification.py
+columns:
+- Dimension
+- Human hiring
+- Digital Employee procurement
+rows:
+- Dimension: Time to productive contribution
+  Human hiring: 3-12 months
+  Digital Employee procurement: 2-8 weeks
+- Dimension: Initial investment
+  Human hiring: $10,000-$50,000
+  Digital Employee procurement: $5,000-$25,000 (infrastructure costs only; excludes
+    foundational costs of taking an agent from concept to production)
+- Dimension: Capability uncertainty
+  Human hiring: High (difficult to assess)
+  Digital Employee procurement: Low (demonstrable in pilot)
+- Dimension: Cultural fit uncertainty
+  Human hiring: High (complex assessment)
+  Digital Employee procurement: Moderate (requires organizational analysis)
+- Dimension: Scalability
+  Human hiring: Linear (each hire separate)
+  Digital Employee procurement: Exponential (configure once, deploy multiple)
+- Dimension: Termination flexibility
+  Human hiring: Low (employment protections)
+  Digital Employee procurement: High (contractual deactivation)

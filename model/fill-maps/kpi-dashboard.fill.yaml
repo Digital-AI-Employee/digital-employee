@@ -1,0 +1,61 @@
+# Fill Map - Digital Employee KPI Dashboard template (MA-A-007)
+#
+# Declares how the metric labels of templates/kpi-dashboard-template.md bind to
+# the fields of model/forms/kpi-dashboard.form.yaml. Every form field is
+# carried by a slot, so not_carried is empty.
+id: de:fill-kpi-dashboard
+template: templates/kpi-dashboard-template.md
+form: model/forms/kpi-dashboard.form.yaml
+style: label
+
+slots:
+- field: augmentation_ratio_decu_per_fte
+  label: "Augmentation Ratio (DECU per Human FTE)"
+- field: human_value_index
+  label: "Human Value Index (% time on strategic work)"
+- field: digital_employee_utilization_rate
+  label: "Digital Employee Utilization Rate (DEUR)"
+- field: task_automation_rate
+  label: "Task Automation Rate (TAR)"
+- field: task_handling_efficiency_rate
+  label: "Task Handling Efficiency Rate (THER)"
+- field: error_rate_human_vs_digital
+  label: "Error Rate (human errors vs. Digital Employee)"
+- field: customer_satisfaction_pre_post
+  label: "Customer Satisfaction (pre/post)"
+- field: compliance_rate
+  label: "Compliance Rate"
+- field: rework_rate
+  label: "Rework Rate (human time resolving Digital Employee errors)"
+- field: employee_satisfaction_score
+  label: "Employee Satisfaction Score"
+- field: burnout_indicators
+  label: "Burnout Indicators"
+- field: after_hours_work_frequency
+  label: "After-Hours Work Frequency"
+- field: vacation_utilization_rate
+  label: "Vacation Utilization Rate"
+- field: voluntary_turnover_rate
+  label: "Voluntary Turnover Rate"
+- field: revenue_per_employee
+  label: "Revenue per Employee"
+- field: operating_margin
+  label: "Operating Margin"
+- field: cycle_time_reduction
+  label: "Cycle Time Reduction"
+- field: capacity_utilization
+  label: "Capacity Utilization"
+- field: innovation_rate
+  label: "Innovation Rate (ideas implemented)"
+- field: ai_audit_findings
+  label: "AI Audit Findings"
+- field: bias_detection_incidents
+  label: "Bias Detection Incidents"
+- field: data_privacy_incidents
+  label: "Data Privacy Incidents"
+- field: human_oversight_compliance_rate
+  label: "Human Oversight Compliance Rate"
+- field: regulatory_violations
+  label: "Regulatory Violations"
+
+not_carried: []

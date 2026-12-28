@@ -1,0 +1,34 @@
+id: de:derived-table-5-0
+type: de:DerivedTable
+name: Table 5.0 - Work routing / work scheduling
+version: 0.1.0
+lifecycle_status: derived
+provenance:
+  source_file: docs/specification/specification-section-07-redefining-human-contribution.md
+  heading: Table 5.0 - Work routing / work scheduling
+  line_start: 7
+  line_end: 12
+  extraction: deterministic-markdown-table-parse
+  tool: scripts/ingest_specification.py
+columns:
+- Work-value level
+- Characteristics
+- Digital Employee role
+- Human Employee role
+rows:
+- Work-value level: Administrative routine
+  Characteristics: Repetitive, rule-based, high volume
+  Digital Employee role: Full execution with human exception handling
+  Human Employee role: Oversight; escalation; process improvement
+- Work-value level: Operational execution
+  Characteristics: Structured, experience-informed, moderate judgment
+  Digital Employee role: Execution with human approval gates
+  Human Employee role: Direction; complex case handling; relationship
+- Work-value level: Strategic contribution
+  Characteristics: Analytical, creative, consequential
+  Digital Employee role: Research, preparation, analysis support
+  Human Employee role: Decision; innovation; stakeholder engagement
+- Work-value level: Innovation and creation
+  Characteristics: Novel, ambiguous, transformative
+  Digital Employee role: Information synthesis; pattern identification
+  Human Employee role: Vision; synthesis; breakthrough generation
