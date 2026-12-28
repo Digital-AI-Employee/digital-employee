@@ -1,0 +1,217 @@
+# Liability Matrix - Who is responsible when a Digital Employee causes harm
+# (MA-N-011)
+#
+# Structured rendering of specification section 9.1 and Figure 6.0. The source
+# treats liability in a single page: three responsible parties, one figure, no
+# apportionment rules. This asset states exactly that, as data, and records
+# what the source does not settle instead of filling the gap.
+#
+# This is a rendering of a concept paper. It is not legal advice and it is not
+# a statement of law in any jurisdiction.
+version: 0.1.0
+source:
+  section: docs/specification/specification-section-09-legal-and-social-guardrails.md#91-liability-who-is-responsible
+  figure: assets/figures/figure-6-0-legal-liability-flow.png
+  figure_caption: Legal Liability Flow
+disclaimer:
+  not_legal_advice: true
+  statement: >-
+    This matrix restates the source paper's treatment of liability. It does not
+    state the law of any jurisdiction, does not apportion liability between
+    parties, and may not be used as a compliance determination.
+
+# ---------------------------------------------------------------------------
+# Actors
+# ---------------------------------------------------------------------------
+actors:
+- id: deploying-organization
+  name: Deploying Organization
+  source_label: The Organization
+  provenance: source
+  source_statement: >-
+    The Organization: responsible for how the AI is deployed and supervised
+    (section 9.1).
+  role_in_figure: The party the harmful decision reaches first.
+- id: ai-provider
+  name: AI Provider
+  source_label: The Vendor
+  provenance: source
+  source_statement: >-
+    The Vendor: responsible for the design and the data used to train the AI
+    (section 9.1).
+  role_in_figure: Reached from the deploying organization by a dashed edge.
+- id: human-supervisor
+  name: Human Supervisor
+  source_label: The Manager
+  provenance: source
+  source_statement: >-
+    The Manager: may be personally responsible if they ignore warning signs or
+    fail to provide proper oversight (section 9.1).
+  role_in_figure: Reached from the deploying organization by a dashed edge.
+
+# ---------------------------------------------------------------------------
+# Liability types
+# ---------------------------------------------------------------------------
+liability_types:
+- id: design-and-training-data
+  name: Design and training data
+  provenance: source
+  statement: Responsibility for the design of the AI and the data used to train it.
+- id: deployment-and-supervision
+  name: Deployment and supervision
+  provenance: source
+  statement: Responsibility for how the AI is deployed and how it is supervised.
+- id: personal-oversight-failure
+  name: Personal oversight failure
+  provenance: source
+  statement: >-
+    Personal responsibility of a manager who ignores warning signs or fails to
+    provide proper oversight.
+
+# ---------------------------------------------------------------------------
+# Figure 6.0 as a flow
+# ---------------------------------------------------------------------------
+# Figure 6.0 draws a solid arrow from the harmful decision to the deploying
+# organization, and dashed arrows from the deploying organization to the AI
+# provider and to the human supervisor. The solid edge is recorded as primary
+# and the dashed edges as conditional. The source does not label the line
+# styles; reading the solid edge as primary and the dashed edges as conditional
+# is this repository's interpretation and is marked as such.
+flow:
+  trigger:
+    id: harmful-decision
+    name: Harmful Decision
+    provenance: source
+  edges:
+  - from: harmful-decision
+    to: deploying-organization
+    kind: primary
+    provenance: source
+    figure_style: solid
+  - from: deploying-organization
+    to: ai-provider
+    kind: conditional
+    provenance: repository-extension
+    figure_style: dashed
+    interpretation_note: >-
+      The dashed style is read as conditional. The source does not state what
+      the condition is.
+  - from: deploying-organization
+    to: human-supervisor
+    kind: conditional
+    provenance: repository-extension
+    figure_style: dashed
+    interpretation_note: >-
+      The dashed style is read as conditional. The source does not state what
+      the condition is.
+
+# ---------------------------------------------------------------------------
+# Failure modes
+# ---------------------------------------------------------------------------
+# Every failure mode below is a restatement of one of the three responsibility
+# statements in section 9.1. No failure mode is invented, and none is
+# apportioned: the source assigns each responsibility to one party and does not
+# say how they interact.
+failure_modes:
+- id: design-defect
+  name: Design defect
+  description: The design of the AI is defective.
+  liable_actor: ai-provider
+  liability_type: design-and-training-data
+  provenance: source
+  source_statement: The Vendor is responsible for the design of the AI.
+  conditional: false
+  personal: false
+- id: training-data-defect
+  name: Training data defect
+  description: The data used to train the AI is defective or unsuitable.
+  liable_actor: ai-provider
+  liability_type: design-and-training-data
+  provenance: source
+  source_statement: The Vendor is responsible for the data used to train the AI.
+  conditional: false
+  personal: false
+- id: deployment-failure
+  name: Deployment failure
+  description: The AI is deployed in a manner that is inadequate for its use.
+  liable_actor: deploying-organization
+  liability_type: deployment-and-supervision
+  provenance: source
+  source_statement: The Organization is responsible for how the AI is deployed.
+  conditional: false
+  personal: false
+- id: supervision-failure
+  name: Supervision failure
+  description: The AI is supervised inadequately in operation.
+  liable_actor: deploying-organization
+  liability_type: deployment-and-supervision
+  provenance: source
+  source_statement: The Organization is responsible for how the AI is supervised.
+  conditional: false
+  personal: false
+- id: ignored-warning-signs
+  name: Warning signs ignored
+  description: A manager ignores warning signs about the AI's behaviour.
+  liable_actor: human-supervisor
+  liability_type: personal-oversight-failure
+  provenance: source
+  source_statement: >-
+    The Manager may be personally responsible if they ignore warning signs.
+  conditional: true
+  condition: The manager knew, or had warning signs available, and did not act.
+  personal: true
+- id: oversight-omission
+  name: Oversight not provided
+  description: A manager fails to provide proper oversight of the AI.
+  liable_actor: human-supervisor
+  liability_type: personal-oversight-failure
+  provenance: source
+  source_statement: >-
+    The Manager may be personally responsible if they fail to provide proper
+    oversight.
+  conditional: true
+  condition: Proper oversight was required and was not provided.
+  personal: true
+
+# ---------------------------------------------------------------------------
+# What the source does not settle
+# ---------------------------------------------------------------------------
+not_settled:
+- id: apportionment
+  statement: >-
+    How liability is apportioned when more than one party contributed to the
+    same harm.
+  status: not-settled-by-source
+- id: causation
+  statement: >-
+    What standard of causation links a design or training data defect to a
+    specific harmful decision.
+  status: not-settled-by-source
+- id: modification
+  statement: >-
+    Whether the AI provider's responsibility is reduced when the deploying
+    organization modifies, fine-tunes or reconfigures the model.
+  status: not-settled-by-source
+- id: jurisdiction
+  statement: >-
+    How the allocation differs across jurisdictions. Section 9.2 notes that the
+    EU leads with the AI Act, that a patchwork of US state laws is emerging,
+    and that global organizations need a flexible governance framework, without
+    stating liability rules for any of them.
+  status: not-settled-by-source
+- id: contractual-allocation
+  statement: >-
+    Whether the parties may reallocate these responsibilities by contract, and
+    with what effect on third parties.
+  status: not-settled-by-source
+
+research_note:
+  status: non-normative
+  related: [research/questions/Q-009.md, research/hypotheses/H-006.md]
+  statement: >-
+    Q-009 asks how accountability resolves across organizational boundaries and
+    H-006 argues that accountability must be modelled as bidirectional. The
+    source's three statements are one-directional: each responsibility points
+    from a party to a failure mode. If H-006 is supported, this matrix gains
+    reciprocal obligations, for example the organization's duty to the AI
+    provider to report defects, and it changes by change request.

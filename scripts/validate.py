@@ -19,6 +19,10 @@ Checks, in order:
      the model's autonomy tier enum, covers the four escalation triggers the
      source names, and attributes every instance obligation to a field that
      exists in the artefact it names.
+ 13. The liability matrix (model/liability-matrix.yaml) names the three parties
+     of section 9.1, resolves every failure mode to a declared actor and
+     liability type, keeps conditional and personal entries consistent with the
+     source, and reproduces the edge structure of Figure 6.0.
 
 Exit code 0 when every check passes; 1 otherwise.
 """
@@ -388,6 +392,112 @@ def check_autonomy_policy() -> None:
             errors.append(f"policy: obligation {obligation.get('id')} has unknown satisfied_by {where!r}")
 
 
+def check_liability_matrix() -> None:
+    """The liability matrix matches section 9.1 and Figure 6.0."""
+    global checks_run
+    path = ROOT / "model" / "liability-matrix.yaml"
+    if not path.is_file():
+        errors.append("liability: model/liability-matrix.yaml is missing")
+        return
+    checks_run += 1
+    data = yaml.safe_load(path.read_text(encoding="utf-8"))
+
+    disclaimer = data.get("disclaimer") or {}
+    if disclaimer.get("not_legal_advice") is not True or not disclaimer.get("statement"):
+        errors.append("liability: the matrix must carry a not-legal-advice disclaimer")
+
+    figure = (data.get("source") or {}).get("figure")
+    if not figure or not (ROOT / figure).is_file():
+        errors.append(f"liability: source.figure {figure!r} does not resolve on disk")
+
+    actors = data.get("actors") or []
+    actor_ids = {a.get("id") for a in actors}
+    required_actors = {"deploying-organization", "ai-provider", "human-supervisor"}
+    missing_actors = sorted(required_actors - actor_ids)
+    if missing_actors:
+        errors.append(f"liability: the parties of section 9.1 are missing: {missing_actors}")
+    for actor in actors:
+        for field in ("id", "name", "source_label", "provenance", "source_statement"):
+            if not actor.get(field):
+                errors.append(f"liability: actor {actor.get('id')} is missing {field}")
+
+    types = data.get("liability_types") or []
+    type_ids = {t.get("id") for t in types}
+    if not type_ids:
+        errors.append("liability: no liability types are declared")
+    for entry in types:
+        for field in ("id", "name", "provenance", "statement"):
+            if not entry.get(field):
+                errors.append(f"liability: type {entry.get('id')} is missing {field}")
+
+    flow = data.get("flow") or {}
+    trigger = flow.get("trigger") or {}
+    trigger_id = trigger.get("id")
+    if not trigger_id or not trigger.get("name"):
+        errors.append("liability: the flow has no trigger")
+    edges = flow.get("edges") or []
+    if not edges:
+        errors.append("liability: the flow has no edges")
+    known = actor_ids | {trigger_id}
+    trigger_edges = [e for e in edges if e.get("from") == trigger_id]
+    if len(trigger_edges) != 1 or trigger_edges[0].get("kind") != "primary":
+        errors.append("liability: Figure 6.0 has exactly one primary edge out of the trigger")
+    for edge in edges:
+        checks_run += 1
+        for end in ("from", "to"):
+            if edge.get(end) not in known:
+                errors.append(f"liability: flow edge {end} {edge.get(end)!r} is not a declared node")
+        style = edge.get("figure_style")
+        if edge.get("kind") == "primary" and style != "solid":
+            errors.append("liability: a primary edge must record figure_style solid")
+        if edge.get("kind") == "conditional" and style != "dashed":
+            errors.append("liability: a conditional edge must record figure_style dashed")
+        if edge.get("kind") not in ("primary", "conditional"):
+            errors.append(f"liability: edge kind {edge.get('kind')!r} is not primary or conditional")
+
+    modes = data.get("failure_modes") or []
+    if not modes:
+        errors.append("liability: no failure modes are declared")
+    seen: set[str] = set()
+    for mode in modes:
+        checks_run += 1
+        mid = mode.get("id")
+        if mid in seen:
+            errors.append(f"liability: duplicate failure mode id {mid}")
+        seen.add(mid)
+        for field in ("id", "name", "description", "liable_actor", "liability_type",
+                      "provenance", "source_statement"):
+            if mode.get(field) in (None, ""):
+                errors.append(f"liability: failure mode {mid} is missing {field}")
+        if mode.get("liable_actor") not in actor_ids:
+            errors.append(f"liability: failure mode {mid} names undeclared actor "
+                          f"{mode.get('liable_actor')!r}")
+        if mode.get("liability_type") not in type_ids:
+            errors.append(f"liability: failure mode {mid} names undeclared liability type "
+                          f"{mode.get('liability_type')!r}")
+        for flag in ("conditional", "personal"):
+            if not isinstance(mode.get(flag), bool):
+                errors.append(f"liability: failure mode {mid} must state {flag} as a boolean")
+        if mode.get("conditional") is True and not mode.get("condition"):
+            errors.append(f"liability: conditional failure mode {mid} states no condition")
+        # The source makes personal responsibility a matter for the manager.
+        if mode.get("personal") is True and mode.get("liable_actor") != "human-supervisor":
+            errors.append(f"liability: failure mode {mid} claims personal liability for "
+                          f"{mode.get('liable_actor')!r}, which the source does not")
+
+    unsettled = data.get("not_settled") or []
+    if not unsettled:
+        errors.append("liability: the matrix must record what the source does not settle")
+    for entry in unsettled:
+        checks_run += 1
+        for field in ("id", "statement", "status"):
+            if not entry.get(field):
+                errors.append(f"liability: not_settled entry {entry.get('id')} is missing {field}")
+        if entry.get("status") != "not-settled-by-source":
+            errors.append(f"liability: not_settled entry {entry.get('id')} has status "
+                          f"{entry.get('status')!r}")
+
+
 def main() -> int:
     check_characters_and_embargo()
     check_parse()
@@ -400,6 +510,7 @@ def main() -> int:
     check_traceability()
     check_metamodel_pointer()
     check_autonomy_policy()
+    check_liability_matrix()
     if errors:
         print(f"FAILED: {len(errors)} problem(s) across {checks_run} checks")
         for err in errors:

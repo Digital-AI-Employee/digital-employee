@@ -31,7 +31,7 @@ produces, and a status. Status values: `identified`, `specified`, `built`,
 | MA-N-008 | Role taxonomy conformance | Appendix A | The six role categories held as a local concept type with unverified upstream role mappings; see `docs/decisions/ADR-DE-003.md` | built |
 | MA-N-009 | DECU/HPI/OQ metric definitions | S8.2.2 (Tables 6.0, 6.1) | `model/metrics.yaml`: formulae, components, ranges, OQ dimensions, KPI groups as data | built |
 | MA-N-010 | Autonomy and supervision rule set | S4.6, S6.1.1, S6.1.3, S6.2.2, S6.2.3 | `model/policies/autonomy-supervision.yaml`: three autonomy tiers bound to the model's `de:autonomyTier` enum, per-action-class tier assignment with the cells the source leaves open marked unresolved rather than invented, authority boundary classes with graduation, the four escalation triggers, oversight patterns, feedback loops, and instance obligations attributed to fields that exist; checked by `scripts/validate.py` | verified |
-| MA-N-011 | Legal liability mapping | S9.1 (Fig 6.0) | Liability matrix as structured data: failure mode x actor (vendor, organization, manager) x liability type | identified |
+| MA-N-011 | Legal liability mapping | S9.1 (Fig 6.0) | `model/liability-matrix.yaml`: the three parties and three liability types of section 9.1, six failure modes each resolved to one party with its source statement, Figure 6.0 as a flow with one primary and two conditional edges, a not-legal-advice disclaimer, and an explicit record of what the source does not settle; checked by `scripts/validate.py` | verified |
 | MA-N-012 | Language rules linter config | governance/ | D-004 and embargo checks, runnable locally and in CI | built |
 | MA-N-013 | Figure provenance manifest | Appendix A figures | `assets/figures/manifest.yaml`: figure number, caption, source page, extraction method, render resolution and verification method for all twelve figures | verified |
 | MA-N-014 | Source fidelity traceability | All sections | `docs/traceability/source-fidelity.yaml`: every specification section mapped to its source location and load-bearing items | verified |
@@ -62,7 +62,13 @@ produces, and a status. Status values: `identified`, `specified`, `built`,
   A negative test (an escalation trigger renamed, an obligation pointed at a
   charter field that does not exist) produced `FAILED: 2 problem(s)` and exit
   code 1, so the gate is not false-green.
-- MA-A-005: `python3 scripts/validate.py` reports `OK: 144 checks passed` on the
+- MA-N-011: the matrix is checked for the three source parties, declared actors
+  and liability types on every failure mode, a condition on every conditional
+  mode, personal liability claimed only for the manager, the edge structure of
+  Figure 6.0, and the disclaimer. A negative test (personal liability claimed
+  for the AI provider, a conditional mode with its condition removed, a primary
+  edge recorded as dashed) produced `FAILED: 3 problem(s)` and exit code 1.
+- MA-A-005: `python3 scripts/validate.py` reports `OK: 160 checks passed` on the
   clean tree. A negative test (an em dash, an embargoed term, and a broken image
   link in a scratch file) produced `FAILED: 3 problem(s)` and exit code 1, so
   the validators are not false-green.
