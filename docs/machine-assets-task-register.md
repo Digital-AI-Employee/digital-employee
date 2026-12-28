@@ -21,18 +21,18 @@ produces, and a status. Status values: `identified`, `specified`, `built`,
 
 | ID | Task | Source (spec) | Machine asset | Status |
 |---|---|---|---|---|
-| MA-N-001 | Digital Employee instance schema | S4.1.1 (hallmarks), Appendix B | `model/schemas/digital-employee.schema.json` | specified |
-| MA-N-002 | Charter form schema | Appendix B | `model/forms/charter.form.yaml` | specified |
-| MA-N-003 | Business case form schema | Appendix C, S8.3 | `model/forms/business-case.form.yaml` | specified |
-| MA-N-004 | KPI dashboard form schema | Appendix D | `model/forms/kpi-dashboard.form.yaml` | specified |
-| MA-N-005 | DNA test as decision table | S4.1.3 (Table 2.1) | `model/dna-test.yaml`: six criteria, eight candidate concepts, all-P qualification rule | built |
+| MA-N-001 | Digital Employee instance schema | S4.1.1 (hallmarks), Appendix B | `model/schemas/digital-employee.schema.json` | verified |
+| MA-N-002 | Charter form schema | Appendix B | `model/forms/charter.form.yaml` | verified |
+| MA-N-003 | Business case form schema | Appendix C, S8.3 | `model/forms/business-case.form.yaml` | verified |
+| MA-N-004 | KPI dashboard form schema | Appendix D | `model/forms/kpi-dashboard.form.yaml` | verified |
+| MA-N-005 | DNA test as decision table | S4.1.3 (Table 2.1) | `model/dna-test.yaml`: six criteria, eight candidate concepts, all-P qualification rule | verified |
 | MA-N-006 | Metamodel conformance mapping | S4.1, model extension | `docs/traceability/opendea-conformance.yaml`: resolved bindings, paths and upstream findings, checked by `scripts/probe_conformance.py` | verified |
 | MA-N-007 | Relationship integrity rules | S4.2, model relationships | `scripts/probe_conformance.py`: every relationship resolves to a canonical upstream id and is admissible in its own direction | verified |
-| MA-N-008 | Role taxonomy conformance | Appendix A | The six role categories held as a local concept type with unverified upstream role mappings; see `docs/decisions/ADR-DE-003.md` | built |
-| MA-N-009 | DECU/HPI/OQ metric definitions | S8.2.2 (Tables 6.0, 6.1) | `model/metrics.yaml`: formulae, components, ranges, OQ dimensions, KPI groups as data | built |
+| MA-N-008 | Role taxonomy conformance | Appendix A | The six role categories held as a local concept type with unverified upstream role mappings; see `docs/decisions/ADR-DE-003.md`. Gate: exactly six categories, each `classification: local-concept-type` and `upstream_role_mapping: unverified` | verified |
+| MA-N-009 | DECU/HPI/OQ metric definitions | S8.2.2 (Tables 6.0, 6.1) | `model/metrics.yaml`: formulae, components, ranges, OQ dimensions, KPI groups as data | verified |
 | MA-N-010 | Autonomy and supervision rule set | S4.6, S6.1.1, S6.1.3, S6.2.2, S6.2.3 | `model/policies/autonomy-supervision.yaml`: three autonomy tiers bound to the model's `de:autonomyTier` enum, per-action-class tier assignment with the cells the source leaves open marked unresolved rather than invented, authority boundary classes with graduation, the four escalation triggers, oversight patterns, feedback loops, and instance obligations attributed to fields that exist; checked by `scripts/validate.py` | verified |
 | MA-N-011 | Legal liability mapping | S9.1 (Fig 6.0) | `model/liability-matrix.yaml`: the three parties and three liability types of section 9.1, six failure modes each resolved to one party with its source statement, Figure 6.0 as a flow with one primary and two conditional edges, a not-legal-advice disclaimer, and an explicit record of what the source does not settle; checked by `scripts/validate.py` | verified |
-| MA-N-012 | Language rules linter config | governance/ | D-004 and embargo checks, runnable locally and in CI | built |
+| MA-N-012 | Language rules linter config | governance/ | D-004 and embargo checks, runnable locally and in CI | verified |
 | MA-N-013 | Figure provenance manifest | Appendix A figures | `assets/figures/manifest.yaml`: figure number, caption, source page, extraction method, render resolution and verification method for all twelve figures | verified |
 | MA-N-014 | Source fidelity traceability | All sections | `docs/traceability/source-fidelity.yaml`: every specification section mapped to its source location and load-bearing items | verified |
 | MA-N-015 | Architecture decision records | Whole model | `docs/decisions/ADR-DE-001.md` to `ADR-DE-005.md`: placement, pin, role taxonomy, Definition wording, source rights | verified |
@@ -99,7 +99,20 @@ produces, and a status. Status values: `identified`, `specified`, `built`,
   tests were run: a DECU factor outside the range published by
   `model/metrics.yaml` exited 1 naming the range, and a stale committed model
   produced `FAILED: 1 problem(s)` and exit 1.
-- MA-A-005: `python3 scripts/validate.py` reports `OK: 251 checks passed` on the
+- Verification tranche (2026-12-28): the eight seeded assets were verified by
+  executing a negative test against each and observing the gate fire:
+  MA-N-001 (an instance missing `name` failed the schema gate),
+  MA-N-002 and MA-N-003 (an unmapped form field failed the instantiation gate
+  naming the uncovered field), MA-N-004 (a dropped KPI field failed three
+  gates: appendix pairing, form/metrics group agreement, fill map coverage),
+  MA-N-005 (a candidate missing a criterion score failed the DNA gate),
+  MA-N-008 (a category claiming an upstream mapping failed the role-taxonomy
+  gate, which was added in this tranche as check 20),
+  MA-N-009 (a malformed DECU range failed the metrics gate and the business
+  case tool), MA-N-012 (an en dash in a specification file failed the D-004
+  gate). Every failure exited 1 and every restoration returned the tree to
+  green. With this tranche all 25 register tasks read `verified`.
+- MA-A-005: `python3 scripts/validate.py` reports `OK: 258 checks passed` on the
   clean tree. A negative test (an em dash, an embargoed term, and a broken image
   link in a scratch file) produced `FAILED: 3 problem(s)` and exit code 1, so
   the validators are not false-green.
