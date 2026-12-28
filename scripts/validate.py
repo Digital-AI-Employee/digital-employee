@@ -35,6 +35,8 @@ Checks, in order:
      resolving inside it.
  18. The instantiated template documents are current against their values, and
      every fill map carries every form field, by a slot or by a stated reason.
+ 19. The worked business case model is current against its input and carries
+     the section 8.3 range checks.
 
 Exit code 0 when every check passes; 1 otherwise.
 """
@@ -764,6 +766,46 @@ def check_template_instantiation() -> None:
                           f"{detail[0] if detail else 'instantiation failed'}")
 
 
+def check_business_case_model() -> None:
+    """The worked business case model is current and carries its range checks."""
+    global checks_run
+    tool = ROOT / "scripts" / "model_business_case.py"
+    input_path = ROOT / "examples" / "business-case-model" / "input.yaml"
+    output_path = ROOT / "examples" / "business-case-model" / "model.yaml"
+    for path in (tool, input_path, output_path):
+        if not path.is_file():
+            errors.append(f"business-case: {path.relative_to(ROOT)} is missing")
+            return
+    checks_run += 1
+    result = subprocess.run(
+        [sys.executable, str(tool), "--input", str(input_path),
+         "--out", str(output_path), "--check"],
+        capture_output=True, text=True, cwd=str(ROOT),
+    )
+    if result.returncode != 0:
+        for line in (result.stdout + result.stderr).splitlines():
+            line = line.strip()
+            if line and not line.startswith("OK:"):
+                errors.append(f"business-case: {line}")
+
+    data = yaml.safe_load(output_path.read_text(encoding="utf-8"))
+    if data.get("type") != "de:BusinessCaseModel":
+        errors.append("business-case: the model does not declare type de:BusinessCaseModel")
+    checks_run += 1
+    checks_found = data.get("source_range_checks") or []
+    if len(checks_found) != 4:
+        errors.append("business-case: the model must carry the four section 8.3 range checks")
+    for entry in checks_found:
+        if entry.get("status") not in ("in-range", "out-of-range", "not-provided"):
+            errors.append(f"business-case: range check {entry.get('check')} has status "
+                          f"{entry.get('status')!r}")
+    ref = data.get("source_reference") or {}
+    if ref.get("investment_shift_table") != "de:derived-table-6-4":
+        errors.append("business-case: the model does not reference Table 6.4")
+    if ref.get("recruitment_to_procurement_table") != "de:derived-table-6-5":
+        errors.append("business-case: the model does not reference Table 6.5")
+
+
 def main() -> int:
     check_characters_and_embargo()
     check_parse()
@@ -782,6 +824,7 @@ def main() -> int:
     check_kpi_dashboard()
     check_docs_pipeline()
     check_template_instantiation()
+    check_business_case_model()
     if errors:
         print(f"FAILED: {len(errors)} problem(s) across {checks_run} checks")
         for err in errors:
