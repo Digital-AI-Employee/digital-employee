@@ -28,6 +28,9 @@ Checks, in order:
      a source file that exists.
  15. The worked hybrid requisition is current against its input and satisfies
      the requisition form, including the section 8.4 baselines.
+ 16. The worked KPI dashboard definition is current against the instance, the
+     form and metrics.yaml agree on the five groups, and every binding names an
+     artefact that exists.
 
 Exit code 0 when every check passes; 1 otherwise.
 """
@@ -632,6 +635,76 @@ def check_requisition() -> None:
         errors.append("requisition: the stakeholder map does not resolve to Figure 5.1 on disk")
 
 
+def check_kpi_dashboard() -> None:
+    """The worked KPI dashboard definition is current and internally bound."""
+    global checks_run
+    tool = ROOT / "scripts" / "generate_kpi_dashboard.py"
+    instance = ROOT / "examples" / "hybrid-team" / "digital-employee.yaml"
+    output = ROOT / "examples" / "hybrid-team" / "kpi-dashboard.definition.yaml"
+    for path in (tool, instance, output):
+        if not path.is_file():
+            errors.append(f"kpi: {path.relative_to(ROOT)} is missing")
+            return
+    checks_run += 1
+    result = subprocess.run(
+        [sys.executable, str(tool), "--instance", str(instance), "--out", str(output), "--check"],
+        capture_output=True, text=True, cwd=str(ROOT),
+    )
+    if result.returncode != 0:
+        for line in (result.stdout + result.stderr).splitlines():
+            line = line.strip()
+            if line and not line.startswith("OK:"):
+                errors.append(f"kpi: {line}")
+
+    # The form and metrics.yaml must declare the same five groups.
+    form = yaml.safe_load((ROOT / "model" / "forms" / "kpi-dashboard.form.yaml")
+                          .read_text(encoding="utf-8"))
+    metrics_doc = yaml.safe_load((ROOT / "model" / "metrics.yaml")
+                                 .read_text(encoding="utf-8"))
+    form_groups = {s["id"].replace("-", "_"): set(s["fields"]) for s in form["sections"]}
+    metric_groups = {}
+    for entry in metrics_doc.get("kpi_dashboard", {}).get("groups", []):
+        for name, fields in entry.items():
+            metric_groups[name] = set(fields)
+    checks_run += 1
+    if form_groups != metric_groups:
+        errors.append("kpi: the form and metrics.yaml disagree on the dashboard groups")
+
+    data = yaml.safe_load(output.read_text(encoding="utf-8"))
+    if data.get("type") != "de:KpiDashboardDefinition":
+        errors.append("kpi: the definition does not declare type de:KpiDashboardDefinition")
+    seen: set[str] = set()
+    for group in data.get("groups") or []:
+        for metric in group.get("metrics") or []:
+            checks_run += 1
+            mid = metric.get("id")
+            if mid in seen:
+                errors.append(f"kpi: duplicate metric id {mid}")
+            seen.add(mid)
+            for field in ("id", "name", "provenance"):
+                if not metric.get(field):
+                    errors.append(f"kpi: metric {mid} is missing {field}")
+            binding = metric.get("binding")
+            if binding:
+                ref = binding.get("definition_ref")
+                if ref and not (ROOT / ref).is_file():
+                    errors.append(f"kpi: metric {mid} binds to {ref!r} which does not exist")
+                if ref and binding.get("metric_id") not in {
+                    m.get("id") for m in metrics_doc.get("metrics", [])
+                }:
+                    errors.append(f"kpi: metric {mid} names metric_id "
+                                  f"{binding.get('metric_id')!r} which metrics.yaml does not declare")
+                field = binding.get("instance_field")
+                if field:
+                    schema = json.loads((ROOT / "model" / "schemas" / "digital-employee.schema.json")
+                                        .read_text(encoding="utf-8"))
+                    if field not in (schema.get("properties") or {}):
+                        errors.append(f"kpi: metric {mid} binds to instance field "
+                                      f"{field!r} which the schema does not declare")
+    if not data.get("measurement_note"):
+        errors.append("kpi: the definition must state that it carries no values")
+
+
 def main() -> int:
     check_characters_and_embargo()
     check_parse()
@@ -647,6 +720,7 @@ def main() -> int:
     check_liability_matrix()
     check_ingestion()
     check_requisition()
+    check_kpi_dashboard()
     if errors:
         print(f"FAILED: {len(errors)} problem(s) across {checks_run} checks")
         for err in errors:

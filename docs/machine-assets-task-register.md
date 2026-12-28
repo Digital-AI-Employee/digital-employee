@@ -44,7 +44,7 @@ produces, and a status. Status values: `identified`, `specified`, `built`,
 | MA-A-001 | Specification ingestion pipeline | All sections | `scripts/ingest_specification.py`: deterministic extraction of every specification table into `catalog/derived/tables/` with caption, heading, source file and line range, plus a coverage report that counts the prose and list blocks deliberately left unextracted. Entity emission runs through `model/ingestion/table-mappings.yaml`, which ships with no active mappings. `scripts/validate.py` fails when the committed derived files drift from the specification | verified |
 | MA-A-002 | DECU and HPI calculator | S8.2.2 | `scripts/decu.py`: DECU and HPI computed from component ranges read from `model/metrics.yaml`; warns on out-of-range inputs | verified |
 | MA-A-003 | Hybrid requisition generator | S8.4 (Fig 5.1) | `scripts/generate_requisition.py` with `model/forms/hybrid-requisition.form.yaml` and `model/stakeholder-map.yaml`: emits a requisition instance from a role and task list, aggregating task capabilities by assignee, enforcing the section 8.4 baselines in the source's own wording, and attaching the Figure 5.1 stakeholder map. The worked example `examples/hybrid-team/requisition.yaml` is drift-checked by `scripts/validate.py` | verified |
-| MA-A-004 | KPI dashboard generator | Appendix D | Generator producing a dashboard definition from a Digital Employee instance | identified |
+| MA-A-004 | KPI dashboard generator | Appendix D | `scripts/generate_kpi_dashboard.py`: emits a dashboard definition from a Digital Employee instance, pairing the form's field ids with the appendix's metric names by reading the appendix and failing when the counts disagree, binding a metric only where the repository defines it (DECU, instance oversight) and emitting the rest with `binding: null` rather than an invented definition. The worked example `examples/hybrid-team/kpi-dashboard.definition.yaml` is drift-checked by `scripts/validate.py` | verified |
 | MA-A-005 | Repository validators (CI) | governance/, schemas | `scripts/validate.py` plus `.github/workflows/validate.yml`: D-004, embargo, YAML/JSON parse, image links, DNA test coherence, catalog conventions, metric ranges, example conformance, figure manifest coverage, traceability coverage, pin agreement | verified |
 | MA-A-006 | Documentation pipeline | All sections | Build that publishes the specification, model, and catalog as a static site | identified |
 | MA-A-007 | Template instantiator | templates/ | CLI that instantiates charter, business case, and KPI dashboard templates with validation | identified |
@@ -82,7 +82,10 @@ produces, and a status. Status values: `identified`, `specified`, `built`,
   produced `FAILED: 1 problem(s)`. The example-schemata check was scoped to
   `type: DigitalEmployee` instances so the requisition artefacts are checked
   by the requisition gate, not by the DE instance schema.
-- MA-A-005: `python3 scripts/validate.py` reports `OK: 209 checks passed` on the
+- MA-A-004: the generator pairs 24 metrics across the five Appendix D groups
+  with the form's fields and fails when the counts disagree. A stale committed
+  definition produced `FAILED: 1 problem(s)` and exit 1.
+- MA-A-005: `python3 scripts/validate.py` reports `OK: 236 checks passed` on the
   clean tree. A negative test (an em dash, an embargoed term, and a broken image
   link in a scratch file) produced `FAILED: 3 problem(s)` and exit code 1, so
   the validators are not false-green.

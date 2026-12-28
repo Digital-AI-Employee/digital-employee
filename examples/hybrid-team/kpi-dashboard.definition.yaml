@@ -1,0 +1,192 @@
+id: de:kpi-dashboard-digital-employee-triage-analyst
+type: de:KpiDashboardDefinition
+name: KPI Dashboard Definition - Service Request Triage Analyst
+version: 0.1.0
+lifecycle_status: draft
+instance_ref:
+  id: de:digital-employee-triage-analyst
+  name: Service Request Triage Analyst
+  type: DigitalEmployee
+  lifecycle_stage: operating
+source:
+  appendix: docs/specification/specification-appendix-d-kpi-dashboard.md
+  form: model/forms/kpi-dashboard.form.yaml
+  metrics: model/metrics.yaml
+groups:
+- id: productivity
+  heading: Productivity metrics
+  metrics:
+  - id: augmentation_ratio_decu_per_fte
+    name: Augmentation Ratio (DECU per Human FTE)
+    binding:
+      definition_ref: model/metrics.yaml
+      metric_id: de:metric-decu
+      note: The ratio's numerator is defined by the DECU formula.
+    binding_note: null
+    provenance: source-appendix-d
+  - id: human_value_index
+    name: Human Value Index (% time on strategic work)
+    binding: null
+    binding_note: Named in Appendix D without a definition. The repository declares
+      no machine-readable binding for this metric.
+    provenance: source-appendix-d
+  - id: digital_employee_utilization_rate
+    name: Digital Employee Utilization Rate (DEUR)
+    binding: null
+    binding_note: Named in Appendix D without a definition. The repository declares
+      no machine-readable binding for this metric.
+    provenance: source-appendix-d
+  - id: task_automation_rate
+    name: Task Automation Rate (TAR)
+    binding: null
+    binding_note: Named in Appendix D without a definition. The repository declares
+      no machine-readable binding for this metric.
+    provenance: source-appendix-d
+  - id: task_handling_efficiency_rate
+    name: Task Handling Efficiency Rate (THER)
+    binding: null
+    binding_note: Named in Appendix D without a definition. The repository declares
+      no machine-readable binding for this metric.
+    provenance: source-appendix-d
+- id: quality
+  heading: Quality metrics
+  metrics:
+  - id: error_rate_human_vs_digital
+    name: Error Rate (entire human errors vs. Digital Employee)
+    binding: null
+    binding_note: Named in Appendix D without a definition. The repository declares
+      no machine-readable binding for this metric.
+    provenance: source-appendix-d
+  - id: customer_satisfaction_pre_post
+    name: Customer Satisfaction (pre/post Digital Employee)
+    binding: null
+    binding_note: Named in Appendix D without a definition. The repository declares
+      no machine-readable binding for this metric.
+    provenance: source-appendix-d
+  - id: compliance_rate
+    name: Compliance Rate
+    binding: null
+    binding_note: Named in Appendix D without a definition. The repository declares
+      no machine-readable binding for this metric.
+    provenance: source-appendix-d
+  - id: rework_rate
+    name: Rework Rate (human time allocated to resolve Digital Employee errors over
+      a
+    binding: null
+    binding_note: Named in Appendix D without a definition. The repository declares
+      no machine-readable binding for this metric.
+    provenance: source-appendix-d
+- id: employee-experience
+  heading: Employee experience metrics
+  metrics:
+  - id: employee_satisfaction_score
+    name: Employee Satisfaction Score
+    binding: null
+    binding_note: Named in Appendix D without a definition. The repository declares
+      no machine-readable binding for this metric.
+    provenance: source-appendix-d
+  - id: burnout_indicators
+    name: Burnout Indicators
+    binding: null
+    binding_note: Named in Appendix D without a definition. The repository declares
+      no machine-readable binding for this metric.
+    provenance: source-appendix-d
+  - id: after_hours_work_frequency
+    name: After-Hours Work Frequency
+    binding: null
+    binding_note: Named in Appendix D without a definition. The repository declares
+      no machine-readable binding for this metric.
+    provenance: source-appendix-d
+  - id: vacation_utilization_rate
+    name: Vacation Utilization Rate
+    binding: null
+    binding_note: Named in Appendix D without a definition. The repository declares
+      no machine-readable binding for this metric.
+    provenance: source-appendix-d
+  - id: voluntary_turnover_rate
+    name: Voluntary Turnover Rate
+    binding: null
+    binding_note: Named in Appendix D without a definition. The repository declares
+      no machine-readable binding for this metric.
+    provenance: source-appendix-d
+- id: business-impact
+  heading: Business impact metrics
+  metrics:
+  - id: revenue_per_employee
+    name: Revenue per Employee
+    binding: null
+    binding_note: Named in Appendix D without a definition. The repository declares
+      no machine-readable binding for this metric.
+    provenance: source-appendix-d
+  - id: operating_margin
+    name: Operating Margin
+    binding: null
+    binding_note: Named in Appendix D without a definition. The repository declares
+      no machine-readable binding for this metric.
+    provenance: source-appendix-d
+  - id: cycle_time_reduction
+    name: Cycle Time Reduction
+    binding: null
+    binding_note: Named in Appendix D without a definition. The repository declares
+      no machine-readable binding for this metric.
+    provenance: source-appendix-d
+  - id: capacity_utilization
+    name: Capacity Utilization
+    binding: null
+    binding_note: Named in Appendix D without a definition. The repository declares
+      no machine-readable binding for this metric.
+    provenance: source-appendix-d
+  - id: innovation_rate
+    name: Innovation Rate (ideas implemented)
+    binding: null
+    binding_note: Named in Appendix D without a definition. The repository declares
+      no machine-readable binding for this metric.
+    provenance: source-appendix-d
+- id: risk-and-compliance
+  heading: Risk and compliance metrics
+  metrics:
+  - id: ai_audit_findings
+    name: AI Audit Findings
+    binding: null
+    binding_note: Named in Appendix D without a definition. The repository declares
+      no machine-readable binding for this metric.
+    provenance: source-appendix-d
+  - id: bias_detection_incidents
+    name: Bias Detection Incidents
+    binding: null
+    binding_note: Named in Appendix D without a definition. The repository declares
+      no machine-readable binding for this metric.
+    provenance: source-appendix-d
+  - id: data_privacy_incidents
+    name: Data Privacy Incidents
+    binding: null
+    binding_note: Named in Appendix D without a definition. The repository declares
+      no machine-readable binding for this metric.
+    provenance: source-appendix-d
+  - id: human_oversight_compliance_rate
+    name: Human Oversight Compliance Rate
+    binding:
+      instance_field: human_oversight
+      note: Oversight identity comes from the instance; the rate comes from operation.
+    binding_note: null
+    provenance: source-appendix-d
+  - id: regulatory_violations
+    name: Regulatory Violations
+    binding: null
+    binding_note: Named in Appendix D without a definition. The repository declares
+      no machine-readable binding for this metric.
+    provenance: source-appendix-d
+measurement_note: This is a definition. The source names these metrics; the values
+  come from operating the instance, not from this file.
+provenance:
+  generated_by: scripts/generate_kpi_dashboard.py
+  statement: Groups and metric names are Appendix D as written. Bindings are declared
+    only where the repository defines the metric.
+references:
+  decu_metric: de:metric-decu
+  hpi_metric: de:metric-hpi
+  oq_metric: de:metric-oq
+  metrics_doc_has:
+  - de:metric-decu
+  - de:metric-hpi
+  - de:metric-oq
