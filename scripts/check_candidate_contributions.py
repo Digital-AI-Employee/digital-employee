@@ -44,6 +44,21 @@ INSTANCE_ROOTS = ("examples",)
 #
 # Maintained in docs/traceability/upstream-population.yaml, which records the
 # revision each population was read at and the method used to count it.
+# The upstream id namespace to the catalogue that owns it. A namespace prefix
+# identifies the owning catalogue, so a target in that namespace is a reference
+# into it.
+NAMESPACE_TO_CATALOGUE = {
+    "roles": "urn:opendea:catalog:roles",
+    "skills": "urn:opendea:catalog:skills",
+    "actors": "urn:opendea:catalog:actors",
+    "stakeholders": "urn:opendea:catalog:stakeholders",
+    "capabilities": "urn:opendea:catalog:business-capabilities",
+    "processes": "urn:opendea:catalog:business-processes",
+    "identities": "urn:opendea:catalog:digital-identities",
+    "units": "urn:opendea:catalog:organizational-units",
+}
+
+
 def load_published() -> tuple[dict, list]:
     """Return (published entity ids by catalogue, list of problems)."""
     problems: list[str] = []
@@ -160,6 +175,16 @@ def walk_refs(node, path="$"):
             yield from walk_refs(value, f"{path}[{index}]")
 
 
+def iter_relationship_targets(doc):
+    """Yield (jsonpath, target_id) for every relationship edge in a record."""
+    for index, rel in enumerate(doc.get("relationships") or []):
+        if not isinstance(rel, dict):
+            continue
+        target = rel.get("target_id")
+        if target:
+            yield f"$.relationships[{index}].target_id", target
+
+
 def iter_instances():
     for root_name in INSTANCE_ROOTS:
         root = ROOT / root_name
@@ -188,6 +213,9 @@ def main() -> int:
     governed = 0
     published_refs = 0
     unpublished_refs = 0
+    published_rel_targets = 0
+    governed_rel_targets = 0
+    empty_rel_targets = 0
 
     for path, doc in iter_instances():
         rel = path.relative_to(ROOT)
@@ -350,7 +378,50 @@ def main() -> int:
             if args.verbose:
                 print(f"  governed: {rel}{where} -> {entity_id}")
 
+    # The relationships array carries upstream target ids in the same way the
+    # scalar fields do, and must be governed the same way. A local concept
+    # type is not an upstream reference and is not governed: it is this
+    # organisation own type, holding a de: prefix.
+    for path, doc in iter_instances():
+        rel = path.relative_to(ROOT)
+        for where, target in iter_relationship_targets(doc):
+            if target.startswith("de:"):
+                continue
+            namespace = target.split(":", 1)[0]
+            catalogue = NAMESPACE_TO_CATALOGUE.get(namespace)
+            if catalogue is None:
+                continue
+            known = published.get(catalogue)
+            if known is None:
+                problems.append(
+                    f"{rel}{where}: catalogue {catalogue!r} has no recorded "
+                    "population snapshot"
+                )
+                continue
+            if target in known:
+                published_rel_targets += 1
+                continue
+            if target in contributions:
+                governed_rel_targets += 1
+                continue
+            if not known:
+                # The owning catalogue publishes nothing at all. There is no
+                # entity to name and no entity to contribute: the catalogue
+                # itself has no population. The reference is a future binding
+                # against a catalogue that has yet to admit its first record.
+                empty_rel_targets += 1
+                if args.verbose:
+                    print(f"  empty-catalogue: {rel}{where} -> {target}")
+                continue
+            problems.append(
+                f"{rel}{where}: targets {target!r}, which the owning catalogue "
+                f"has not published, with no raised contribution behind it"
+            )
+
     print(f"cross-catalogue references checked: {checked}")
+    print(f"relationship targets to published upstream entities: {published_rel_targets}")
+    print(f"relationship targets governed by a contribution: {governed_rel_targets}")
+    print(f"relationship targets into catalogues with no population: {empty_rel_targets}")
     print(f"references to published upstream entities: {published_refs}")
     print(f"references declaring an unpublished target: {unpublished_refs}")
     print(f"references to unpublished entities, backed by a contribution: {governed}")

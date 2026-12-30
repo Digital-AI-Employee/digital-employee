@@ -145,7 +145,7 @@ relationships:
     recorded: '2026-12-27'
 - id: rel-02
   source_id: de:digital-employee-triage-analyst
-  target_id: capabilities:capability-service-request-management
+  target_id: capabilities:capability-customer-management-f3n8wb
   relationship_type: dea:supports
   direction: outbound
   status: unverified
@@ -155,7 +155,7 @@ relationships:
     recorded: '2026-12-27'
 - id: rel-03
   source_id: de:digital-employee-triage-analyst
-  target_id: processes:process-intake-and-triage
+  target_id: processes:process-ao-activate-jqxtqn
   relationship_type: dea:performs
   direction: outbound
   status: unverified
@@ -176,7 +176,7 @@ relationships:
     recorded: '2026-12-27'
 - id: rel-05
   source_id: de:digital-employee-triage-analyst
-  target_id: skills:skill-service-request-classification
+  target_id: skills:skill-5g-core-network-operations
   relationship_type: dea:has-skill
   direction: outbound
   status: unverified
@@ -217,7 +217,7 @@ relationships:
     recorded: '2026-12-27'
 - id: rel-09
   source_id: de:digital-employee-triage-analyst
-  target_id: actors:actor-service-operations-manager
+  target_id: actors:actor-employee-mxc2nv
   relationship_type: dea:escalates-to
   direction: outbound
   status: unverified
