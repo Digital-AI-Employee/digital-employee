@@ -48,7 +48,7 @@ target:
   entity_type: Role
   proposed_name: Service Request Triage Analyst
   intake_channel: issue
-  upstream_reference: https://github.com/technehub-labs/dea-catalog-roles/issues/50
+  upstream_reference: https://github.com/technehub-labs/dea-catalog-roles/issues/58
 
 raised:
   by: Digital-AI-Employee

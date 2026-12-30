@@ -58,4 +58,4 @@ exists to prevent.
 
 | Contribution | Target | Upstream reference |
 |---|---|---|
-| `de:contribution-role-service-request-triage-analyst` | `roles:role-service-request-triage-analyst` | [dea-catalog-roles#50](https://github.com/technehub-labs/dea-catalog-roles/issues/50) |
+| `de:contribution-role-service-request-triage-analyst` | `roles:role-service-request-triage-analyst` | [dea-catalog-roles#58](https://github.com/technehub-labs/dea-catalog-roles/issues/58) |
