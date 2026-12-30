@@ -1,0 +1,35 @@
+TechNeHub Labs - Digital-AI-Employee/digital-employee
+Copyright 2026 TechNeHub Labs
+
+This product includes software developed at
+TechNeHub Labs (https://github.com/technehub-labs).
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+--
+
+This repository is licensed under two licences, by artefact class.
+
+  Content (Apache-2.0, ./LICENSE): specification, documentation, research,
+  catalogue and model records, examples, and data.
+
+  Software (MIT, ./scripts/LICENSE): the validation and conformance scripts
+  and the tooling under scripts/.
+
+The split follows the upstream OpenDEA convention. Every upstream content
+repository carries an Apache-2.0 LICENSE and a NOTICE file in this form; a
+subtree carrying software carries its own MIT LICENSE in the manner of
+technehub-labs/dea-metamodel/assessment-models.
+
+The classification of every tracked path is in docs/licence-classes.yaml and is
+enforced by scripts/check_licence_classes.py.

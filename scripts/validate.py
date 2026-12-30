@@ -871,6 +871,7 @@ def check_cross_catalogue_references() -> None:
     for script, label in (
         ("scripts/check_catalog_refs.py", "catalog_ref blocks"),
         ("scripts/check_candidate_contributions.py", "candidate contributions"),
+        ("scripts/check_licence_classes.py", "licence class assignment"),
     ):
         checks_run += 1
         path = ROOT / script

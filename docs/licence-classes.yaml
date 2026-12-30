@@ -1,0 +1,217 @@
+# Artefact class licence classification.
+#
+# Every tracked path in this repository belongs to exactly one artefact class.
+# The class determines which licence governs the file. The classification is
+# exhaustive: scripts/check_licence_classes.py walks the tracked tree and fails
+# if any path is unclassified, if any path is claimed by two classes, or if a
+# class covers a path the manifest does not list.
+#
+# WHY TWO CLASSES
+# Upstream splits its licence posture by artefact class rather than by
+# organisation. Every upstream content repository is Apache-2.0 and carries a
+# NOTICE file; the upstream governance tooling repository is MIT. Applying one
+# licence to both content and software does not reproduce that split, and
+# Creative Commons Attribution 4.0 International is a content licence: applied
+# to executable tooling it carries attribution and share-alike obligations that
+# software licences do not, and omits the patent grant and express modification
+# grant that a consumer of a validator, a workflow or a schema reasonably
+# expects.
+#
+# THE TWO CLASSES
+#   content  - Apache-2.0. Specification text, documentation, research,
+#              catalogue records, model records, examples, schemas-as-data,
+#              and the JSON Schema. Consumed by people and by machines; a YAML
+#              model record consumed by a validator is data.
+#   software - MIT. The validation and probe scripts, the GitHub Actions
+#              workflows, and the software licence text itself. Tools that act
+#              on the content.
+#
+# WHAT IS NOT HERE
+# The source document is not redistributed by this repository, so no licence
+# term in this repository covers it. docs/traceability/source-fidelity.yaml maps
+# the source's normative content to this repository's distillation so a reader
+# holding the source can check fidelity without this repository distributing it.
+version: 1.1.0
+classes:
+  content:
+    licence: Apache-2.0
+    licence_file: LICENSE
+    description: Specification, documentation, research, catalogue and model records, examples, and data.
+    paths:
+    - .github/workflows/validate.yml
+    - .gitignore
+    - CHANGELOG.md
+    - README.md
+    - VERSION
+    - assets/figures/figure-1-0-the-new-non-human-workforce.png
+    - assets/figures/figure-1-1-evolution-of-work.png
+    - assets/figures/figure-2-0-evolution-of-work-4c.png
+    - assets/figures/figure-2-1-evolution-of-work-maturity-ladder.png
+    - assets/figures/figure-3-0-relational-view-of-concepts.png
+    - assets/figures/figure-3-1-digital-employee-mental-framing.png
+    - assets/figures/figure-3-2-three-layer-ai-workforce-strategy.png
+    - assets/figures/figure-4-0-human-vs-digital-employee-lifecycle.png
+    - assets/figures/figure-5-0-procurement-of-digital-employees.png
+    - assets/figures/figure-5-1-hybrid-requisition.png
+    - assets/figures/figure-6-0-legal-liability-flow.png
+    - assets/figures/figure-6-1-ai-regulations-heatmap.png
+    - assets/figures/manifest.yaml
+    - catalog/README.md
+    - catalog/derived/README.md
+    - catalog/derived/ingest-report.yaml
+    - catalog/derived/tables/de-derived-appendix-a-role-taxonomy-table-1.yaml
+    - catalog/derived/tables/de-derived-section-04-defining-digital-employee-table-1.yaml
+    - catalog/derived/tables/de-derived-section-04-defining-digital-employee-table-2.yaml
+    - catalog/derived/tables/de-derived-section-12-conclusion-table-1.yaml
+    - catalog/derived/tables/de-derived-section-12-conclusion-table-2.yaml
+    - catalog/derived/tables/de-derived-section-13-administrative-appendix-table-1.yaml
+    - catalog/derived/tables/de-derived-table-2-2.yaml
+    - catalog/derived/tables/de-derived-table-2-3.yaml
+    - catalog/derived/tables/de-derived-table-3.yaml
+    - catalog/derived/tables/de-derived-table-4.yaml
+    - catalog/derived/tables/de-derived-table-5-0.yaml
+    - catalog/derived/tables/de-derived-table-6-0.yaml
+    - catalog/derived/tables/de-derived-table-6-1.yaml
+    - catalog/derived/tables/de-derived-table-6-2.yaml
+    - catalog/derived/tables/de-derived-table-6-3.yaml
+    - catalog/derived/tables/de-derived-table-6-4.yaml
+    - catalog/derived/tables/de-derived-table-6-5.yaml
+    - catalog/entities/v1-alpha/c/de:role-category-creative-partner.yaml
+    - catalog/entities/v1-alpha/c/de:role-category-customer-interface.yaml
+    - catalog/entities/v1-alpha/d/de:role-category-decision-support.yaml
+    - catalog/entities/v1-alpha/i/de:role-category-information-worker.yaml
+    - catalog/entities/v1-alpha/k/de:role-category-knowledge-specialist.yaml
+    - catalog/entities/v1-alpha/p/de:role-category-process-coordinator.yaml
+    - change-requests/CR-DE-001.md
+    - change-requests/CR-DE-002.md
+    - change-requests/CR-DE-003.md
+    - change-requests/README.md
+    - contributions/README.md
+    - contributions/role-service-request-triage-analyst.yaml
+    - docs/decisions/ADR-DE-001.md
+    - docs/decisions/ADR-DE-002.md
+    - docs/decisions/ADR-DE-003.md
+    - docs/decisions/ADR-DE-004.md
+    - docs/decisions/ADR-DE-005.md
+    - docs/machine-assets-task-register.md
+    - docs/release-policy.md
+    - docs/specification/specification-appendix-a-role-taxonomy.md
+    - docs/specification/specification-appendix-b-charter.md
+    - docs/specification/specification-appendix-c-business-case.md
+    - docs/specification/specification-appendix-d-kpi-dashboard.md
+    - docs/specification/specification-section-01-executive-summary.md
+    - docs/specification/specification-section-02-introduction.md
+    - docs/specification/specification-section-03-the-step-shift.md
+    - docs/specification/specification-section-04-defining-digital-employee.md
+    - docs/specification/specification-section-05-chro-playbook.md
+    - docs/specification/specification-section-06-how-digital-employees-operate.md
+    - docs/specification/specification-section-07-redefining-human-contribution.md
+    - docs/specification/specification-section-08-market-and-procurement.md
+    - docs/specification/specification-section-09-legal-and-social-guardrails.md
+    - docs/specification/specification-section-10-call-to-action.md
+    - docs/specification/specification-section-11-recommendations.md
+    - docs/specification/specification-section-12-conclusion.md
+    - docs/specification/specification-section-13-administrative-appendix.md
+    - docs/traceability/opendea-conformance.yaml
+    - docs/traceability/source-fidelity.yaml
+    - docs/traceability/upstream-population.yaml
+    - examples/README.md
+    - examples/business-case-model/input.yaml
+    - examples/business-case-model/model.yaml
+    - examples/hybrid-team/business-case.md
+    - examples/hybrid-team/charter.md
+    - examples/hybrid-team/digital-employee.yaml
+    - examples/hybrid-team/kpi-dashboard.definition.yaml
+    - examples/hybrid-team/kpi-dashboard.md
+    - examples/hybrid-team/requisition-input.yaml
+    - examples/hybrid-team/requisition.yaml
+    - examples/template-instantiation/business-case.md
+    - examples/template-instantiation/charter.md
+    - examples/template-instantiation/kpi-dashboard.md
+    - examples/template-instantiation/values.yaml
+    - governance/language-rules.md
+    - governance/source-rights.md
+    - metamodel-pointer.yaml
+    - model/digital-employee.yaml
+    - model/dna-test.yaml
+    - model/fill-maps/business-case.fill.yaml
+    - model/fill-maps/charter.fill.yaml
+    - model/fill-maps/kpi-dashboard.fill.yaml
+    - model/forms/business-case.form.yaml
+    - model/forms/charter.form.yaml
+    - model/forms/hybrid-requisition.form.yaml
+    - model/forms/instance.form.yaml
+    - model/forms/kpi-dashboard.form.yaml
+    - model/ingestion/table-mappings.yaml
+    - model/liability-matrix.yaml
+    - model/metrics.yaml
+    - model/policies/autonomy-supervision.yaml
+    - model/relationships.yaml
+    - model/schemas/digital-employee.schema.json
+    - model/stakeholder-map.yaml
+    - profiles/digital-employee/profile.yaml
+    - research/DECISIONS.md
+    - research/README.md
+    - research/evidence/EV-001.md
+    - research/evidence/EV-002.md
+    - research/evidence/EV-003.md
+    - research/evidence/EV-004.md
+    - research/evidence/README.md
+    - research/experiments/E-001.md
+    - research/experiments/E-002.md
+    - research/experiments/E-003.md
+    - research/experiments/E-004.md
+    - research/experiments/README.md
+    - research/hypotheses/H-001.md
+    - research/hypotheses/H-002.md
+    - research/hypotheses/H-003.md
+    - research/hypotheses/H-004.md
+    - research/hypotheses/H-005.md
+    - research/hypotheses/H-006.md
+    - research/hypotheses/H-007.md
+    - research/hypotheses/H-008.md
+    - research/hypotheses/README.md
+    - research/questions/Q-001.md
+    - research/questions/Q-002.md
+    - research/questions/Q-003.md
+    - research/questions/Q-004.md
+    - research/questions/Q-005.md
+    - research/questions/Q-006.md
+    - research/questions/Q-007.md
+    - research/questions/Q-008.md
+    - research/questions/Q-009.md
+    - research/questions/Q-010.md
+    - research/questions/Q-011.md
+    - research/questions/Q-012.md
+    - research/questions/README.md
+    - templates/business-case-template.md
+    - templates/digital-employee-charter-template.md
+    - templates/kpi-dashboard-template.md
+    - upstream-pin.yaml
+  software:
+    licence: MIT
+    licence_file: scripts/LICENSE
+    description: Validation tooling, conformance probes, and the CI machinery under scripts/.
+    paths:
+    - scripts/build_docs.py
+    - scripts/check_candidate_contributions.py
+    - scripts/check_catalog_refs.py
+    - scripts/check_licence_classes.py
+    - scripts/decu.py
+    - scripts/generate_kpi_dashboard.py
+    - scripts/generate_requisition.py
+    - scripts/ingest_specification.py
+    - scripts/instantiate_template.py
+    - scripts/model_business_case.py
+    - scripts/probe_conformance.py
+    - scripts/validate.py
+
+# Files that carry no licence-bearing content of their own, or that are the
+# licence texts themselves. Listed explicitly so that their exclusion is a
+# decision rather than an oversight.
+unclassified:
+  - LICENSE
+  - NOTICE
+  - docs/licence-classes.yaml
+  - docs/licensing.md
+  - scripts/LICENSE
