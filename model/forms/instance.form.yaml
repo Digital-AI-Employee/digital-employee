@@ -1,37 +1,123 @@
-# Form Definition - Digital Employee Instance Registration
-#
-# The registration record that brings a Digital Employee into being: the
-# identity, the organisational placement, the authority and the governance
-# bindings that must all exist before the instance may operate. This is the
-# form the specification's four lifecycle stages begin from.
-#
-# Relationship fields name canonical upstream OpenDEA relationship ids. The
-# binding table is model/relationships.yaml and the entity semantics are the
-# upstream metamodel at the release pinned in metamodel-pointer.yaml.
 id: de:form-instance
 name: Digital Employee Instance Registration
-version: 0.2.0
+version: 0.3.0
 scope: One Digital Employee instance; the record that authorises it to operate.
 sections:
 - id: identity
-  fields: [instance_id, name, description, version, lifecycle_stage,
-           digital_identity_ref, agent_profile_ref]
+  fields:
+  - instance_id
+  - name
+  - description
+  - version
+  - lifecycle_stage
+  - digital_identity_ref
+  - agent_profile_ref
 - id: hallmarks
-  fields: [role_based_task_ownership, bounded_autonomy, persistent_org_identity,
-           collaborative_capability, lifecycle_governance, auditability_compliance]
+  fields:
+  - role_based_task_ownership
+  - bounded_autonomy
+  - persistent_org_identity
+  - collaborative_capability
+  - lifecycle_governance
+  - auditability_compliance
 - id: organisational-placement
-  fields: [role_ref, supported_capability_ref, performed_process_ref,
-           organizational_unit_ref]
+  fields:
+  - role_ref
+  - supported_capability_ref
+  - performed_process_ref
+  - organizational_unit_ref
 - id: authority-and-policy
-  fields: [authority_ref, delegation_scope, delegation_duration,
-           delegation_conditions, delegation_revocation_terms, policy_ref]
+  fields:
+  - authority_ref
+  - delegation_scope
+  - delegation_duration
+  - delegation_conditions
+  - delegation_revocation_terms
+  - policy_ref
 - id: oversight-and-escalation
-  fields: [human_oversight_ref, human_oversight_pattern, oversight_frequency,
-           escalation_target_actor_ref, escalation_triggers]
+  fields:
+  - human_oversight_ref
+  - human_oversight_pattern
+  - oversight_frequency
+  - escalation_target_actor_ref
+  - escalation_triggers
 - id: capability
-  fields: [agent_skill_refs, tool_refs, knowledge_refs, memory_ref]
+  fields:
+  - agent_skill_refs
+  - tool_refs
+  - knowledge_refs
+  - memory_ref
 - id: measurement
-  fields: [performance_metric_refs, decu_target, hpi_target, oq_target]
+  fields:
+  - performance_metric_refs
+  - decu_target
+  - hpi_target
+  - oq_target
 - id: governance
-  fields: [charter_ref, business_case_ref, kpi_dashboard_ref,
-           accountable_human_actor_ref, audit_trail_ref, review_frequency]
+  fields:
+  - charter_ref
+  - business_case_ref
+  - kpi_dashboard_ref
+  - accountable_human_actor_ref
+  - audit_trail_ref
+  - review_frequency
+- id: upstream-binding
+  fields:
+  - role_catalog_ref
+  - supported_capability_catalog_ref
+  - performed_process_catalog_ref
+  - agent_skills_catalog_ref
+  - escalation_target_catalog_ref
+  - accountable_human_catalog_ref
+  - digital_identity_catalog_ref
+  - organizational_unit_catalog_ref
+field_definitions:
+  role_catalog_ref:
+    type: catalog_ref
+    required: true
+    description: The upstream role this instance holds, in the EGV-013 five-key block form.
+    governance: When the owning catalogue has not published the role, a raised contribution must exist
+      for it and the reference must declare resolution published-substitute, naming the published record
+      it is rooted in and the contribution that will supersede that rooting.
+  supported_capability_catalog_ref:
+    type: catalog_ref
+    required: true
+    description: The upstream business capability this instance supports.
+  performed_process_catalog_ref:
+    type: catalog_ref
+    required: true
+    description: The upstream business process this instance performs.
+  agent_skills_catalog_ref:
+    type: catalog_ref
+    required: true
+    description: The upstream skill this instance holds.
+  escalation_target_catalog_ref:
+    type: catalog_ref
+    required: true
+    description: The upstream actor this instance escalates to.
+  accountable_human_catalog_ref:
+    type: catalog_ref
+    required: true
+    description: The upstream actor accountable for this instance.
+  digital_identity_catalog_ref:
+    type: catalog_ref
+    required: true
+    description: The upstream digital identity this instance acts through. The owning catalogue publishes
+      no records, so the reference declares resolution unpublished.
+  organizational_unit_catalog_ref:
+    type: catalog_ref
+    required: true
+    description: The upstream organisational unit that comprises this instance. The owning catalogue publishes
+      no records, so the reference declares resolution unpublished.
+upstream_binding_governance:
+  rule: A Digital Employee record may name an upstream entity that the owning catalogue has not published
+    ONLY when a raised contribution exists asking that catalogue to admit it. Until it does, the reference
+    is rooted in the nearest published canonical record and the substitution is declared.
+  why: Naming a nearby published record without saying so is a silent failure. The reference resolves,
+    every validator passes, and the record now asserts a concept it does not hold.
+  enforcement: scripts/check_candidate_contributions.py, run as a gate inside scripts/validate.py. A record
+    that names an unpublished upstream entity with no contribution behind it fails repository validation.
+  where: contributions/ in this repository.
+  admission: When the owning catalogue admits the record, re-point the instance at the canonical id, mark
+    the contribution admitted, and record the admission. That is a change to a normative record and requires
+    a change request.

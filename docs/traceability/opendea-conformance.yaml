@@ -1,7 +1,7 @@
 # OpenDEA conformance record - Digital Employee
 #
 # The resolved bindings between this repository's model and the upstream
-# OpenDEA metamodel at the release pinned in metamodel-pointer.yaml.
+# OpenDEA metamodel at the release pinned in upstream-pin.yaml.
 #
 # This is a record of what was RESOLVED, not a list of what is claimed. Every
 # row below was checked by scripts/probe_conformance.py against the upstream

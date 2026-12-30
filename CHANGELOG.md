@@ -1,10 +1,36 @@
 # Changelog
 
 All notable changes to this repository are documented here. Format follows
-[Keep a Changelog](https://keepachangelog.com/en/1.1.0/). Versioning follows
-the release naming in the repository's own task register.
+[Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-## [0.4.1] - 2026-12-28
+## Release status
+
+No version in this file has been published as a release. The entries below
+are pre-release milestones, marked `-alpha`. No tag has ever been cut on this
+repository and no GitHub release has ever been created.
+
+A release is cut only when the organisation-wide completeness gate passes for
+all sixteen repositories of the `Digital-AI-Employee` organisation. The gate,
+its seven criteria and the version scheme are specified in
+[docs/release-policy.md](docs/release-policy.md). The first published release
+will be `1.0.0`.
+
+`CR-DE-003` annulled the `0.3.0`, `0.4.0` and `0.4.1` headings as releases.
+Their content is retained.
+
+## [Unreleased]
+
+### Added
+
+- `docs/release-policy.md`: the organisation release scheme and the
+  seven-criterion completeness gate.
+- `change-requests/CR-DE-003.md`: annulling the unreleased version headings
+  and rebasing the version scheme.
+
+## [0.4.1-alpha.0] - 2026-12-28
+
+> Milestone. Not a published release: no tag was cut and no GitHub release
+> was created. Annulled as a release by CR-DE-003.
 
 The verification release. The eight seeded register tasks are verified by
 executing a negative test against each and observing the gate fire; all 25
@@ -23,7 +49,10 @@ tasks in the machine-assets register now read `verified`.
   MA-N-009 and MA-N-012 move from `specified` or `built` to `verified`, with
   the negative-test evidence recorded in the register.
 
-## [0.4.0] - 2026-12-28
+## [0.4.0-alpha.0] - 2026-12-28
+
+> Milestone. Not a published release: no tag was cut and no GitHub release
+> was created. Annulled as a release by CR-DE-003.
 
 The machine-assets release. The two remaining normative assets and the six
 automation assets of the task register land, each with a validator gate and an
@@ -71,7 +100,10 @@ executed negative test proving the gate fires.
   scoped to Digital Employee instances so other artefacts under `examples/`
   are checked by their own gates.
 
-## [0.3.0] - 2026-12-27
+## [0.3.0-alpha.0] - 2026-12-27
+
+> Milestone. Not a published release: no tag was cut and no GitHub release
+> was created. Annulled as a release by CR-DE-003.
 
 The conformance release. The v0.2.0 model asserted OpenDEA relationships that
 did not resolve upstream, and the repository could not detect it: the local

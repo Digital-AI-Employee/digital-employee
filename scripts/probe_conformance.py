@@ -38,7 +38,7 @@ What it checks, against the upstream TABLES and not the upstream prose:
      that hop's upstream relationship, and the intermediate must be admitted as
      the target of the first hop and the source of the second.
 
-The upstream metamodel is fetched at the tag pinned in metamodel-pointer.yaml
+The upstream metamodel is fetched at the tag pinned in upstream-pin.yaml
 and cached locally, so a run is reproducible and does not depend on a moving
 branch head.
 """

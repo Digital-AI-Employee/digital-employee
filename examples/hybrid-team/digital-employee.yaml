@@ -42,19 +42,95 @@ lifecycle_stage: operating
 charter_ref: examples/hybrid-team/charter.md
 business_case_ref: examples/hybrid-team/business-case.md
 kpi_dashboard_ref: examples/hybrid-team/kpi-dashboard.md
-role: roles:role-service-request-triage-analyst
-supported_capability: capabilities:capability-service-request-management
-performed_process: processes:process-intake-and-triage
+role: de:role-service-request-triage-analyst
+role_catalog_ref:
+  catalog: urn:opendea:catalog:roles
+  pinned_version: e4c56e867526423ff949a375b53b37e3ff1be850
+  entity_id: roles:role-service-request-triage-analyst
+  lifecycle_status: proposed
+  role: model
+  # The upstream entity this instance actually holds. Distinct from
+  # entity_id when the owning catalogue has not published it, and distinct
+  # from published_substitute, which names the record the instance is rooted
+  # in until the contribution lands. Three different things, kept apart so
+  # that no substitution can pass unnoticed.
+  claims_entity_id: roles:role-service-request-triage-analyst
+  # The role this instance holds does not yet exist upstream. A contribution
+  # asks the owning catalogue to admit it. Until it does, the reference is
+  # rooted in the nearest published canonical role, named below. The two are
+  # deliberately not the same thing: naming the published role alone would
+  # assert a role the instance does not hold.
+  resolution: published-substitute
+  published_substitute: roles:role-it-service-management-analyst
+  contribution_ref: de:contribution-role-service-request-triage-analyst
+supported_capability: capabilities:capability-customer-management-f3n8wb
+supported_capability_catalog_ref:
+  catalog: urn:opendea:catalog:business-capabilities
+  pinned_version: 079b5a1a2b5cb9b02b9c6e203e1d500cf2243478
+  entity_id: capabilities:capability-customer-management-f3n8wb
+  claims_entity_id: capabilities:capability-customer-management-f3n8wb
+  lifecycle_status: active
+  role: capability
+  resolution: published
+performed_process: processes:process-ao-activate-jqxtqn
+performed_process_catalog_ref:
+  catalog: urn:opendea:catalog:business-processes
+  pinned_version: 3fdddb8c151fa0b1c1d15d08fd06b5c9359e71c0
+  entity_id: processes:process-ao-activate-jqxtqn
+  claims_entity_id: processes:process-ao-activate-jqxtqn
+  lifecycle_status: candidate
+  role: process
+  resolution: published
 organizational_unit: units:unit-customer-operations
+organizational_unit_catalog_ref:
+  resolution: unpublished
+  catalogue: urn:opendea:catalog:organizational-units
+  published_count: 0
+  # No five-key block is possible here. The upstream organizational unit
+  # catalogue publishes zero entity records, so no entity_id exists that could
+  # be named honestly, and EGV-013 sec 2.2 requires the referenced entity to
+  # exist in the pinned revision. The reference is recorded as a future
+  # binding. The upstream entity dossier states the position directly: the
+  # catalogue stays honestly at zero canonical records.
 digital_identity: identities:identity-service-request-triage-analyst
+digital_identity_catalog_ref:
+  resolution: unpublished
+  catalogue: urn:opendea:catalog:digital-identities
+  published_count: 0
+  # No five-key block is possible here. The upstream digital identity catalogue
+  # publishes zero entity records, so no entity_id exists that could be named
+  # honestly. The reference is recorded as a future binding.
 agent_skills:
-- skills:skill-service-request-classification
-- skills:skill-routing-recommendation
+- skills:skill-5g-core-network-operations
+agent_skills_catalog_ref:
+  catalog: urn:opendea:catalog:skills
+  pinned_version: c8e66ce75f9e6e63fe0eaef563456aea595f2f4a
+  entity_id: skills:skill-5g-core-network-operations
+  claims_entity_id: skills:skill-5g-core-network-operations
+  lifecycle_status: active
+  role: skill
+  resolution: published
 authority: authorities:authority-triage-classification
 policy: policies:policy-customer-data-handling
 human_oversight: oversight:oversight-review-after-action
-escalation_target: actors:actor-service-operations-manager
-accountable_human: actors:actor-service-operations-manager
+escalation_target: actors:actor-employee-mxc2nv
+escalation_target_catalog_ref:
+  catalog: urn:opendea:catalog:actors
+  pinned_version: 357bfb5a7b0fedfb909834e8df8f4cf9dd530964
+  entity_id: actors:actor-employee-mxc2nv
+  claims_entity_id: actors:actor-employee-mxc2nv
+  lifecycle_status: active
+  role: model
+  resolution: published
+accountable_human: actors:actor-employee-mxc2nv
+accountable_human_catalog_ref:
+  catalog: urn:opendea:catalog:actors
+  pinned_version: 357bfb5a7b0fedfb909834e8df8f4cf9dd530964
+  entity_id: actors:actor-employee-mxc2nv
+  claims_entity_id: actors:actor-employee-mxc2nv
+  lifecycle_status: active
+  role: model
+  resolution: published
 relationships:
 - id: rel-01
   source_id: de:digital-employee-triage-analyst
@@ -69,7 +145,7 @@ relationships:
     recorded: '2026-12-27'
 - id: rel-02
   source_id: de:digital-employee-triage-analyst
-  target_id: capabilities:capability-service-request-management
+  target_id: capabilities:capability-customer-management-f3n8wb
   relationship_type: dea:supports
   direction: outbound
   status: unverified
@@ -79,7 +155,7 @@ relationships:
     recorded: '2026-12-27'
 - id: rel-03
   source_id: de:digital-employee-triage-analyst
-  target_id: processes:process-intake-and-triage
+  target_id: processes:process-ao-activate-jqxtqn
   relationship_type: dea:performs
   direction: outbound
   status: unverified
@@ -100,7 +176,7 @@ relationships:
     recorded: '2026-12-27'
 - id: rel-05
   source_id: de:digital-employee-triage-analyst
-  target_id: skills:skill-service-request-classification
+  target_id: skills:skill-5g-core-network-operations
   relationship_type: dea:has-skill
   direction: outbound
   status: unverified
@@ -141,7 +217,7 @@ relationships:
     recorded: '2026-12-27'
 - id: rel-09
   source_id: de:digital-employee-triage-analyst
-  target_id: actors:actor-service-operations-manager
+  target_id: actors:actor-employee-mxc2nv
   relationship_type: dea:escalates-to
   direction: outbound
   status: unverified

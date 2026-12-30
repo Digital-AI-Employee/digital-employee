@@ -158,7 +158,10 @@ assets/figures/                        The twelve figures, with a provenance man
 governance/                            Language rules and source rights
 change-requests/                       Change request procedure and open CRs
 scripts/                               Conformance probe, DECU calculator, validators
-metamodel-pointer.yaml                 The pin on the upstream metamodel
+metamodel-pointer.yaml                 The allocation projection: where this
+                                      repository sits in OpenDEA
+upstream-pin.yaml                     The immutable pin on the upstream metamodel
+                                      revision that was verified against
 VERSION, CHANGELOG.md                  Version and change history
 ```
 

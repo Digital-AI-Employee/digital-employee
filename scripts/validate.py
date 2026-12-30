@@ -272,7 +272,8 @@ def check_traceability() -> None:
 
 
 def check_metamodel_pointer() -> None:
-    """The pointer names a released tag and a resolvable path, not a range."""
+    """The allocation projection states the upstream position; the pin states
+    the verified revision. They are separate files and must not be conflated."""
     global checks_run
     pointer_path = ROOT / "metamodel-pointer.yaml"
     if not pointer_path.is_file():
@@ -280,14 +281,38 @@ def check_metamodel_pointer() -> None:
         return
     checks_run += 1
     pointer = yaml.safe_load(pointer_path.read_text(encoding="utf-8"))
+
+    # The allocation projection must carry the upstream allocation fields.
     metamodel = pointer.get("metamodel") or {}
-    for field in ("repository", "tag", "commit", "path"):
+    for field in ("entity_id", "class_alias", "layer", "building_block"):
         if not metamodel.get(field):
             errors.append(f"pointer: metamodel.{field} is missing")
-    tag = str(metamodel.get("tag") or "")
+    if metamodel.get("entity_id") and not metamodel["entity_id"].startswith("dea:"):
+        errors.append(
+            f"pointer: metamodel.entity_id {metamodel['entity_id']!r} is not an "
+            "upstream dea: identifier"
+        )
+    if metamodel.get("actor_type") and metamodel["actor_type"] != "ai-agent":
+        errors.append(
+            f"pointer: metamodel.actor_type is {metamodel['actor_type']!r}; the "
+            "Digital Employee specialises the ai-agent actor type"
+        )
+
+    # The content pin carries the verified revision.
+    pin_path = ROOT / "upstream-pin.yaml"
+    if not pin_path.is_file():
+        errors.append("pointer: upstream-pin.yaml is missing")
+        return
+    checks_run += 1
+    pin = yaml.safe_load(pin_path.read_text(encoding="utf-8"))
+    upstream = pin.get("upstream") or {}
+    for field in ("repository", "tag", "commit", "path", "sha256"):
+        if not upstream.get(field):
+            errors.append(f"pointer: upstream.{field} is missing")
+    tag = str(upstream.get("tag") or "")
     if tag and not tag.startswith("v"):
-        errors.append(f"pointer: metamodel.tag {tag!r} does not name a released tag")
-    compatibility = pointer.get("compatibility") or {}
+        errors.append(f"pointer: upstream.tag {tag!r} does not name a released tag")
+    compatibility = pin.get("compatibility") or {}
     if not compatibility.get("metamodel_version"):
         errors.append("pointer: compatibility.metamodel_version is missing")
     # The pointer and the conformance record must agree on the pin. A pointer
@@ -298,11 +323,11 @@ def check_metamodel_pointer() -> None:
         conformance = yaml.safe_load(conformance_path.read_text(encoding="utf-8"))
         record = conformance.get("upstream_pin") or {}
         for field in ("tag", "commit", "path", "sha256"):
-            pointer_value = metamodel.get(field)
+            pointer_value = upstream.get(field)
             record_value = record.get(field)
             if pointer_value and record_value and pointer_value != record_value:
                 errors.append(
-                    f"pointer: metamodel.{field} is {pointer_value!r} but the "
+                    f"pointer: upstream.{field} is {pointer_value!r} but the "
                     f"conformance record was verified against {record_value!r}"
                 )
 
@@ -834,6 +859,33 @@ def check_role_taxonomy() -> None:
             errors.append(f"role-taxonomy: {rel} source is not Appendix A")
 
 
+def check_cross_catalogue_references() -> None:
+    """Run the EGV-013 reference check and the contribution check.
+
+    Two separate scripts, both mechanical, both gating. They are run as
+    subprocesses so that a failure in either is a failure of repository
+    validation rather than a separate report nobody reads.
+    """
+    global checks_run
+    import subprocess
+    for script, label in (
+        ("scripts/check_catalog_refs.py", "catalog_ref blocks"),
+        ("scripts/check_candidate_contributions.py", "candidate contributions"),
+    ):
+        checks_run += 1
+        path = ROOT / script
+        if not path.is_file():
+            errors.append(f"gate: {script} is missing")
+            continue
+        proc = subprocess.run(
+            ["python3", str(path)], capture_output=True, text=True, cwd=ROOT
+        )
+        if proc.returncode != 0:
+            for line in (proc.stdout or "").splitlines():
+                if line.startswith("FAILED:"):
+                    errors.append(f"gate: {label}: {line[len('FAILED:'):].strip()}")
+
+
 def main() -> int:
     check_characters_and_embargo()
     check_parse()
@@ -854,6 +906,7 @@ def main() -> int:
     check_template_instantiation()
     check_business_case_model()
     check_role_taxonomy()
+    check_cross_catalogue_references()
     if errors:
         print(f"FAILED: {len(errors)} problem(s) across {checks_run} checks")
         for err in errors:
