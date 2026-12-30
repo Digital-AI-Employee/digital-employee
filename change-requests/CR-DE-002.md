@@ -1,6 +1,6 @@
 # CR-DE-002 - Correct the OpenDEA relationship bindings and the metamodel pin
 
-**Status:** open, awaiting implementation landing
+**Status:** closed by implementation, 2026-12-30
 **Target:** `model/digital-employee.yaml`, `model/relationships.yaml`,
 `metamodel-pointer.yaml`, `model/schemas/digital-employee.schema.json`,
 `model/forms/*.form.yaml`, `docs/specification/specification-section-04-defining-digital-employee.md`
@@ -50,3 +50,22 @@ names are corrected.
 and reports zero defects on the corrected model. Four negative tests fail
 correctly, covering a non-existent target entity, an inverted direction, an
 inadmissible source and an unknown specialisation base.
+
+## Closure
+
+**Implementation:** `ab0bbe02388cdb0731a9bca22dffc3ff7d480da2`, landed by
+merge `869750d` (PR #1, `feature/v0.3.0-conformance`).
+
+**Subsequent corrections to the same targets:**
+
+| Commit | What it corrected |
+|---|---|
+| `75e6955` | Split the metamodel pointer into the upstream allocation projection and the immutable content pin. The pointer this CR corrected named `v0.3.0`; after the split, `metamodel-pointer.yaml` carries the upstream meaning and `upstream-pin.yaml` carries the pin at the verified release. |
+| `2722876` | Governed the binding of records to unpublished upstream entities. Added the EGV-013 reference checks and the contribution mechanism that the corrected relationships depend on. |
+| `bb3f14b` | Recorded the upstream intake reference for the role candidate contribution raised under that mechanism. |
+| `390c51d` | Extended the binding governance to the relationship edges and the instance form. |
+
+**Verification at closure:** `scripts/validate.py` reports 298 checks passing;
+`scripts/probe_conformance.py` reports zero defects and zero warnings against
+the pinned upstream release; `scripts/check_catalog_refs.py` and
+`scripts/check_candidate_contributions.py` pass as gates inside the validator.
