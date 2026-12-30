@@ -24,7 +24,7 @@ files:
   tables: 1
   table_rows: 6
   figure_references: 0
-  prose_blocks_not_extracted: 2
+  prose_blocks_not_extracted: 6
   list_items_not_extracted: 0
 - path: docs/specification/specification-appendix-b-charter.md
   headings: 1
@@ -143,7 +143,7 @@ tables:
   file: docs/derived/tables/de-derived-appendix-a-role-taxonomy-table-1.yaml
   source_file: docs/specification/specification-appendix-a-role-taxonomy.md
   caption: 'Specification - Appendix A: Reference Digital Employee Role Taxonomy'
-  columns: 4
+  columns: 5
   rows: 6
 - id: de:derived-section-04-defining-digital-employee-table-1
   file: docs/derived/tables/de-derived-section-04-defining-digital-employee-table-1.yaml
@@ -245,5 +245,5 @@ totals:
   files: 17
   tables: 17
   table_rows: 101
-  prose_blocks_not_extracted: 408
+  prose_blocks_not_extracted: 412
   list_items_not_extracted: 149

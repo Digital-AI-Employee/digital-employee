@@ -31,7 +31,7 @@
 # term in this repository covers it. docs/traceability/source-fidelity.yaml maps
 # the source's normative content to this repository's distillation so a reader
 # holding the source can check fidelity without this repository distributing it.
-version: 1.3.0
+version: 1.5.0
 classes:
   content:
     licence: Apache-2.0

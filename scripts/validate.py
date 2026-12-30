@@ -898,6 +898,72 @@ def check_cross_catalogue_references() -> None:
                     errors.append(f"gate: {label}: {line[len('FAILED:'):].strip()}")
 
 
+
+def check_local_role_category_references() -> None:
+    """The model must reference the catalogue's role categories, and they must resolve.
+
+    A reference that no longer resolves is worse than no reference: a reader
+    follows it and finds nothing. The check confirms each referenced path
+    exists on disk, that the record's id matches, and that the model and the
+    catalogue index agree on the population.
+    """
+    global checks_run
+    model_path = ROOT / "model" / "relationships.yaml"
+    if not model_path.is_file():
+        errors.append("role-category-refs: model/relationships.yaml is missing")
+        return
+    model = yaml.safe_load(model_path.read_text(encoding="utf-8")) or {}
+    block = model.get("local_role_categories") or {}
+    records = block.get("records") or []
+    if not records:
+        errors.append("role-category-refs: the model references no local role categories")
+        return
+
+    index_path = ROOT / "CATALOG.yaml"
+    indexed = set()
+    if index_path.is_file():
+        catalog = yaml.safe_load(index_path.read_text(encoding="utf-8")) or {}
+        for entry in (catalog.get("catalog") or {}).get("entities") or []:
+            if entry.get("id"):
+                indexed.add(entry["id"])
+
+    for entry in records:
+        checks_run += 1
+        rid = entry.get("id")
+        path = entry.get("path")
+        if not rid or not path:
+            errors.append("role-category-refs: a reference is missing an id or a path")
+            continue
+        target = ROOT / path
+        if not target.is_file():
+            errors.append(
+                f"role-category-refs: {rid} names {path}, which is not on disk"
+            )
+            continue
+        data = yaml.safe_load(target.read_text(encoding="utf-8")) or {}
+        if data.get("id") != rid:
+            errors.append(
+                f"role-category-refs: {path} holds id {data.get('id')!r}, "
+                f"not {rid!r}"
+            )
+        metadata = data.get("metadata") or {}
+        if metadata.get("classification") != "local-concept-type":
+            errors.append(
+                f"role-category-refs: {rid} is not classified as a local concept type"
+            )
+        if metadata.get("upstream_role_mapping") != "unverified":
+            errors.append(
+                f"role-category-refs: {rid} claims an upstream role mapping of "
+                f"{metadata.get('upstream_role_mapping')!r}; no upstream mapping is "
+                "claimed for the role categories"
+            )
+        if rid not in indexed:
+            errors.append(
+                f"role-category-refs: {rid} is referenced by the model but is not "
+                "listed in CATALOG.yaml"
+            )
+
+
 def main() -> int:
     check_characters_and_embargo()
     check_parse()
@@ -919,6 +985,7 @@ def main() -> int:
     check_business_case_model()
     check_role_taxonomy()
     check_cross_catalogue_references()
+    check_local_role_category_references()
     if errors:
         print(f"FAILED: {len(errors)} problem(s) across {checks_run} checks")
         for err in errors:
