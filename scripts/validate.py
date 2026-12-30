@@ -859,6 +859,33 @@ def check_role_taxonomy() -> None:
             errors.append(f"role-taxonomy: {rel} source is not Appendix A")
 
 
+def check_cross_catalogue_references() -> None:
+    """Run the EGV-013 reference check and the contribution check.
+
+    Two separate scripts, both mechanical, both gating. They are run as
+    subprocesses so that a failure in either is a failure of repository
+    validation rather than a separate report nobody reads.
+    """
+    global checks_run
+    import subprocess
+    for script, label in (
+        ("scripts/check_catalog_refs.py", "catalog_ref blocks"),
+        ("scripts/check_candidate_contributions.py", "candidate contributions"),
+    ):
+        checks_run += 1
+        path = ROOT / script
+        if not path.is_file():
+            errors.append(f"gate: {script} is missing")
+            continue
+        proc = subprocess.run(
+            ["python3", str(path)], capture_output=True, text=True, cwd=ROOT
+        )
+        if proc.returncode != 0:
+            for line in (proc.stdout or "").splitlines():
+                if line.startswith("FAILED:"):
+                    errors.append(f"gate: {label}: {line[len('FAILED:'):].strip()}")
+
+
 def main() -> int:
     check_characters_and_embargo()
     check_parse()
@@ -879,6 +906,7 @@ def main() -> int:
     check_template_instantiation()
     check_business_case_model()
     check_role_taxonomy()
+    check_cross_catalogue_references()
     if errors:
         print(f"FAILED: {len(errors)} problem(s) across {checks_run} checks")
         for err in errors:

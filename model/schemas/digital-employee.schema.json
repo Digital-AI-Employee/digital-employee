@@ -246,6 +246,582 @@
     "escalation_target": {
       "type": "string",
       "description": "Identifier of the Actor to which this instance escalates (dea:escalates-to)."
+    },
+    "role_catalog_ref": {
+      "type": "object",
+      "description": "An EGV-013 cross-catalogue reference block. Exactly the five keys the standard requires, plus the resolution fields this repository adds to record how an unpublished target is rooted until its contribution lands. The upstream five keys are catalog, pinned_version, entity_id, lifecycle_status and role; the resolution fields are this repository's own and carry no upstream meaning.",
+      "properties": {
+        "catalog": {
+          "type": "string",
+          "pattern": "^urn:opendea:catalog:[a-z0-9-]+$",
+          "description": "The catalogue identity from the upstream portfolio register. A repository slug is not a catalogue identity."
+        },
+        "pinned_version": {
+          "type": "string",
+          "description": "The declared release or immutable revision of the owning catalogue at the reference baseline."
+        },
+        "entity_id": {
+          "type": "string",
+          "description": "The canonical identifier of the referenced entity."
+        },
+        "lifecycle_status": {
+          "type": "string",
+          "description": "The target's authoritative lifecycle state at the pinned baseline."
+        },
+        "role": {
+          "type": "string",
+          "description": "The governed semantic purpose, from the EGV-013 controlled vocabulary."
+        },
+        "resolution": {
+          "enum": [
+            "published",
+            "published-substitute",
+            "unpublished"
+          ],
+          "description": "'published' when the owning catalogue has published the referenced entity. 'published-substitute' when it has not and the reference is rooted in a published record until a raised contribution lands. 'unpublished' when the owning catalogue publishes no records at all, so no entity_id can be named honestly."
+        },
+        "published_substitute": {
+          "type": "string",
+          "description": "The published entity the reference is rooted in, when resolution is 'published-substitute'."
+        },
+        "contribution_ref": {
+          "type": "string",
+          "description": "The contribution asking the owning catalogue to admit the referenced entity."
+        },
+        "claims_entity_id": {
+          "type": "string",
+          "description": "The entity the record actually holds. Equal to entity_id in the ordinary case. Kept separate so that a substitution cannot pass unnoticed."
+        }
+      },
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "catalog",
+            "pinned_version",
+            "entity_id",
+            "lifecycle_status",
+            "role"
+          ]
+        },
+        {
+          "type": "object",
+          "required": [
+            "resolution",
+            "catalogue",
+            "published_count"
+          ],
+          "properties": {
+            "resolution": {
+              "const": "unpublished"
+            }
+          }
+        }
+      ]
+    },
+    "supported_capability_catalog_ref": {
+      "type": "object",
+      "description": "An EGV-013 cross-catalogue reference block. Exactly the five keys the standard requires, plus the resolution fields this repository adds to record how an unpublished target is rooted until its contribution lands. The upstream five keys are catalog, pinned_version, entity_id, lifecycle_status and role; the resolution fields are this repository's own and carry no upstream meaning.",
+      "properties": {
+        "catalog": {
+          "type": "string",
+          "pattern": "^urn:opendea:catalog:[a-z0-9-]+$",
+          "description": "The catalogue identity from the upstream portfolio register. A repository slug is not a catalogue identity."
+        },
+        "pinned_version": {
+          "type": "string",
+          "description": "The declared release or immutable revision of the owning catalogue at the reference baseline."
+        },
+        "entity_id": {
+          "type": "string",
+          "description": "The canonical identifier of the referenced entity."
+        },
+        "lifecycle_status": {
+          "type": "string",
+          "description": "The target's authoritative lifecycle state at the pinned baseline."
+        },
+        "role": {
+          "type": "string",
+          "description": "The governed semantic purpose, from the EGV-013 controlled vocabulary."
+        },
+        "resolution": {
+          "enum": [
+            "published",
+            "published-substitute",
+            "unpublished"
+          ],
+          "description": "'published' when the owning catalogue has published the referenced entity. 'published-substitute' when it has not and the reference is rooted in a published record until a raised contribution lands. 'unpublished' when the owning catalogue publishes no records at all, so no entity_id can be named honestly."
+        },
+        "published_substitute": {
+          "type": "string",
+          "description": "The published entity the reference is rooted in, when resolution is 'published-substitute'."
+        },
+        "contribution_ref": {
+          "type": "string",
+          "description": "The contribution asking the owning catalogue to admit the referenced entity."
+        },
+        "claims_entity_id": {
+          "type": "string",
+          "description": "The entity the record actually holds. Equal to entity_id in the ordinary case. Kept separate so that a substitution cannot pass unnoticed."
+        }
+      },
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "catalog",
+            "pinned_version",
+            "entity_id",
+            "lifecycle_status",
+            "role"
+          ]
+        },
+        {
+          "type": "object",
+          "required": [
+            "resolution",
+            "catalogue",
+            "published_count"
+          ],
+          "properties": {
+            "resolution": {
+              "const": "unpublished"
+            }
+          }
+        }
+      ]
+    },
+    "performed_process_catalog_ref": {
+      "type": "object",
+      "description": "An EGV-013 cross-catalogue reference block. Exactly the five keys the standard requires, plus the resolution fields this repository adds to record how an unpublished target is rooted until its contribution lands. The upstream five keys are catalog, pinned_version, entity_id, lifecycle_status and role; the resolution fields are this repository's own and carry no upstream meaning.",
+      "properties": {
+        "catalog": {
+          "type": "string",
+          "pattern": "^urn:opendea:catalog:[a-z0-9-]+$",
+          "description": "The catalogue identity from the upstream portfolio register. A repository slug is not a catalogue identity."
+        },
+        "pinned_version": {
+          "type": "string",
+          "description": "The declared release or immutable revision of the owning catalogue at the reference baseline."
+        },
+        "entity_id": {
+          "type": "string",
+          "description": "The canonical identifier of the referenced entity."
+        },
+        "lifecycle_status": {
+          "type": "string",
+          "description": "The target's authoritative lifecycle state at the pinned baseline."
+        },
+        "role": {
+          "type": "string",
+          "description": "The governed semantic purpose, from the EGV-013 controlled vocabulary."
+        },
+        "resolution": {
+          "enum": [
+            "published",
+            "published-substitute",
+            "unpublished"
+          ],
+          "description": "'published' when the owning catalogue has published the referenced entity. 'published-substitute' when it has not and the reference is rooted in a published record until a raised contribution lands. 'unpublished' when the owning catalogue publishes no records at all, so no entity_id can be named honestly."
+        },
+        "published_substitute": {
+          "type": "string",
+          "description": "The published entity the reference is rooted in, when resolution is 'published-substitute'."
+        },
+        "contribution_ref": {
+          "type": "string",
+          "description": "The contribution asking the owning catalogue to admit the referenced entity."
+        },
+        "claims_entity_id": {
+          "type": "string",
+          "description": "The entity the record actually holds. Equal to entity_id in the ordinary case. Kept separate so that a substitution cannot pass unnoticed."
+        }
+      },
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "catalog",
+            "pinned_version",
+            "entity_id",
+            "lifecycle_status",
+            "role"
+          ]
+        },
+        {
+          "type": "object",
+          "required": [
+            "resolution",
+            "catalogue",
+            "published_count"
+          ],
+          "properties": {
+            "resolution": {
+              "const": "unpublished"
+            }
+          }
+        }
+      ]
+    },
+    "digital_identity_catalog_ref": {
+      "type": "object",
+      "description": "An EGV-013 cross-catalogue reference block. Exactly the five keys the standard requires, plus the resolution fields this repository adds to record how an unpublished target is rooted until its contribution lands. The upstream five keys are catalog, pinned_version, entity_id, lifecycle_status and role; the resolution fields are this repository's own and carry no upstream meaning.",
+      "properties": {
+        "catalog": {
+          "type": "string",
+          "pattern": "^urn:opendea:catalog:[a-z0-9-]+$",
+          "description": "The catalogue identity from the upstream portfolio register. A repository slug is not a catalogue identity."
+        },
+        "pinned_version": {
+          "type": "string",
+          "description": "The declared release or immutable revision of the owning catalogue at the reference baseline."
+        },
+        "entity_id": {
+          "type": "string",
+          "description": "The canonical identifier of the referenced entity."
+        },
+        "lifecycle_status": {
+          "type": "string",
+          "description": "The target's authoritative lifecycle state at the pinned baseline."
+        },
+        "role": {
+          "type": "string",
+          "description": "The governed semantic purpose, from the EGV-013 controlled vocabulary."
+        },
+        "resolution": {
+          "enum": [
+            "published",
+            "published-substitute",
+            "unpublished"
+          ],
+          "description": "'published' when the owning catalogue has published the referenced entity. 'published-substitute' when it has not and the reference is rooted in a published record until a raised contribution lands. 'unpublished' when the owning catalogue publishes no records at all, so no entity_id can be named honestly."
+        },
+        "published_substitute": {
+          "type": "string",
+          "description": "The published entity the reference is rooted in, when resolution is 'published-substitute'."
+        },
+        "contribution_ref": {
+          "type": "string",
+          "description": "The contribution asking the owning catalogue to admit the referenced entity."
+        },
+        "claims_entity_id": {
+          "type": "string",
+          "description": "The entity the record actually holds. Equal to entity_id in the ordinary case. Kept separate so that a substitution cannot pass unnoticed."
+        }
+      },
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "catalog",
+            "pinned_version",
+            "entity_id",
+            "lifecycle_status",
+            "role"
+          ]
+        },
+        {
+          "type": "object",
+          "required": [
+            "resolution",
+            "catalogue",
+            "published_count"
+          ],
+          "properties": {
+            "resolution": {
+              "const": "unpublished"
+            }
+          }
+        }
+      ]
+    },
+    "agent_skills_catalog_ref": {
+      "type": "object",
+      "description": "An EGV-013 cross-catalogue reference block. Exactly the five keys the standard requires, plus the resolution fields this repository adds to record how an unpublished target is rooted until its contribution lands. The upstream five keys are catalog, pinned_version, entity_id, lifecycle_status and role; the resolution fields are this repository's own and carry no upstream meaning.",
+      "properties": {
+        "catalog": {
+          "type": "string",
+          "pattern": "^urn:opendea:catalog:[a-z0-9-]+$",
+          "description": "The catalogue identity from the upstream portfolio register. A repository slug is not a catalogue identity."
+        },
+        "pinned_version": {
+          "type": "string",
+          "description": "The declared release or immutable revision of the owning catalogue at the reference baseline."
+        },
+        "entity_id": {
+          "type": "string",
+          "description": "The canonical identifier of the referenced entity."
+        },
+        "lifecycle_status": {
+          "type": "string",
+          "description": "The target's authoritative lifecycle state at the pinned baseline."
+        },
+        "role": {
+          "type": "string",
+          "description": "The governed semantic purpose, from the EGV-013 controlled vocabulary."
+        },
+        "resolution": {
+          "enum": [
+            "published",
+            "published-substitute",
+            "unpublished"
+          ],
+          "description": "'published' when the owning catalogue has published the referenced entity. 'published-substitute' when it has not and the reference is rooted in a published record until a raised contribution lands. 'unpublished' when the owning catalogue publishes no records at all, so no entity_id can be named honestly."
+        },
+        "published_substitute": {
+          "type": "string",
+          "description": "The published entity the reference is rooted in, when resolution is 'published-substitute'."
+        },
+        "contribution_ref": {
+          "type": "string",
+          "description": "The contribution asking the owning catalogue to admit the referenced entity."
+        },
+        "claims_entity_id": {
+          "type": "string",
+          "description": "The entity the record actually holds. Equal to entity_id in the ordinary case. Kept separate so that a substitution cannot pass unnoticed."
+        }
+      },
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "catalog",
+            "pinned_version",
+            "entity_id",
+            "lifecycle_status",
+            "role"
+          ]
+        },
+        {
+          "type": "object",
+          "required": [
+            "resolution",
+            "catalogue",
+            "published_count"
+          ],
+          "properties": {
+            "resolution": {
+              "const": "unpublished"
+            }
+          }
+        }
+      ]
+    },
+    "escalation_target_catalog_ref": {
+      "type": "object",
+      "description": "An EGV-013 cross-catalogue reference block. Exactly the five keys the standard requires, plus the resolution fields this repository adds to record how an unpublished target is rooted until its contribution lands. The upstream five keys are catalog, pinned_version, entity_id, lifecycle_status and role; the resolution fields are this repository's own and carry no upstream meaning.",
+      "properties": {
+        "catalog": {
+          "type": "string",
+          "pattern": "^urn:opendea:catalog:[a-z0-9-]+$",
+          "description": "The catalogue identity from the upstream portfolio register. A repository slug is not a catalogue identity."
+        },
+        "pinned_version": {
+          "type": "string",
+          "description": "The declared release or immutable revision of the owning catalogue at the reference baseline."
+        },
+        "entity_id": {
+          "type": "string",
+          "description": "The canonical identifier of the referenced entity."
+        },
+        "lifecycle_status": {
+          "type": "string",
+          "description": "The target's authoritative lifecycle state at the pinned baseline."
+        },
+        "role": {
+          "type": "string",
+          "description": "The governed semantic purpose, from the EGV-013 controlled vocabulary."
+        },
+        "resolution": {
+          "enum": [
+            "published",
+            "published-substitute",
+            "unpublished"
+          ],
+          "description": "'published' when the owning catalogue has published the referenced entity. 'published-substitute' when it has not and the reference is rooted in a published record until a raised contribution lands. 'unpublished' when the owning catalogue publishes no records at all, so no entity_id can be named honestly."
+        },
+        "published_substitute": {
+          "type": "string",
+          "description": "The published entity the reference is rooted in, when resolution is 'published-substitute'."
+        },
+        "contribution_ref": {
+          "type": "string",
+          "description": "The contribution asking the owning catalogue to admit the referenced entity."
+        },
+        "claims_entity_id": {
+          "type": "string",
+          "description": "The entity the record actually holds. Equal to entity_id in the ordinary case. Kept separate so that a substitution cannot pass unnoticed."
+        }
+      },
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "catalog",
+            "pinned_version",
+            "entity_id",
+            "lifecycle_status",
+            "role"
+          ]
+        },
+        {
+          "type": "object",
+          "required": [
+            "resolution",
+            "catalogue",
+            "published_count"
+          ],
+          "properties": {
+            "resolution": {
+              "const": "unpublished"
+            }
+          }
+        }
+      ]
+    },
+    "accountable_human_catalog_ref": {
+      "type": "object",
+      "description": "An EGV-013 cross-catalogue reference block. Exactly the five keys the standard requires, plus the resolution fields this repository adds to record how an unpublished target is rooted until its contribution lands. The upstream five keys are catalog, pinned_version, entity_id, lifecycle_status and role; the resolution fields are this repository's own and carry no upstream meaning.",
+      "properties": {
+        "catalog": {
+          "type": "string",
+          "pattern": "^urn:opendea:catalog:[a-z0-9-]+$",
+          "description": "The catalogue identity from the upstream portfolio register. A repository slug is not a catalogue identity."
+        },
+        "pinned_version": {
+          "type": "string",
+          "description": "The declared release or immutable revision of the owning catalogue at the reference baseline."
+        },
+        "entity_id": {
+          "type": "string",
+          "description": "The canonical identifier of the referenced entity."
+        },
+        "lifecycle_status": {
+          "type": "string",
+          "description": "The target's authoritative lifecycle state at the pinned baseline."
+        },
+        "role": {
+          "type": "string",
+          "description": "The governed semantic purpose, from the EGV-013 controlled vocabulary."
+        },
+        "resolution": {
+          "enum": [
+            "published",
+            "published-substitute",
+            "unpublished"
+          ],
+          "description": "'published' when the owning catalogue has published the referenced entity. 'published-substitute' when it has not and the reference is rooted in a published record until a raised contribution lands. 'unpublished' when the owning catalogue publishes no records at all, so no entity_id can be named honestly."
+        },
+        "published_substitute": {
+          "type": "string",
+          "description": "The published entity the reference is rooted in, when resolution is 'published-substitute'."
+        },
+        "contribution_ref": {
+          "type": "string",
+          "description": "The contribution asking the owning catalogue to admit the referenced entity."
+        },
+        "claims_entity_id": {
+          "type": "string",
+          "description": "The entity the record actually holds. Equal to entity_id in the ordinary case. Kept separate so that a substitution cannot pass unnoticed."
+        }
+      },
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "catalog",
+            "pinned_version",
+            "entity_id",
+            "lifecycle_status",
+            "role"
+          ]
+        },
+        {
+          "type": "object",
+          "required": [
+            "resolution",
+            "catalogue",
+            "published_count"
+          ],
+          "properties": {
+            "resolution": {
+              "const": "unpublished"
+            }
+          }
+        }
+      ]
+    },
+    "organizational_unit_catalog_ref": {
+      "type": "object",
+      "description": "An EGV-013 cross-catalogue reference block. Exactly the five keys the standard requires, plus the resolution fields this repository adds to record how an unpublished target is rooted until its contribution lands. The upstream five keys are catalog, pinned_version, entity_id, lifecycle_status and role; the resolution fields are this repository's own and carry no upstream meaning.",
+      "properties": {
+        "catalog": {
+          "type": "string",
+          "pattern": "^urn:opendea:catalog:[a-z0-9-]+$",
+          "description": "The catalogue identity from the upstream portfolio register. A repository slug is not a catalogue identity."
+        },
+        "pinned_version": {
+          "type": "string",
+          "description": "The declared release or immutable revision of the owning catalogue at the reference baseline."
+        },
+        "entity_id": {
+          "type": "string",
+          "description": "The canonical identifier of the referenced entity."
+        },
+        "lifecycle_status": {
+          "type": "string",
+          "description": "The target's authoritative lifecycle state at the pinned baseline."
+        },
+        "role": {
+          "type": "string",
+          "description": "The governed semantic purpose, from the EGV-013 controlled vocabulary."
+        },
+        "resolution": {
+          "enum": [
+            "published",
+            "published-substitute",
+            "unpublished"
+          ],
+          "description": "'published' when the owning catalogue has published the referenced entity. 'published-substitute' when it has not and the reference is rooted in a published record until a raised contribution lands. 'unpublished' when the owning catalogue publishes no records at all, so no entity_id can be named honestly."
+        },
+        "published_substitute": {
+          "type": "string",
+          "description": "The published entity the reference is rooted in, when resolution is 'published-substitute'."
+        },
+        "contribution_ref": {
+          "type": "string",
+          "description": "The contribution asking the owning catalogue to admit the referenced entity."
+        },
+        "claims_entity_id": {
+          "type": "string",
+          "description": "The entity the record actually holds. Equal to entity_id in the ordinary case. Kept separate so that a substitution cannot pass unnoticed."
+        }
+      },
+      "oneOf": [
+        {
+          "type": "object",
+          "required": [
+            "catalog",
+            "pinned_version",
+            "entity_id",
+            "lifecycle_status",
+            "role"
+          ]
+        },
+        {
+          "type": "object",
+          "required": [
+            "resolution",
+            "catalogue",
+            "published_count"
+          ],
+          "properties": {
+            "resolution": {
+              "const": "unpublished"
+            }
+          }
+        }
+      ]
     }
   }
 }

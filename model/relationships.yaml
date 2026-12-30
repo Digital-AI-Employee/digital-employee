@@ -14,6 +14,21 @@
 #      end, or it is recorded under `derived_paths` as a two-hop path.
 #   4. `de:DigitalEmployee` carries the ancestry dea:Agent then dea:Actor, so it
 #      is admitted wherever an Actor or an Agent is admitted.
+#   5. Every reference to an entity owned by another upstream catalogue carries
+#      an EGV-013 `catalog_ref` block with exactly the five keys the standard
+#      requires: catalog, pinned_version, entity_id, lifecycle_status, role.
+#      The `catalog` value is a urn:opendea:catalog:* identity mapped through
+#      the upstream portfolio register, never a repository slug. The block is
+#      checked by scripts/check_catalog_refs.py.
+#
+# EGV-013 sec 2.2 governs which references may carry a block. A reference to a
+# catalogue-owned entity carries one. A reference to an entity that NO upstream
+# catalogue owns (dea:Authority, dea:Policy, dea:HumanOversight, dea:Decision,
+# dea:Memory, dea:Agent, dea:AgentSkill, dea:AgentProfile) does not: there is no
+# owning catalogue to name, no pinned revision to resolve against, and no
+# lifecycle state to assert. Those relationships bind to the upstream metamodel
+# itself and are governed by the pin in upstream-pin.yaml. They carry no
+# catalog_ref and that absence is deliberate, not an omission.
 #
 # The v0.1.0 table in this repository asserted nine relations under locally
 # minted ids. Six were direction-inverted or named differently from upstream,
@@ -31,7 +46,13 @@ relationships:
   upstream_relationship: dea:responsible-for
   source: de:DigitalEmployee
   target: dea:Role
-  catalog: technehub-labs/dea-catalog-roles
+  catalog: urn:opendea:catalog:roles
+  catalog_ref:
+    catalog: urn:opendea:catalog:roles
+    pinned_version: e4c56e867526423ff949a375b53b37e3ff1be850
+    entity_id: roles:role-it-service-management-analyst
+    lifecycle_status: active
+    role: model
   definition: >-
     The organizational role the instance is deployed into, and whose required
     skills and responsibilities it carries (Appendix A).
@@ -47,7 +68,13 @@ relationships:
   upstream_relationship: dea:performs
   source: de:DigitalEmployee
   target: dea:BusinessProcess
-  catalog: technehub-labs/dea-catalog-business-processes
+  catalog: urn:opendea:catalog:business-processes
+  catalog_ref:
+    catalog: urn:opendea:catalog:business-processes
+    pinned_version: 3fdddb8c151fa0b1c1d15d08fd06b5c9359e71c0
+    entity_id: processes:process-ao-activate-jqxtqn
+    lifecycle_status: candidate
+    role: process
   definition: A business process the instance executes or augments.
 
 - id: de:supports-capability
@@ -55,7 +82,13 @@ relationships:
   upstream_relationship: dea:supports
   source: de:DigitalEmployee
   target: dea:BusinessCapability
-  catalog: technehub-labs/dea-catalog-business-capabilities
+  catalog: urn:opendea:catalog:business-capabilities
+  catalog_ref:
+    catalog: urn:opendea:catalog:business-capabilities
+    pinned_version: 079b5a1a2b5cb9b02b9c6e203e1d500cf2243478
+    entity_id: capabilities:capability-customer-management-f3n8wb
+    lifecycle_status: active
+    role: capability
   definition: A business capability the instance's work supports.
 
 - id: de:uses-digital-identity
@@ -63,7 +96,13 @@ relationships:
   upstream_relationship: dea:uses
   source: de:DigitalEmployee
   target: dea:DigitalIdentity
-  catalog: technehub-labs/dea-catalog-digital-identities
+  # No catalog_ref block. EGV-013 sec 2.2 requires the referenced entity to
+  # exist in the pinned catalogue revision. The upstream digital identity
+  # catalogue publishes zero entity records, so there is no entity_id that
+  # could be named honestly. The binding to the upstream metamodel entity
+  # stands; the instance-level reference awaits the catalogue's first record.
+  catalog: urn:opendea:catalog:digital-identities
+  catalog_population: 0
   definition: >-
     The governed Digital Employee identity through which the instance acts
     (Table 2.2, identity and access management).
@@ -73,7 +112,10 @@ relationships:
   upstream_relationship: dea:has-skill
   source: de:DigitalEmployee
   target: dea:AgentSkill
-  catalog: technehub-labs/dea-catalog-skills
+  # No catalog_ref block: no upstream catalogue owns dea:AgentSkill. The
+  # skills catalogue publishes dea:Skill records, which is the entity the
+  # derived path de:requires-skill reaches through the role.
+  catalog: urn:opendea:catalog:skills
   definition: >-
     A reusable competency the instance is competent to invoke. An AgentSkill is
     a competence of the agent, which is distinct from a BusinessCapability,
@@ -110,6 +152,12 @@ relationships:
   upstream_relationship: dea:escalates-to
   source: de:DigitalEmployee
   target: dea:Actor
+  catalog_ref:
+    catalog: urn:opendea:catalog:actors
+    pinned_version: 357bfb5a7b0fedfb909834e8df8f4cf9dd530964
+    entity_id: actors:actor-citizen-services-operations-manager
+    lifecycle_status: active
+    role: model
   definition: >-
     The actor to whom the instance escalates when authority, confidence or
     policy boundaries are exceeded. The paper's escalation matrix (section
@@ -140,7 +188,12 @@ reverse_relationships:
   upstream_relationship: dea:accountable-for
   source: dea:Actor
   target: de:DigitalEmployee
-  catalog: technehub-labs/dea-catalog-actors
+  catalog_ref:
+    catalog: urn:opendea:catalog:actors
+    pinned_version: 357bfb5a7b0fedfb909834e8df8f4cf9dd530964
+    entity_id: actors:actor-citizen-services-operations-manager
+    lifecycle_status: active
+    role: model
   definition: >-
     The named human manager accountable for the instance (charter, Appendix B).
     The upstream relation runs from the accountable actor to the agent, so the
@@ -160,7 +213,10 @@ reverse_relationships:
   upstream_relationship: dea:composes
   source: dea:OrganizationalUnit
   target: de:DigitalEmployee
-  catalog: technehub-labs/dea-catalog-organizational-units
+  # No catalog_ref block: the upstream organizational unit catalogue publishes
+  # zero entity records, so no entity_id could be named honestly.
+  catalog: urn:opendea:catalog:organizational-units
+  catalog_population: 0
   definition: >-
     The organizational unit the instance reports into. The upstream relation
     runs from the organizational unit to the actor it comprises.
@@ -174,6 +230,12 @@ derived_paths:
   name: requires
   from: de:DigitalEmployee
   to: dea:Skill
+  catalog_ref:
+    catalog: urn:opendea:catalog:skills
+    pinned_version: c8e66ce75f9e6e63fe0eaef563456aea595f2f4a
+    entity_id: skills:skill-5g-core-network-operations
+    lifecycle_status: active
+    role: skill
   hops:
   - source: de:DigitalEmployee
     target: dea:Role
@@ -192,6 +254,12 @@ derived_paths:
   name: measured-by
   from: de:DigitalEmployee
   to: dea:PerformanceMetric
+  catalog_ref:
+    catalog: urn:opendea:catalog:metrics
+    pinned_version: 998808e4f2e614a28c907c88c383abc40e226476
+    entity_id: dea:metric-3-d-secure-pass-rate
+    lifecycle_status: admitted
+    role: model
   hops:
   - source: de:DigitalEmployee
     target: dea:BusinessCapability
@@ -210,6 +278,12 @@ derived_paths:
   name: serves
   from: de:DigitalEmployee
   to: dea:Stakeholder
+  catalog_ref:
+    catalog: urn:opendea:catalog:stakeholders
+    pinned_version: 52ea27bb9bdf654411b612bb4c7b26a307232273
+    entity_id: stakeholders:stakeholder-data-protection-coordination-authority-rj5pwj
+    lifecycle_status: active
+    role: model
   hops:
   - source: de:DigitalEmployee
     target: dea:BusinessProcess

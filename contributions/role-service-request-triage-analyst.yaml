@@ -1,0 +1,144 @@
+# Candidate contribution to an upstream catalogue, raised by the
+# Digital-AI-Employee organisation.
+#
+# WHAT THIS IS
+# When a Digital Employee record names a role, skill, capability, process or
+# other entity that the owning upstream catalogue does not yet publish, the
+# organisation does not substitute a nearby published record and move on. It
+# raises a candidate contribution: a request that the owning catalogue admit
+# the entity through its own evidence-led admission method.
+#
+# The Digital Employee catalogue in this organisation holds roles specific to
+# Digital Employees. Where such a role also expresses a responsibility that
+# recurs in the wider enterprise, it is proposed upstream for admission rather
+# than kept private, so that the upstream catalogue becomes the single
+# authority for the role's definition and this organisation references it.
+#
+# WHAT THIS IS NOT
+# This file does not create an upstream record. It records a request, the
+# evidence gathered for it, and the distinctness argument, in the shape the
+# owning catalogue's method expects. Admission remains entirely the owning
+# catalogue's decision, through its own change request and review.
+#
+# OWNING METHOD
+# technehub-labs/dea-catalog-roles:
+#   EVIDENCE.md sec 3   the E0-E5 evidence rating scale
+#   GOVERNANCE.md sec 1  canonical role admission requires an evidence trail
+#                        plus review
+#   change-requests/     the admission change request
+#   docs/distinctness-register.md  the recorded distinctness assessment
+#   ingestion/           the governed bulk-discovery source data
+#
+# RESOLUTION SEMANTICS
+# Until the owning catalogue admits the record, a Digital Employee that
+# embodies this role is rooted in the nearest PUBLISHED canonical role, with
+# this contribution recorded as the pending request. scripts/check_candidate_contributions.py
+# enforces that pairing: a record may only name an unpublished upstream entity
+# when a raised contribution exists for it, and a record rooted in a published
+# role must name the contribution that will supersede it.
+id: de:contribution-role-service-request-triage-analyst
+type: Contribution
+version: 1.0.0
+lifecycle_status: raised
+
+target:
+  catalogue: urn:opendea:catalog:roles
+  repository: technehub-labs/dea-catalog-roles
+  entity_id: roles:role-service-request-triage-analyst
+  entity_type: Role
+  proposed_name: Service Request Triage Analyst
+  intake_channel: issue
+  upstream_reference: https://github.com/technehub-labs/dea-catalog-roles/issues/50
+
+raised:
+  by: Digital-AI-Employee
+  date: '2026-12-30'
+  status: raised
+  # The owning catalogue admits nothing on a request. It researches and admits
+  # under its own method. These fields record what this organisation asked for,
+  # not what the owning catalogue has decided.
+  owner_decision: pending
+
+evidence:
+  # Rating scale is the owning catalogue's, from its EVIDENCE.md sec 3.
+  rating: E1
+  rating_meaning: Named in one source class; registered as candidate only.
+  source_classes:
+  - class: internal-baseline
+    description: >-
+      The source specification's Appendix A role taxonomy and the hybrid-team
+      worked example describe a triage-and-routing responsibility performed by
+      a Digital Employee in a customer-operations team.
+    stance: >-
+      Reality check; never sufficient alone. This rating does not advance on
+      this source alone.
+  outstanding:
+  - E2 recurrence across two independent source classes is not yet evidenced
+  - E3 enterprise-generality across three or more industries is not yet
+    evidenced
+  next_step: >-
+    Research the recurrence of triage-and-routing responsibility across
+    independent source classes and industries. The owning catalogue's research
+    method governs the evidence collection.
+
+distinctness_sweep:
+  status: preliminary
+  # Nearest published roles in the owning catalogue, by name. The owning
+  # catalogue's own sweep, on its own taxonomy, is authoritative; this is the
+  # demand side of that argument, not a substitute for it.
+  against:
+  - id: roles:role-it-service-management-analyst
+    relationship: adjacent
+    verdict: distinct
+    rationale: >-
+      IT Service Management Analyst is a domain-qualified analyst role
+      concerned with the operation of IT service management. Triage and
+      routing is a cross-domain intake responsibility: it classifies inbound
+      demand against published criteria and proposes routing. The objects
+      differ (service-management operation versus inbound demand
+      classification) and so do the evidence bases.
+  - id: roles:role-service-designer
+    relationship: adjacent
+    verdict: distinct
+    rationale: >-
+      Service Designer designs the service; triage classifies and routes
+      demand against an already-published service. Design is a change
+      activity, triage a steady-state one.
+  - id: roles:role-citizen-services-operations-manager
+    relationship: adjacent
+    verdict: distinct
+    rationale: >-
+      The operations manager holds the accountability for a service
+      operation; the triage analyst holds no accountability and escalates
+      rather than deciding. Deontic difference: obligation versus delegated
+      function with an escalation path.
+  - id: roles:role-it-service-management-operations-coordinator
+    relationship: adjacent
+    verdict: distinct
+    rationale: >-
+      The operations coordinator sequences and coordinates service work
+      across the operation; triage classifies and routes individual inbound
+      requests. Different unit of work and different decision authority.
+
+ecf_overlay_hypothesis:
+  primary:
+    domain: agency-organization
+    stage: operate
+  secondary:
+  - domain: product-and-value
+    stage: operate
+  rationale: >-
+    The role performs in the operate stage of the agency-and-organization
+    domain: it is a standing responsibility discharged through daily
+    classification and routing activity. The product-and-value secondary
+    reflects the demand being classified and routed to a fulfilment path.
+    The overlay is a hypothesis; the owning catalogue's allocation governs.
+
+why_it_matters_for_actors:
+  >-
+    The owning catalogue holds an admitted ai-agent Actor,
+    actors:actor-conformance-review-agent-svhhwu, whose role instantiation is
+    unresolved for want of a role record. This contribution is a further
+    instance of the same demand: a Digital Employee holding a triage
+    responsibility needs a role address that names the responsibility it
+    discharges, not an actor address that names the performer.
