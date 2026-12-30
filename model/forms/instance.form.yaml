@@ -7,7 +7,7 @@
 #
 # Relationship fields name canonical upstream OpenDEA relationship ids. The
 # binding table is model/relationships.yaml and the entity semantics are the
-# upstream metamodel at the release pinned in metamodel-pointer.yaml.
+# upstream metamodel at the release pinned in upstream-pin.yaml.
 id: de:form-instance
 name: Digital Employee Instance Registration
 version: 0.2.0

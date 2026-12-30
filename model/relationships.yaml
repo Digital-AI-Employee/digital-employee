@@ -1,7 +1,7 @@
 # OpenDEA relationship bindings - Digital Employee.
 #
 # Single source of truth for how a Digital Employee binds to the upstream
-# OpenDEA metamodel at the release pinned in metamodel-pointer.yaml
+# OpenDEA metamodel at the release pinned in upstream-pin.yaml
 # (technehub-labs/dea-metamodel, tag v1.0.0).
 #
 # Rules this table obeys, each checked mechanically by scripts/probe_conformance.py:

@@ -1,6 +1,6 @@
 # Metamodel Extension - Digital Employee (prefix: de)
 #
-# Aligns to the OpenDEA metamodel at the release pinned in metamodel-pointer.yaml
+# Aligns to the OpenDEA metamodel at the release pinned in upstream-pin.yaml
 # (technehub-labs/dea-metamodel, tag v1.0.0). Every relationship below binds a
 # CANONICAL upstream relationship id, in the canonical direction, with both ends
 # admitted by that upstream relationship's own source and target type lists.

@@ -30,15 +30,15 @@ jobs:
       - name: Install dependencies
         run: pip install pyyaml
       - name: Resolve the pinned upstream metamodel
-        # The pin is read from metamodel-pointer.yaml rather than repeated
+        # The pin is read from upstream-pin.yaml rather than repeated
         # here, so that a change to the pin cannot leave this job resolving a
         # different release from the one the repository claims.
         run: |
           set -euo pipefail
-          REPO=$(python3 -c "import yaml;print(yaml.safe_load(open('metamodel-pointer.yaml'))['metamodel']['repository'])")
-          TAG=$(python3 -c "import yaml;print(yaml.safe_load(open('metamodel-pointer.yaml'))['metamodel']['tag'])")
-          PATH_IN_REPO=$(python3 -c "import yaml;print(yaml.safe_load(open('metamodel-pointer.yaml'))['metamodel']['path'])")
-          SHA=$(python3 -c "import yaml;print(yaml.safe_load(open('metamodel-pointer.yaml'))['metamodel']['sha256'])")
+          REPO=$(python3 -c "import yaml;print(yaml.safe_load(open('upstream-pin.yaml'))['upstream']['repository'])")
+          TAG=$(python3 -c "import yaml;print(yaml.safe_load(open('upstream-pin.yaml'))['upstream']['tag'])")
+          PATH_IN_REPO=$(python3 -c "import yaml;print(yaml.safe_load(open('upstream-pin.yaml'))['upstream']['path'])")
+          SHA=$(python3 -c "import yaml;print(yaml.safe_load(open('upstream-pin.yaml'))['upstream']['sha256'])")
           # The upstream file is fetched through the GitHub contents API and
           # base64 decoded, which is the same byte sequence the raw endpoint
           # serves. Both the content checksum and the git blob id are checked,

@@ -33,7 +33,7 @@ The upstream tag list and tree were read directly.
 - The metamodel is pinned to the released tag `v1.0.0`, at commit
   `8da4ebf96f9855a1a1571952f225aaba36951183`, with the verified path
   `metamodel/dea-metamodel.yaml` and the file's sha256 recorded in
-  `metamodel-pointer.yaml`. A conformance run therefore resolves to the same
+  `upstream-pin.yaml`. A conformance run therefore resolves to the same
   bytes every time.
 - The compatibility range is held separately from the pin, as
   `compatibility.metamodel_version: "^1.0.0"`, so that the pin states what the
@@ -77,5 +77,5 @@ The upstream tag list and tree were read directly.
 - `gh api repos/technehub-labs/dea-metamodel/contents/VERSION?ref=v1.0.0`
 - Upstream `CHANGELOG.md`, sections "CR-MET-025" and "CR-MET-026", both under
   the `Unreleased` heading.
-- `metamodel-pointer.yaml` in this repository.
-
+- `upstream-pin.yaml` in this repository (the allocation projection
+  remains in `metamodel-pointer.yaml`).
