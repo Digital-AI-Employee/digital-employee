@@ -6,8 +6,8 @@ What this tool does, deterministically:
   1. Walks docs/specification/*.md in sorted order.
   2. Extracts every Markdown table with its caption, the heading it sits under,
      its source file and its line range.
-  3. Writes one record per table to catalog/derived/tables/<id>.yaml.
-  4. Writes a coverage report to catalog/derived/ingest-report.yaml stating
+  3. Writes one record per table to docs/derived/tables/<id>.yaml.
+  4. Writes a coverage report to docs/derived/ingest-report.yaml stating
      what was extracted and, by count, what was not.
   5. Emits entity instances for any table named in
      model/ingestion/table-mappings.yaml.
@@ -48,7 +48,7 @@ except ImportError:  # pragma: no cover
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SPEC_DIR = ROOT / "docs" / "specification"
-DERIVED = ROOT / "catalog" / "derived"
+DERIVED = ROOT / "docs" / "derived"
 TABLES_DIR = DERIVED / "tables"
 ENTITIES_DIR = DERIVED / "entities"
 REPORT_PATH = DERIVED / "ingest-report.yaml"
@@ -207,7 +207,7 @@ def build_outputs() -> tuple[dict[str, str], dict]:
                 "columns": table["columns"],
                 "rows": table["rows"],
             }
-            rel = f"catalog/derived/tables/{tid.replace(':', '-')}.yaml"
+            rel = f"docs/derived/tables/{tid.replace(':', '-')}.yaml"
             outputs[rel] = yaml.safe_dump(record, sort_keys=False, allow_unicode=True)
             report_tables.append({
                 "id": tid,
@@ -287,7 +287,7 @@ def emit_entities(mapping: dict, table_record: dict, outputs: dict[str, str]) ->
             },
             "attributes": {k: v for k, v in row.items() if k not in (id_column,)},
         }
-        rel = f"catalog/derived/entities/{entity_id.replace(':', '-')}.yaml"
+        rel = f"docs/derived/entities/{entity_id.replace(':', '-')}.yaml"
         outputs[rel] = yaml.safe_dump(entity, sort_keys=False, allow_unicode=True)
         emitted += 1
     return emitted
@@ -321,7 +321,7 @@ def selftest() -> int:
     import tempfile
 
     outputs, _ = build_outputs()
-    table_rel = next(r for r in sorted(outputs) if r.startswith("catalog/derived/tables/"))
+    table_rel = next(r for r in sorted(outputs) if r.startswith("docs/derived/tables/"))
     table = yaml.safe_load(outputs[table_rel])
     mapping = {
         "id": "selftest",

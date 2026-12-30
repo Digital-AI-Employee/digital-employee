@@ -71,7 +71,7 @@ executed negative test proving the gate fires.
   edge structure of Figure 6.0, and an explicit list of what the source does
   not settle.
 - `scripts/ingest_specification.py` (MA-A-001): deterministic extraction of
-  every specification table into `catalog/derived/tables/` with a coverage
+  every specification table into `docs/derived/tables/` with a coverage
   report. Prose is not read into entities; entity emission runs through
   `model/ingestion/table-mappings.yaml`, which ships with no active mappings.
 - `scripts/generate_requisition.py` (MA-A-003): the hybrid requisition

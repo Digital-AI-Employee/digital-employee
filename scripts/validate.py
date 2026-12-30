@@ -23,7 +23,7 @@ Checks, in order:
      of section 9.1, resolves every failure mode to a declared actor and
      liability type, keeps conditional and personal entries consistent with the
      source, and reproduces the edge structure of Figure 6.0.
- 14. The derived catalogue (catalog/derived) is current against the
+ 14. The derived catalogue (docs/derived) is current against the
      specification, and every derived table record is well formed and traces to
      a source file that exists.
  15. The worked hybrid requisition is current against its input and satisfies
@@ -150,9 +150,10 @@ def check_dna_test() -> None:
 
 
 def check_catalog_entities() -> None:
+    """Entity records hold the envelope the entity-system registry declares."""
     global checks_run
     required = ("id", "type", "name", "version", "lifecycle_status")
-    entities = list((ROOT / "catalog" / "entities").rglob("*.yaml"))
+    entities = list((ROOT / "entities").rglob("*.yaml"))
     if not entities:
         errors.append("catalog: no entity instances found")
     for path in entities:
@@ -164,6 +165,15 @@ def check_catalog_entities() -> None:
                 errors.append(f"{rel}: entity missing required field '{field}'")
         if data.get("id") and data["id"] not in path.name:
             errors.append(f"{rel}: entity id '{data.get('id')}' does not match file name")
+        metadata = data.get("metadata") or {}
+        for field in ("catalog", "metamodel_version", "entity_path"):
+            if field not in metadata:
+                errors.append(f"{rel}: metadata missing '{field}'")
+        if metadata.get("entity_path") and metadata["entity_path"] != str(rel):
+            errors.append(
+                f"{rel}: metadata.entity_path is {metadata['entity_path']!r}, "
+                f"expected {str(rel)!r}"
+            )
 
 
 def check_metrics() -> None:
@@ -566,9 +576,9 @@ def check_ingestion() -> None:
             if line and not line.startswith("FAILED:"):
                 errors.append(f"ingest: {line}")
 
-    tables_dir = ROOT / "catalog" / "derived" / "tables"
+    tables_dir = ROOT / "docs" / "derived" / "tables"
     if not tables_dir.is_dir():
-        errors.append("ingest: catalog/derived/tables is missing")
+        errors.append("ingest: docs/derived/tables is missing")
         return
     for path in sorted(tables_dir.glob("*.yaml")):
         checks_run += 1
@@ -591,9 +601,9 @@ def check_ingestion() -> None:
                 errors.append(f"ingest: {path.name} has a row whose keys differ from its columns")
                 break
 
-    report_path = ROOT / "catalog" / "derived" / "ingest-report.yaml"
+    report_path = ROOT / "docs" / "derived" / "ingest-report.yaml"
     if not report_path.is_file():
-        errors.append("ingest: catalog/derived/ingest-report.yaml is missing")
+        errors.append("ingest: docs/derived/ingest-report.yaml is missing")
         return
     checks_run += 1
     report = yaml.safe_load(report_path.read_text(encoding="utf-8"))
@@ -837,7 +847,7 @@ def check_role_taxonomy() -> None:
     """The role taxonomy holds the six Appendix A categories as local concepts."""
     global checks_run
     entities = []
-    for path in (ROOT / "catalog" / "entities").rglob("*.yaml"):
+    for path in (ROOT / "entities").rglob("*.yaml"):
         data = yaml.safe_load(path.read_text(encoding="utf-8"))
         if data.get("type") == "DigitalEmployeeRoleCategory":
             entities.append((path, data))
@@ -872,6 +882,7 @@ def check_cross_catalogue_references() -> None:
         ("scripts/check_catalog_refs.py", "catalog_ref blocks"),
         ("scripts/check_candidate_contributions.py", "candidate contributions"),
         ("scripts/check_licence_classes.py", "licence class assignment"),
+        ("scripts/check_repository_shape.py", "upstream repository shape"),
     ):
         checks_run += 1
         path = ROOT / script

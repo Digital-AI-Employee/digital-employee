@@ -1,7 +1,7 @@
 # Specification - Appendix A: Reference Digital Employee Role Taxonomy
 
 *Source paper, Appendix A. Materialized as entity instances in
-`catalog/entities/v1-alpha/`.*
+`entities/v1-alpha/`.*
 
 | Role category | Examples | Human interaction mode | Risk level |
 |---|---|---|---|

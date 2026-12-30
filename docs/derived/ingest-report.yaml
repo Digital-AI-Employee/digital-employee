@@ -1,0 +1,249 @@
+generated_by: scripts/ingest_specification.py
+version: 0.1.0
+scope:
+  extracted:
+  - markdown tables
+  - headings
+  - figure references
+  not_extracted:
+  - prose
+  - list items
+  - code blocks
+  statement: Prose is not read into entities. Turning a sentence into an entity or
+    a relationship requires interpretation, and this tool does not interpret. Prose
+    and list blocks are counted below and left in the specification.
+entity_emission:
+  mapping_file: model/ingestion/table-mappings.yaml
+  active_mappings: 0
+  entities_emitted: 0
+  statement: Entity instances are emitted only for tables named by an active mapping.
+    The mapping file ships with no active mappings; adding one is a change request.
+files:
+- path: docs/specification/specification-appendix-a-role-taxonomy.md
+  headings: 1
+  tables: 1
+  table_rows: 6
+  figure_references: 0
+  prose_blocks_not_extracted: 2
+  list_items_not_extracted: 0
+- path: docs/specification/specification-appendix-b-charter.md
+  headings: 1
+  tables: 0
+  table_rows: 0
+  figure_references: 0
+  prose_blocks_not_extracted: 10
+  list_items_not_extracted: 12
+- path: docs/specification/specification-appendix-c-business-case.md
+  headings: 1
+  tables: 0
+  table_rows: 0
+  figure_references: 0
+  prose_blocks_not_extracted: 10
+  list_items_not_extracted: 32
+- path: docs/specification/specification-appendix-d-kpi-dashboard.md
+  headings: 6
+  tables: 0
+  table_rows: 0
+  figure_references: 0
+  prose_blocks_not_extracted: 4
+  list_items_not_extracted: 24
+- path: docs/specification/specification-section-01-executive-summary.md
+  headings: 1
+  tables: 0
+  table_rows: 0
+  figure_references: 0
+  prose_blocks_not_extracted: 13
+  list_items_not_extracted: 0
+- path: docs/specification/specification-section-02-introduction.md
+  headings: 6
+  tables: 0
+  table_rows: 0
+  figure_references: 2
+  prose_blocks_not_extracted: 52
+  list_items_not_extracted: 8
+- path: docs/specification/specification-section-03-the-step-shift.md
+  headings: 3
+  tables: 0
+  table_rows: 0
+  figure_references: 2
+  prose_blocks_not_extracted: 35
+  list_items_not_extracted: 13
+- path: docs/specification/specification-section-04-defining-digital-employee.md
+  headings: 16
+  tables: 4
+  table_rows: 25
+  figure_references: 3
+  prose_blocks_not_extracted: 112
+  list_items_not_extracted: 21
+- path: docs/specification/specification-section-05-chro-playbook.md
+  headings: 8
+  tables: 1
+  table_rows: 3
+  figure_references: 1
+  prose_blocks_not_extracted: 33
+  list_items_not_extracted: 7
+- path: docs/specification/specification-section-06-how-digital-employees-operate.md
+  headings: 14
+  tables: 1
+  table_rows: 5
+  figure_references: 0
+  prose_blocks_not_extracted: 37
+  list_items_not_extracted: 0
+- path: docs/specification/specification-section-07-redefining-human-contribution.md
+  headings: 5
+  tables: 1
+  table_rows: 4
+  figure_references: 0
+  prose_blocks_not_extracted: 20
+  list_items_not_extracted: 3
+- path: docs/specification/specification-section-08-market-and-procurement.md
+  headings: 14
+  tables: 6
+  table_rows: 29
+  figure_references: 2
+  prose_blocks_not_extracted: 37
+  list_items_not_extracted: 0
+- path: docs/specification/specification-section-09-legal-and-social-guardrails.md
+  headings: 4
+  tables: 0
+  table_rows: 0
+  figure_references: 2
+  prose_blocks_not_extracted: 14
+  list_items_not_extracted: 3
+- path: docs/specification/specification-section-10-call-to-action.md
+  headings: 4
+  tables: 0
+  table_rows: 0
+  figure_references: 0
+  prose_blocks_not_extracted: 13
+  list_items_not_extracted: 9
+- path: docs/specification/specification-section-11-recommendations.md
+  headings: 5
+  tables: 0
+  table_rows: 0
+  figure_references: 0
+  prose_blocks_not_extracted: 2
+  list_items_not_extracted: 13
+- path: docs/specification/specification-section-12-conclusion.md
+  headings: 4
+  tables: 2
+  table_rows: 28
+  figure_references: 0
+  prose_blocks_not_extracted: 10
+  list_items_not_extracted: 4
+- path: docs/specification/specification-section-13-administrative-appendix.md
+  headings: 5
+  tables: 1
+  table_rows: 1
+  figure_references: 0
+  prose_blocks_not_extracted: 4
+  list_items_not_extracted: 0
+tables:
+- id: de:derived-appendix-a-role-taxonomy-table-1
+  file: docs/derived/tables/de-derived-appendix-a-role-taxonomy-table-1.yaml
+  source_file: docs/specification/specification-appendix-a-role-taxonomy.md
+  caption: 'Specification - Appendix A: Reference Digital Employee Role Taxonomy'
+  columns: 4
+  rows: 6
+- id: de:derived-section-04-defining-digital-employee-table-1
+  file: docs/derived/tables/de-derived-section-04-defining-digital-employee-table-1.yaml
+  source_file: docs/specification/specification-section-04-defining-digital-employee.md
+  caption: 4.1.3 Table 2.1 - The DNA test (six hallmarks as inclusion criteria)
+  columns: 9
+  rows: 7
+- id: de:derived-section-04-defining-digital-employee-table-2
+  file: docs/derived/tables/de-derived-section-04-defining-digital-employee-table-2.yaml
+  source_file: docs/specification/specification-section-04-defining-digital-employee.md
+  caption: 4.1.5 Table 2.0 - The spectrum of key terms
+  columns: 3
+  rows: 6
+- id: de:derived-table-2-2
+  file: docs/derived/tables/de-derived-table-2-2.yaml
+  source_file: docs/specification/specification-section-04-defining-digital-employee.md
+  caption: Table 2.2 - Key features inherited by the Digital Employee
+  columns: 4
+  rows: 8
+- id: de:derived-table-2-3
+  file: docs/derived/tables/de-derived-table-2-3.yaml
+  source_file: docs/specification/specification-section-04-defining-digital-employee.md
+  caption: Table 2.3 - Dimensions of delayed adoption
+  columns: 3
+  rows: 4
+- id: de:derived-table-3
+  file: docs/derived/tables/de-derived-table-3.yaml
+  source_file: docs/specification/specification-section-05-chro-playbook.md
+  caption: Table 3 - Capacity modeling
+  columns: 4
+  rows: 3
+- id: de:derived-table-4
+  file: docs/derived/tables/de-derived-table-4.yaml
+  source_file: docs/specification/specification-section-06-how-digital-employees-operate.md
+  caption: Table 4 - Grunt work transfer model
+  columns: 4
+  rows: 5
+- id: de:derived-table-5-0
+  file: docs/derived/tables/de-derived-table-5-0.yaml
+  source_file: docs/specification/specification-section-07-redefining-human-contribution.md
+  caption: Table 5.0 - Work routing / work scheduling
+  columns: 4
+  rows: 4
+- id: de:derived-table-6-0
+  file: docs/derived/tables/de-derived-table-6-0.yaml
+  source_file: docs/specification/specification-section-08-market-and-procurement.md
+  caption: Table 6.0 - DECU components
+  columns: 3
+  rows: 4
+- id: de:derived-table-6-1
+  file: docs/derived/tables/de-derived-table-6-1.yaml
+  source_file: docs/specification/specification-section-08-market-and-procurement.md
+  caption: Table 6.1 - OQ dimensions
+  columns: 3
+  rows: 5
+- id: de:derived-table-6-2
+  file: docs/derived/tables/de-derived-table-6-2.yaml
+  source_file: docs/specification/specification-section-08-market-and-procurement.md
+  caption: Table 6.2 - Capacity mix variation sample
+  columns: 3
+  rows: 5
+- id: de:derived-table-6-3
+  file: docs/derived/tables/de-derived-table-6-3.yaml
+  source_file: docs/specification/specification-section-08-market-and-procurement.md
+  caption: Table 6.3 - Workforce scaling mechanisms
+  columns: 4
+  rows: 4
+- id: de:derived-table-6-4
+  file: docs/derived/tables/de-derived-table-6-4.yaml
+  source_file: docs/specification/specification-section-08-market-and-procurement.md
+  caption: Table 6.4 - Workforce investment shift
+  columns: 3
+  rows: 5
+- id: de:derived-table-6-5
+  file: docs/derived/tables/de-derived-table-6-5.yaml
+  source_file: docs/specification/specification-section-08-market-and-procurement.md
+  caption: Table 6.5 - From recruitment to procurement
+  columns: 3
+  rows: 6
+- id: de:derived-section-12-conclusion-table-1
+  file: docs/derived/tables/de-derived-section-12-conclusion-table-1.yaml
+  source_file: docs/specification/specification-section-12-conclusion.md
+  caption: 12.2.1 Abbreviations and acronyms
+  columns: 2
+  rows: 16
+- id: de:derived-section-12-conclusion-table-2
+  file: docs/derived/tables/de-derived-section-12-conclusion-table-2.yaml
+  source_file: docs/specification/specification-section-12-conclusion.md
+  caption: 12.2.2 References
+  columns: 3
+  rows: 12
+- id: de:derived-section-13-administrative-appendix-table-1
+  file: docs/derived/tables/de-derived-section-13-administrative-appendix-table-1.yaml
+  source_file: docs/specification/specification-section-13-administrative-appendix.md
+  caption: 13.1.1 Version history
+  columns: 4
+  rows: 1
+totals:
+  files: 17
+  tables: 17
+  table_rows: 101
+  prose_blocks_not_extracted: 408
+  list_items_not_extracted: 149

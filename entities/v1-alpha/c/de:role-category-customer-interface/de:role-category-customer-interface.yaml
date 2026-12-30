@@ -1,7 +1,7 @@
-id: de:role-category-information-worker
+id: de:role-category-customer-interface
 type: DigitalEmployeeRoleCategory
-name: Information Worker
-description: Research assistant, data analyst, report generator.
+name: Customer Interface
+description: Tier-1 support, FAQ bot, appointment setter.
 version: 0.1.0
 lifecycle_status: active
 tags:
@@ -12,12 +12,20 @@ metadata:
   catalog: Digital-AI-Employee/digital-employee
   metamodel_version: v1.0.0
   source: docs/specification/specification-appendix-a-role-taxonomy.md
-  example_roles: Research assistant, data analyst, report generator.
-  human_interaction_mode: Analyze -> Assist -> Augment
-  risk_level: Low-Medium
+  example_roles: Tier-1 support, FAQ bot, appointment setter.
+  human_interaction_mode: Augment (with human escalation)
+  risk_level: Medium-High
   classification: local-concept-type
   upstream_role_mapping: unverified
   upstream_role_mapping_note: The source's Appendix A gives role CATEGORIES, not enterprise role records.
     These are not asserted as upstream dea:Role instances and no upstream role mapping is claimed. See
     docs/decisions/ADR-DE-003.md.
+  entity_path: entities/v1-alpha/c/de:role-category-customer-interface/de:role-category-customer-interface.yaml
 relationships: []
+ecf:
+  primary:
+    domain: agency-organization
+    stage: operate
+  secondary:
+  - domain: governance-existence
+    stage: oversee

@@ -1,0 +1,49 @@
+catalog:
+  abbreviation: DE
+  entity_id: dea:entity-digital-employee
+  metamodel_version: v1.0.0
+  repo: Digital-AI-Employee/digital-employee
+  status: active
+  description: 'The Digital Employee concept: a specialisation of the upstream ai-agent actor type, carrying
+    the deontic dimension of employment. This catalogue holds the concept''s own records. It extends OpenDEA
+    rather than duplicating it; the upstream catalogues remain the authority for their own entity classes.'
+  counts:
+    entities: 6
+    canonical: 6
+  cross_cutting:
+    entities: entities/
+    schemas: schemas/
+    validators: scripts/
+    change_requests: change-requests/
+    contributions_queue: contributions/
+  entities:
+  - id: de:role-category-creative-partner
+    path: entities/v1-alpha/c/de:role-category-creative-partner/de:role-category-creative-partner.yaml
+    lifecycle_status: active
+    version: 0.1.0
+    last_modified: '2026-12-30'
+  - id: de:role-category-customer-interface
+    path: entities/v1-alpha/c/de:role-category-customer-interface/de:role-category-customer-interface.yaml
+    lifecycle_status: active
+    version: 0.1.0
+    last_modified: '2026-12-30'
+  - id: de:role-category-decision-support
+    path: entities/v1-alpha/d/de:role-category-decision-support/de:role-category-decision-support.yaml
+    lifecycle_status: active
+    version: 0.1.0
+    last_modified: '2026-12-30'
+  - id: de:role-category-information-worker
+    path: entities/v1-alpha/i/de:role-category-information-worker/de:role-category-information-worker.yaml
+    lifecycle_status: active
+    version: 0.1.0
+    last_modified: '2026-12-30'
+  - id: de:role-category-knowledge-specialist
+    path: entities/v1-alpha/k/de:role-category-knowledge-specialist/de:role-category-knowledge-specialist.yaml
+    lifecycle_status: active
+    version: 0.1.0
+    last_modified: '2026-12-30'
+  - id: de:role-category-process-coordinator
+    path: entities/v1-alpha/p/de:role-category-process-coordinator/de:role-category-process-coordinator.yaml
+    lifecycle_status: active
+    version: 0.1.0
+    last_modified: '2026-12-30'

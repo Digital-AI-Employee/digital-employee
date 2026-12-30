@@ -1,7 +1,7 @@
-id: de:role-category-knowledge-specialist
+id: de:role-category-information-worker
 type: DigitalEmployeeRoleCategory
-name: Knowledge Specialist
-description: Legal research, medical literature review, technical documentation.
+name: Information Worker
+description: Research assistant, data analyst, report generator.
 version: 0.1.0
 lifecycle_status: active
 tags:
@@ -12,12 +12,20 @@ metadata:
   catalog: Digital-AI-Employee/digital-employee
   metamodel_version: v1.0.0
   source: docs/specification/specification-appendix-a-role-taxonomy.md
-  example_roles: Legal research, medical literature review, technical documentation.
-  human_interaction_mode: augmented -> Assist
-  risk_level: High
+  example_roles: Research assistant, data analyst, report generator.
+  human_interaction_mode: Analyze -> Assist -> Augment
+  risk_level: Low-Medium
   classification: local-concept-type
   upstream_role_mapping: unverified
   upstream_role_mapping_note: The source's Appendix A gives role CATEGORIES, not enterprise role records.
     These are not asserted as upstream dea:Role instances and no upstream role mapping is claimed. See
     docs/decisions/ADR-DE-003.md.
+  entity_path: entities/v1-alpha/i/de:role-category-information-worker/de:role-category-information-worker.yaml
 relationships: []
+ecf:
+  primary:
+    domain: agency-organization
+    stage: operate
+  secondary:
+  - domain: governance-existence
+    stage: oversee

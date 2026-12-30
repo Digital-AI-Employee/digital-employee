@@ -150,7 +150,7 @@ model/metrics.yaml                     DECU, HPI and OQ definitions as data
 model/schemas/                         JSON Schema for Digital Employee instances
 model/forms/                           Instance, charter, business case, KPI dashboard
 profiles/digital-employee/             The local profile over the upstream agentic profile
-catalog/entities/v1-alpha/             Appendix A role categories as entity instances
+entities/v1-alpha/                     Appendix A role categories as entity instances
 research/                              The open research programme (non-normative)
 examples/                              Worked examples (non-normative)
 templates/                             Charter, business case, KPI dashboard templates

@@ -1,0 +1,186 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Digital-AI-Employee/digital-employee/schemas/entity.schema.json",
+  "title": "Digital Employee catalogue entity record",
+  "description": "The envelope of a record in this catalogue. The metamodel owns the entity semantics; this schema governs the local record shape. Reconciled against dea-metamodel at the pinned release; never a redefinition of it.",
+  "type": "object",
+  "required": [
+    "id",
+    "type",
+    "name",
+    "description",
+    "version",
+    "lifecycle_status",
+    "metadata"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "pattern": "^de:[a-z0-9-]+$",
+      "description": "The record identity. The de: namespace is this organisation's own."
+    },
+    "type": {
+      "type": "string",
+      "description": "The record type."
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "lifecycle_status": {
+      "enum": [
+        "proposed",
+        "planned",
+        "scaffold",
+        "active",
+        "deprecated",
+        "retired"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "ecf": {
+      "type": "object",
+      "description": "The Enterprise Coordinate Frame position of the record.",
+      "required": [
+        "primary"
+      ],
+      "properties": {
+        "primary": {
+          "type": "object",
+          "required": [
+            "domain",
+            "stage"
+          ],
+          "properties": {
+            "domain": {
+              "type": "string"
+            },
+            "stage": {
+              "type": "string"
+            }
+          }
+        },
+        "secondary": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "domain",
+              "stage"
+            ],
+            "properties": {
+              "domain": {
+                "type": "string"
+              },
+              "stage": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "relationships": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "source_id",
+          "target_id",
+          "relationship_type",
+          "direction",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "source_id": {
+            "type": "string"
+          },
+          "target_id": {
+            "type": "string"
+          },
+          "relationship_type": {
+            "type": "string"
+          },
+          "direction": {
+            "enum": [
+              "outbound",
+              "inbound"
+            ]
+          },
+          "status": {
+            "enum": [
+              "proposed",
+              "verified",
+              "unverified",
+              "rejected"
+            ]
+          },
+          "rationale": {
+            "type": "string"
+          },
+          "provenance": {
+            "type": "object"
+          },
+          "catalog_ref": {
+            "type": "object"
+          }
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "required": [
+        "catalog",
+        "metamodel_version",
+        "entity_path"
+      ],
+      "properties": {
+        "catalog": {
+          "type": "string"
+        },
+        "metamodel_version": {
+          "type": "string"
+        },
+        "entity_path": {
+          "type": "string"
+        },
+        "evidence_rating": {
+          "enum": [
+            "E0",
+            "E1",
+            "E2",
+            "E3",
+            "E4",
+            "E5"
+          ]
+        },
+        "evidence_ladder": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "source": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
