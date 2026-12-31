@@ -23,7 +23,7 @@ Checks, in order:
      of section 9.1, resolves every failure mode to a declared actor and
      liability type, keeps conditional and personal entries consistent with the
      source, and reproduces the edge structure of Figure 6.0.
- 14. The derived catalogue (catalog/derived) is current against the
+ 14. The derived catalogue (docs/derived) is current against the
      specification, and every derived table record is well formed and traces to
      a source file that exists.
  15. The worked hybrid requisition is current against its input and satisfies
@@ -150,9 +150,10 @@ def check_dna_test() -> None:
 
 
 def check_catalog_entities() -> None:
+    """Entity records hold the envelope the entity-system registry declares."""
     global checks_run
     required = ("id", "type", "name", "version", "lifecycle_status")
-    entities = list((ROOT / "catalog" / "entities").rglob("*.yaml"))
+    entities = list((ROOT / "entities").rglob("*.yaml"))
     if not entities:
         errors.append("catalog: no entity instances found")
     for path in entities:
@@ -164,6 +165,15 @@ def check_catalog_entities() -> None:
                 errors.append(f"{rel}: entity missing required field '{field}'")
         if data.get("id") and data["id"] not in path.name:
             errors.append(f"{rel}: entity id '{data.get('id')}' does not match file name")
+        metadata = data.get("metadata") or {}
+        for field in ("catalog", "metamodel_version", "entity_path"):
+            if field not in metadata:
+                errors.append(f"{rel}: metadata missing '{field}'")
+        if metadata.get("entity_path") and metadata["entity_path"] != str(rel):
+            errors.append(
+                f"{rel}: metadata.entity_path is {metadata['entity_path']!r}, "
+                f"expected {str(rel)!r}"
+            )
 
 
 def check_metrics() -> None:
@@ -566,9 +576,9 @@ def check_ingestion() -> None:
             if line and not line.startswith("FAILED:"):
                 errors.append(f"ingest: {line}")
 
-    tables_dir = ROOT / "catalog" / "derived" / "tables"
+    tables_dir = ROOT / "docs" / "derived" / "tables"
     if not tables_dir.is_dir():
-        errors.append("ingest: catalog/derived/tables is missing")
+        errors.append("ingest: docs/derived/tables is missing")
         return
     for path in sorted(tables_dir.glob("*.yaml")):
         checks_run += 1
@@ -591,9 +601,9 @@ def check_ingestion() -> None:
                 errors.append(f"ingest: {path.name} has a row whose keys differ from its columns")
                 break
 
-    report_path = ROOT / "catalog" / "derived" / "ingest-report.yaml"
+    report_path = ROOT / "docs" / "derived" / "ingest-report.yaml"
     if not report_path.is_file():
-        errors.append("ingest: catalog/derived/ingest-report.yaml is missing")
+        errors.append("ingest: docs/derived/ingest-report.yaml is missing")
         return
     checks_run += 1
     report = yaml.safe_load(report_path.read_text(encoding="utf-8"))
@@ -837,7 +847,7 @@ def check_role_taxonomy() -> None:
     """The role taxonomy holds the six Appendix A categories as local concepts."""
     global checks_run
     entities = []
-    for path in (ROOT / "catalog" / "entities").rglob("*.yaml"):
+    for path in (ROOT / "entities").rglob("*.yaml"):
         data = yaml.safe_load(path.read_text(encoding="utf-8"))
         if data.get("type") == "DigitalEmployeeRoleCategory":
             entities.append((path, data))
@@ -871,6 +881,8 @@ def check_cross_catalogue_references() -> None:
     for script, label in (
         ("scripts/check_catalog_refs.py", "catalog_ref blocks"),
         ("scripts/check_candidate_contributions.py", "candidate contributions"),
+        ("scripts/check_licence_classes.py", "licence class assignment"),
+        ("scripts/check_repository_shape.py", "upstream repository shape"),
     ):
         checks_run += 1
         path = ROOT / script
@@ -884,6 +896,72 @@ def check_cross_catalogue_references() -> None:
             for line in (proc.stdout or "").splitlines():
                 if line.startswith("FAILED:"):
                     errors.append(f"gate: {label}: {line[len('FAILED:'):].strip()}")
+
+
+
+def check_local_role_category_references() -> None:
+    """The model must reference the catalogue's role categories, and they must resolve.
+
+    A reference that no longer resolves is worse than no reference: a reader
+    follows it and finds nothing. The check confirms each referenced path
+    exists on disk, that the record's id matches, and that the model and the
+    catalogue index agree on the population.
+    """
+    global checks_run
+    model_path = ROOT / "model" / "relationships.yaml"
+    if not model_path.is_file():
+        errors.append("role-category-refs: model/relationships.yaml is missing")
+        return
+    model = yaml.safe_load(model_path.read_text(encoding="utf-8")) or {}
+    block = model.get("local_role_categories") or {}
+    records = block.get("records") or []
+    if not records:
+        errors.append("role-category-refs: the model references no local role categories")
+        return
+
+    index_path = ROOT / "CATALOG.yaml"
+    indexed = set()
+    if index_path.is_file():
+        catalog = yaml.safe_load(index_path.read_text(encoding="utf-8")) or {}
+        for entry in (catalog.get("catalog") or {}).get("entities") or []:
+            if entry.get("id"):
+                indexed.add(entry["id"])
+
+    for entry in records:
+        checks_run += 1
+        rid = entry.get("id")
+        path = entry.get("path")
+        if not rid or not path:
+            errors.append("role-category-refs: a reference is missing an id or a path")
+            continue
+        target = ROOT / path
+        if not target.is_file():
+            errors.append(
+                f"role-category-refs: {rid} names {path}, which is not on disk"
+            )
+            continue
+        data = yaml.safe_load(target.read_text(encoding="utf-8")) or {}
+        if data.get("id") != rid:
+            errors.append(
+                f"role-category-refs: {path} holds id {data.get('id')!r}, "
+                f"not {rid!r}"
+            )
+        metadata = data.get("metadata") or {}
+        if metadata.get("classification") != "local-concept-type":
+            errors.append(
+                f"role-category-refs: {rid} is not classified as a local concept type"
+            )
+        if metadata.get("upstream_role_mapping") != "unverified":
+            errors.append(
+                f"role-category-refs: {rid} claims an upstream role mapping of "
+                f"{metadata.get('upstream_role_mapping')!r}; no upstream mapping is "
+                "claimed for the role categories"
+            )
+        if rid not in indexed:
+            errors.append(
+                f"role-category-refs: {rid} is referenced by the model but is not "
+                "listed in CATALOG.yaml"
+            )
 
 
 def main() -> int:
@@ -907,6 +985,7 @@ def main() -> int:
     check_business_case_model()
     check_role_taxonomy()
     check_cross_catalogue_references()
+    check_local_role_category_references()
     if errors:
         print(f"FAILED: {len(errors)} problem(s) across {checks_run} checks")
         for err in errors:

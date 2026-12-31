@@ -1,0 +1,36 @@
+version: 1.0.0
+description: The upstream artefacts this catalogue depends on. Each is consumed at an immutable revision.
+  The content pin is in upstream-pin.yaml; the allocation projection is in metamodel-pointer.yaml.
+dependencies:
+- name: dea-metamodel
+  repository: technehub-labs/dea-metamodel
+  role: structure and record shape
+  pin: v1.0.0
+  commit: 8da4ebf96f9855a1a1571952f225aaba36951183
+  path: metamodel/dea-metamodel.yaml
+  sha256: 1dbf8ac92193b24ae93cab52f362872324307014e14494dd3f3f71fa17e8d546
+  direction: consumed
+- name: dea-architecture-framework
+  repository: technehub-labs/dea-architecture-framework
+  role: layer allocation and entity lifecycle
+  pin: v0.9.5
+  direction: consumed
+- name: dea-catalog-roles
+  repository: technehub-labs/dea-catalog-roles
+  role: the roles id namespace
+  direction: referenced
+  note: Referenced, not duplicated. A Digital Employee role that expresses a recurring enterprise responsibility
+    is contributed upstream rather than held as a private copy.
+- name: dea-catalog-skills
+  repository: technehub-labs/dea-catalog-skills
+  role: the skills id namespace
+  direction: referenced
+- name: dea-catalog-actors
+  repository: technehub-labs/dea-catalog-actors
+  role: the actors id namespace
+  direction: referenced
+- name: dea-catalog-concepts
+  repository: technehub-labs/dea-catalog-concepts
+  role: the concept promotion path
+  direction: referenced
+  note: The Digital Employee concept is an emerging concept until that path completes.

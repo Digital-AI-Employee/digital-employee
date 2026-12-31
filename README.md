@@ -150,7 +150,17 @@ model/metrics.yaml                     DECU, HPI and OQ definitions as data
 model/schemas/                         JSON Schema for Digital Employee instances
 model/forms/                           Instance, charter, business case, KPI dashboard
 profiles/digital-employee/             The local profile over the upstream agentic profile
-catalog/entities/v1-alpha/             Appendix A role categories as entity instances
+entities/v1-alpha/                     The catalogue: Appendix A role categories
+                                      as entity instances, at the upstream entity
+                                      path
+CATALOG.yaml                           The catalogue index
+EVIDENCE.md, GOVERNANCE.md             The method documents, in the upstream shape
+dependencies.yaml                      The upstream artefacts this catalogue
+                                      consumes, each at an immutable revision
+schemas/entity.schema.json             The catalogue record envelope
+reconciliation/                        The entity system and authorship registries
+contributions/                         Candidate contributions to upstream catalogues
+docs/derived/                          Tables derived from the specification
 research/                              The open research programme (non-normative)
 examples/                              Worked examples (non-normative)
 templates/                             Charter, business case, KPI dashboard templates

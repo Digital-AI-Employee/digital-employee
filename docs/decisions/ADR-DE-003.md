@@ -18,7 +18,7 @@ whether they are a local taxonomy of role categories.
 
 ## Decision
 - The six categories are retained as a local concept type, held in
-  `catalog/entities/` with the source cited.
+  `entities/v1-alpha/` with the source cited.
 - They are NOT asserted as `dea:Role` instances and are NOT presented as
   records of the upstream roles catalog.
 - The reason is evidential, not stylistic. The upstream role catalog contains
@@ -62,5 +62,4 @@ whether they are a local taxonomy of role categories.
   `entities/v1-alpha/c/roles:role-capacity-management-auditor/`.
 - Upstream `dea:Role` definition: "A defined set of required Skills and
   responsibilities that an Actor fulfills within an Organizational Unit."
-- `catalog/entities/v1-alpha/` in this repository.
-
+- `entities/v1-alpha/` in this repository.

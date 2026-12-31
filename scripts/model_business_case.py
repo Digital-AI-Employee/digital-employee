@@ -45,8 +45,8 @@ except ImportError:  # pragma: no cover
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 METRICS_PATH = ROOT / "model" / "metrics.yaml"
-TABLE_6_4 = ROOT / "catalog" / "derived" / "tables" / "de-derived-table-6-4.yaml"
-TABLE_6_5 = ROOT / "catalog" / "derived" / "tables" / "de-derived-table-6-5.yaml"
+TABLE_6_4 = ROOT / "docs" / "derived" / "tables" / "de-derived-table-6-4.yaml"
+TABLE_6_5 = ROOT / "docs" / "derived" / "tables" / "de-derived-table-6-5.yaml"
 
 DECU_FACTORS = ("base_agent_hours", "task_complexity_factor",
                 "quality_adjustment", "integration_coefficient")

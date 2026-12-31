@@ -1,0 +1,80 @@
+version: 1.0.0
+description: 'The entity system this catalogue enforces: the record envelope, the identity pattern, the
+  lifecycle states and the permitted transitions. Mirrors the upstream entity-system registry pattern.'
+envelope:
+  required_fields:
+  - id
+  - type
+  - name
+  - description
+  - version
+  - lifecycle_status
+  optional_fields:
+  - tags
+  - ecf
+  - relationships
+  - metadata
+  metadata_required:
+  - catalog
+  - metamodel_version
+  - entity_path
+  relationship_required:
+  - id
+  - source_id
+  - target_id
+  - relationship_type
+  - direction
+  - status
+identity:
+  pattern: ^de:[a-z0-9-]+$
+  namespace: de
+  note: 'The de: namespace is this organisation''s own. It does not collide with the upstream namespaces,
+    so a reader can tell at a glance whether a record is local or upstream.'
+  path_derivation: 'The entity path is derived from the id: entities/<version>/<shard>/<id>/<id>.yaml,
+    where <shard> is the first letter of the name part after the namespace and the type prefix are stripped.
+    See the upstream CR-MET-024 shard rule.'
+lifecycle:
+  field: lifecycle_status
+  status_field: lifecycle_status
+  valid_states:
+  - proposed
+  - planned
+  - scaffold
+  - active
+  - deprecated
+  - retired
+  transitions:
+  - from: proposed
+    to: planned
+    requires: evidence trail at E1 or above
+  - from: planned
+    to: scaffold
+    requires: record shape complete; relationships resolvable
+  - from: scaffold
+    to: active
+    requires: both review outcomes recorded; validation green
+  - from: active
+    to: deprecated
+    requires: superseding record named
+  - from: active
+    to: retired
+    requires: reason recorded
+  note: The state vocabulary is the upstream metamodel lifecycle. The upstream catalogue registries carry
+    additional states for their own admission pipelines; those do not apply to records in this catalogue.
+relationship_types:
+  source: dea-metamodel at the pinned release, via upstream-pin.yaml
+  allowed:
+  - dea:responsible-for
+  - dea:performs
+  - dea:supports
+  - dea:uses
+  - dea:has-skill
+  - dea:authorized-by
+  - dea:constrained-by
+  - dea:has-oversight
+  - dea:escalates-to
+  - dea:makes
+  - dea:accesses
+  - dea:accountable-for
+  - dea:delegates
+  - dea:composes

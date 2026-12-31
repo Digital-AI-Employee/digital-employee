@@ -212,8 +212,12 @@ def build(out_dir: pathlib.Path) -> dict[str, pathlib.Path]:
         for p in sorted((ROOT / "model").rglob("*.json"))
     })
     catalog_pages = {
-        f"catalog/{p.relative_to(ROOT / 'catalog').with_suffix('.html')}": p
-        for p in sorted((ROOT / "catalog").rglob("*.yaml"))
+        f"entities/{p.relative_to(ROOT / 'entities').with_suffix('.html')}": p
+        for p in sorted((ROOT / "entities").rglob("*.yaml"))
+    }
+    derived_pages = {
+        f"derived/{p.relative_to(ROOT / 'docs' / 'derived').with_suffix('.html')}": p
+        for p in sorted((ROOT / "docs" / "derived").rglob("*.yaml"))
     }
 
     nav_pages = [("index.html", "Home"), ("register.html", "Register")] + [
@@ -239,6 +243,7 @@ def build(out_dir: pathlib.Path) -> dict[str, pathlib.Path]:
         all_pages.update({v: s for v, s in spec_pages.items()})
         all_pages.update({v: s for v, s in model_pages.items()})
         all_pages.update({v: s for v, s in catalog_pages.items()})
+        all_pages.update({v: s for v, s in derived_pages.items()})
         text = source.read_text(encoding="utf-8") if source.suffix == ".md" else ""
         final: dict[str, str] = {}
         for match in list(LINK.finditer(text)) + list(IMAGE.finditer(text)):
@@ -286,7 +291,7 @@ def build(out_dir: pathlib.Path) -> dict[str, pathlib.Path]:
         write(page_rel, page(source.stem, body, page_rel.count("/"), nav))
 
     # Catalog: entities and derived tables.
-    for page_rel, source in catalog_pages.items():
+    for page_rel, source in list(catalog_pages.items()) + list(derived_pages.items()):
         rel_source = source.relative_to(ROOT).as_posix()
         body_parts = [f"<h1>{html.escape(rel_source)}</h1>"]
         data = yaml.safe_load(source.read_text(encoding="utf-8"))
@@ -323,8 +328,8 @@ def check(written: dict[str, pathlib.Path], out_dir: pathlib.Path) -> list[str]:
         problems.append("docs: no specification pages were built")
     if not any(p.startswith("model/") for p in written):
         problems.append("docs: no model pages were built")
-    if not any(p.startswith("catalog/") for p in written):
-        problems.append("docs: no catalog pages were built")
+    if not any(p.startswith("entities/") or p.startswith("derived/") for p in written):
+        problems.append("docs: no catalogue or derived pages were built")
     if not any(p.startswith("figures/") for p in written):
         problems.append("docs: no figures were published")
     for rel in required:

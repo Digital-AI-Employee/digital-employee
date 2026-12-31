@@ -20,4 +20,12 @@ metadata:
   upstream_role_mapping_note: The source's Appendix A gives role CATEGORIES, not enterprise role records.
     These are not asserted as upstream dea:Role instances and no upstream role mapping is claimed. See
     docs/decisions/ADR-DE-003.md.
+  entity_path: entities/v1-alpha/d/de:role-category-decision-support/de:role-category-decision-support.yaml
 relationships: []
+ecf:
+  primary:
+    domain: agency-organization
+    stage: operate
+  secondary:
+  - domain: governance-existence
+    stage: oversee

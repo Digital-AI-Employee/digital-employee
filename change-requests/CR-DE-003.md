@@ -1,6 +1,6 @@
 # CR-DE-003 - Annul the unreleased releases and rebase the version scheme
 
-**Status:** open, awaiting implementation landing
+**Status:** closed by implementation, 2026-12-30
 **Target:** `VERSION`, `CHANGELOG.md`, `docs/release-policy.md`,
 `.github/registry/releases.yaml` (organisation), `scripts/check_org_completeness.py`
 (organisation)
@@ -87,3 +87,19 @@ of the three annulled milestones is retained verbatim.
 - The check passes only when every repository satisfies every criterion.
 - No tag exists for `0.3.0`, `0.4.0` or `0.4.1`, before or after this change.
 - `VERSION` matches the pre-release form.
+
+## Closure
+
+**Implementation:** `b623653ad2f3853afb8323c8a1eb196705c71c4b`, in
+`feature/org-release-rebase` (PR #53).
+
+**Organisation side:** `Digital-AI-Employee/.github` at
+`b3e7593f06fe66bc6b6bd06b58d969762366eeca`, which adds
+`registry/releases.yaml`, `registry/upstream-catalogues.yaml` and
+`scripts/check_org_completeness.py` (PR #1 in the organisation repository).
+
+**Verification at closure:** the gate was proved able to fail and to pass. The
+real current state is 0 of 15 content repositories meeting all seven criteria.
+A conformant fixture passes, and six independent mutations each turn exactly
+one criterion red and restore green. The gate is written against the real
+state rather than against a fixture, so it reports honestly on day one.

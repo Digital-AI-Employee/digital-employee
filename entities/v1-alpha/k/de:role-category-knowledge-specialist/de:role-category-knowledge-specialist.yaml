@@ -1,7 +1,7 @@
-id: de:role-category-customer-interface
+id: de:role-category-knowledge-specialist
 type: DigitalEmployeeRoleCategory
-name: Customer Interface
-description: Tier-1 support, FAQ bot, appointment setter.
+name: Knowledge Specialist
+description: Legal research, medical literature review, technical documentation.
 version: 0.1.0
 lifecycle_status: active
 tags:
@@ -12,12 +12,20 @@ metadata:
   catalog: Digital-AI-Employee/digital-employee
   metamodel_version: v1.0.0
   source: docs/specification/specification-appendix-a-role-taxonomy.md
-  example_roles: Tier-1 support, FAQ bot, appointment setter.
-  human_interaction_mode: Augment (with human escalation)
-  risk_level: Medium-High
+  example_roles: Legal research, medical literature review, technical documentation.
+  human_interaction_mode: augmented -> Assist
+  risk_level: High
   classification: local-concept-type
   upstream_role_mapping: unverified
   upstream_role_mapping_note: The source's Appendix A gives role CATEGORIES, not enterprise role records.
     These are not asserted as upstream dea:Role instances and no upstream role mapping is claimed. See
     docs/decisions/ADR-DE-003.md.
+  entity_path: entities/v1-alpha/k/de:role-category-knowledge-specialist/de:role-category-knowledge-specialist.yaml
 relationships: []
+ecf:
+  primary:
+    domain: agency-organization
+    stage: operate
+  secondary:
+  - domain: governance-existence
+    stage: oversee
