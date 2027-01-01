@@ -15,6 +15,30 @@ aligned to the [OpenDEA metamodel](https://github.com/technehub-labs/dea-metamod
 and separates the open research programme from the normative content so the
 specification can stay authoritative while the programme stays open.
 
+## Scope
+
+**In scope.** The authoritative definition of the Digital Employee, its
+distilled specification, the model that expresses the concept as machine
+assets aligned to the upstream metamodel, the role-category catalogue, the
+templates, the research programme, the traceability records, and the decision
+records that bind them.
+
+**Out of scope.** The content of the sibling repositories. Each sibling holds
+its own content and declares a conformance position against this repository.
+This repository holds the concept they specialise, and does not hold their
+material.
+
+**Out of scope.** The general enterprise content of the upstream OpenDEA
+catalogues. Roles, skills, actors, business capabilities, business processes,
+metrics, digital identities, organizational units and stakeholders remain
+upstream's. This repository cites them through the pinned pointer in
+`upstream-pin.yaml` and does not restate them.
+
+**Out of scope.** The source paper itself. It is not redistributed here;
+`docs/traceability/source-fidelity.yaml` maps its normative content to this
+repository's distillation so a reader holding the source can check the
+fidelity without this repository distributing it.
+
 ## The Definition (authoritative)
 
 > **An AI-enabled, organizationally integrated non-human agent with sustained
@@ -135,6 +159,57 @@ and relationship tables, not the upstream prose:
 ```
 python3 scripts/probe_conformance.py <upstream metamodel> model/*.yaml
 ```
+
+## Inbound references
+
+The upstream artefacts this repository consumes, each at a pinned revision.
+
+- `technehub-labs/dea-metamodel` - the metamodel this repository's model and
+  profiles are expressed in, pinned by tag and by content checksum
+- `technehub-labs/dea-architecture-framework` - the upstream architecture
+  framework this repository's surfaces align to
+- `technehub-labs/dea-catalog-roles` - the authority for general enterprise roles
+- `technehub-labs/dea-catalog-skills` - the authority for general enterprise skills
+- `technehub-labs/dea-catalog-actors` - the authority for general enterprise actors
+- `technehub-labs/dea-catalog-business-capabilities` - the authority for business capabilities
+- `technehub-labs/dea-catalog-business-processes` - the authority for business processes
+- `technehub-labs/dea-catalog-metrics` - the authority for enterprise metrics
+- `technehub-labs/dea-catalog-digital-identities` - the authority for digital identities
+- `technehub-labs/dea-catalog-organizational-units` - the authority for organizational units
+- `technehub-labs/dea-catalog-stakeholders` - the authority for stakeholders
+
+## Outbound references
+
+The sibling repositories that build on this concept. Each declares a
+conformance position against this repository, which is the reference point for
+the position.
+
+- `Digital-AI-Employee/digital-employee-reference-architecture` - how the
+  concept decomposes into surfaces and their boundaries
+- `Digital-AI-Employee/digital-employee-organisational-model` - organisational
+  concepts and models
+- `Digital-AI-Employee/digital-employee-workforce-model` - workforce
+  composition and operating models
+- `Digital-AI-Employee/digital-employee-research` - the non-normative research
+  programme
+- `Digital-AI-Employee/digital-employee-role-catalog` - the governed catalogue
+  of Digital Employee roles
+- `Digital-AI-Employee/digital-employee-skill-catalog` - the catalogue of
+  Digital Employee skills
+- `Digital-AI-Employee/digital-employee-pattern-catalog` - reusable Digital
+  Employee patterns
+- `Digital-AI-Employee/digital-employee-conformance` - conformance requirements
+  and qualification evidence
+- `Digital-AI-Employee/digital-employee-maturity` - maturity models and
+  assessment instruments
+- `Digital-AI-Employee/digital-employee-toolkit` - practical tools and templates
+- `Digital-AI-Employee/digital-employee-reference-implementation` - the worked
+  instance
+- `Digital-AI-Employee/digital-employee-demonstrators` - experimental
+  demonstrators
+- `Digital-AI-Employee/digital-employee-governance` - institutional governance
+- `Digital-AI-Employee/digital-employee-standards` - standards development and
+  publication
 
 ## Repository map
 

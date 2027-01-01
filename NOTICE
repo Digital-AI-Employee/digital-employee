@@ -16,7 +16,13 @@ WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
 See the License for the specific language governing permissions and
 limitations under the License.
 
---
+---
+
+## Attribution
+
+This repository is part of the TechNeHub Labs Digital Enterprise Architecture
+(DEA) open reference framework. See https://github.com/technehub-labs for the
+full set of DEA repositories.
 
 This repository is licensed under two licences, by artefact class.
 
@@ -33,3 +39,7 @@ technehub-labs/dea-metamodel/assessment-models.
 
 The classification of every tracked path is in docs/licence-classes.yaml and is
 enforced by scripts/check_licence_classes.py.
+
+## Third-party attributions
+
+None.

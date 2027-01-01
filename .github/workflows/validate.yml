@@ -20,6 +20,15 @@ jobs:
       - name: DECU calculator self-check
         run: python3 scripts/decu.py --demo
 
+  organisation:
+    # The organisation's shared reusable validation workflow. It runs this
+    # repository's own validators and then checks this repository against the
+    # organisation's conformance rules, from the organisation's copy of the
+    # checker, so that the gate and this CI cannot diverge.
+    uses: Digital-AI-Employee/.github/.github/workflows/reusable-validate.yml@main
+    with:
+      python-version: '3.12'
+
   conformance:
     runs-on: ubuntu-latest
     steps:

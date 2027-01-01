@@ -93,6 +93,14 @@ of the three annulled milestones is retained verbatim.
 **Implementation:** `b623653ad2f3853afb8323c8a1eb196705c71c4b`, in
 `feature/org-release-rebase` (PR #53).
 
+## Status note, added later
+
+The text above is left as it was written, and describes the state at the time
+of implementation. The gate's verdict has since moved: the organisation now
+satisfies all seven criteria in all sixteen repositories. See `CR-DE-004` for
+the change that did it, and `docs/release-policy.md` for the current status.
+
+
 **Organisation side:** `Digital-AI-Employee/.github` at
 `b3e7593f06fe66bc6b6bd06b58d969762366eeca`, which adds
 `registry/releases.yaml`, `registry/upstream-catalogues.yaml` and
