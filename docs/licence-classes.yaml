@@ -63,6 +63,7 @@ classes:
     - change-requests/CR-DE-001.md
     - change-requests/CR-DE-002.md
     - change-requests/CR-DE-003.md
+    - change-requests/CR-DE-004.md
     - change-requests/README.md
     - contributions/README.md
     - contributions/role-service-request-triage-analyst.yaml

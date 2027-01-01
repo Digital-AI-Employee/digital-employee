@@ -52,24 +52,42 @@ seven criteria:
 
 ### Current status
 
-Criterion 1 fails for fourteen of the sixteen repositories. The gate reports
-this and exits non-zero. The check is written so that it fails against the
-real current state; a gate that passed on the day it was written would not be
-a gate.
+All sixteen repositories satisfy all seven criteria, and the organisation's
+licence posture holds. The gate reads the live organisation through the
+GitHub API rather than a declared list, cross-checks that population against
+the registry and the release plan in both directions, and evaluates each
+repository's real content.
+
+The gate also reports a content census, separately from the criteria. The
+thirteen sibling repositories currently hold a governance shell and no
+published content, and the census says so. A green completeness verdict is a
+statement about conformance, not a statement about volume, and the gate
+keeps the two apart.
+
+The check remains falsifiable: it reads reality, so a repository that drifts
+out of conformance is reported on the next run.
 
 ## 4. The executable gate
 
 The gate is implemented in the organisation's `.github` repository as
-`scripts/check_org_completeness.py`. It reads `registry/repositories.yaml` and
-`registry/releases.yaml` and evaluates each repository against the seven
-criteria, printing a table and exiting non-zero if any repository fails any
-criterion.
+`scripts/check_org_completeness.py`. It reads the live organisation through
+the GitHub API, cross-checks it against `registry/repositories.yaml` and
+`registry/releases.yaml` in both directions, and evaluates each repository
+against the seven criteria, the organisation's licence posture, and a content
+census. It prints a table and exits non-zero if any repository fails any
+criterion, if the licence posture fails, or if the registry has drifted from
+the live organisation.
 
 Run it locally:
 
 ```bash
 python3 scripts/check_org_completeness.py
 ```
+
+The rules themselves live in `scripts/org_conformance.py`, which is the same
+module every repository's CI runs through the shared reusable validation
+workflow. There is one implementation of the rules, so a repository cannot
+pass its own CI while failing this gate, or the reverse.
 
 ## 5. Version numbering within the gate
 
