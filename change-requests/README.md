@@ -11,6 +11,10 @@ schemas, forms, and catalog entities) are made by change request (CR).
 3. Owner review and ruling are recorded in the CR file.
 4. Implement, then append the commit SHA to the CR and close it.
 
+## Current proposals
+
+- [CR-DE-004 - Reconcile role-taxonomy identity and repository ownership](CR-DE-004.md) (proposed)
+
 ## Numbering
 
 `CR-DE-<seq>` where `<seq>` is a zero-padded sequence, e.g. `CR-DE-001`.

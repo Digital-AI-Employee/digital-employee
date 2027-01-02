@@ -261,7 +261,7 @@ both are exercised by negative tests so the gates are not false-green.
 ## Governance
 
 The Definition, the model, the schemas, the forms and the catalog entities
-change only by change request, recorded in [`change-requests/`](change-requests/).
+change only by change request, recorded in [`change-requests/`](change-requests/). The proposed [CR-DE-004](change-requests/CR-DE-004.md) reconciles the identity and repository ownership of the Appendix A role taxonomy.
 Language rules, including the standards-body embargo, are in
 [`governance/language-rules.md`](governance/language-rules.md).
 
